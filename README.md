@@ -1,0 +1,58 @@
+# Tapa a Tapa – Spanisch lernen, Häppchen für Häppchen
+
+Eine Lern-App für Deutschsprachige, komplett auf Deutsch erklärt und **offline** nutzbar. Gelernt wird Spanisch, wie man es in Spanien spricht. Bisher ist es eine Probeversion für Android mit den ersten drei Einheiten (A1, 75 Wörter): begrüßen, sich vorstellen, essen und trinken.
+
+* **Lernpfad** aus Lektionen, Grammatik, Dialog, Rollen-Mission, Blitzrunde und Test
+* **el oder la** und **Verbformen** in der Gegenwart als eigene Übungen
+* **Wiederholungen** genau dann, wenn du sie brauchst (FSRS über [ts-fsrs](https://github.com/open-spaced-repetition/ts-fsrs))
+* **Vorlesen** mit der spanischen Stimme deines Geräts, dazu Hör-, Sprech- und Schreibübungen
+* **Freund-Duell**: zehn Wörter als Code verschicken, ohne Server und Anmeldung
+
+## Installation (Android)
+
+1. Auf dem Handy **Releases** öffnen und die neueste `TapaATapa-1.x.apk` herunterladen.
+2. Datei öffnen und die Installation erlauben, wenn Android danach fragt.
+3. Spricht die App kein Spanisch: Einstellungen → Text-in-Sprache → Google → Sprachdaten installieren → Spanisch (Spanien).
+
+Die App meldet neue Versionen selbst. Geladen wird erst auf Knopfdruck, und nur, wenn Signatur und Prüfsumme der Update-Liste stimmen. Der Lernstand bleibt erhalten.
+
+## Entwicklung
+
+```bash
+npm install
+npm run dev       # im Browser ausprobieren
+npm test          # Tests
+npm run build     # Daten erzeugen, Typprüfung, Build nach dist/
+npx cap sync android && (cd android && ./gradlew assembleDebug)   # Android-APK (Android SDK nötig)
+```
+
+* Kursinhalte: `content/a1.txt` und `content/missions.txt`, das Format steht oben in den Dateien. `scripts/build-data.mjs` baut daraus die Daten und meldet unbekannte Wörter.
+* Kursbezogene Einstellungen und Texte: `src/course/es.ts`, Farben: `src/course/theme-es.css`
+
+Die App ist aus [Hànzì Weg](https://github.com/butztill/MandarinApp) entstanden. Einige Teile der gemeinsamen Basis für Schriftzeichen und Töne stecken noch im Code, sind hier aber abgeschaltet (`hanzi: false`).
+
+### Neue Version veröffentlichen
+
+Actions → „Neue Version veröffentlichen“ → „Run workflow“ auf `main`. Ein Push allein veröffentlicht nichts.
+
+### Signierschlüssel
+
+Der Schlüssel liegt nie im Repository, sondern in den Repo-Secrets (Settings → Secrets and variables → Actions). Einmalig anlegen:
+
+```bash
+keytool -genkeypair -v -keystore tapaatapa.keystore -alias tapaatapa -keyalg RSA -keysize 4096 -validity 10000
+base64 -w0 tapaatapa.keystore   # macOS: base64 -i tapaatapa.keystore
+```
+
+| Secret | Inhalt |
+|---|---|
+| `ANDROID_KEYSTORE_BASE64` | Ausgabe von `base64` |
+| `ANDROID_KEYSTORE_PASSWORD` | Passwort des Keystores |
+| `ANDROID_KEY_PASSWORD` | nur nötig, wenn der Schlüssel ein eigenes Passwort hat |
+| `ANDROID_KEY_ALIAS` | nur nötig, wenn er nicht `tapaatapa` heißt |
+
+Die Keystore-Datei gut sichern: Ohne sie lassen sich Updates nicht mehr über die alte App installieren.
+
+## Lizenz
+
+Code und Kursinhalte: [MIT](LICENSE). Wörter, Sätze und Erklärungen sind für diese App geschrieben, fremde Wortlisten oder Stimmen sind nicht enthalten.

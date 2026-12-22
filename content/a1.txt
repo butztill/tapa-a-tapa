@@ -1,0 +1,244 @@
+// Spanisch (Spanien), Stufe A1. Alle Texte sind für diese App geschrieben.
+//
+// @unit id | Titel | Untertitel | Emoji | Zeichen auf dem Stein
+// W wort | deutsch                          sonstiges Lernwort
+// N wort el|la | deutsch [| Mehrzahl]       Nomen mit Artikel, Mehrzahl nur bei Ausnahmen
+// V verb | deutsch | sechs Formen           Präsens: yo tú él nosotros vosotros ellos
+// A adjektiv | deutsch [| f mpl fpl]        Adjektiv, Formen nur bei Ausnahmen
+// X wort | deutsch                          nur Glossar (Namen, Artikel)
+// S satz = deutsch                          Beispielsatz
+// G, >, > ~, > |, D und A: / B:   Grammatik, Beispiel, Tabelle, Dialog mit Sprechern
+// Mehrteilige Wörter stehen mit Unterstrich: Buenos_días
+
+@unit e1u1 | ¡Hola! | Begrüßen und verabschieden | 👋 | 👋
+W hola | hallo
+W buenos_días | guten Morgen; guten Tag (bis mittags)
+W qué_tal | wie geht’s
+W bien | gut (wie es geht)
+W gracias | danke
+W y | und
+W yo | ich
+W tú | du
+V estar | sein (Befinden, Ort) | estoy estás está estamos estáis están
+W muy | sehr
+W sí | ja
+W no | nein; nicht
+W perdón | Entschuldigung
+W por_favor | bitte (wenn man um etwas bittet)
+W de_nada | gern geschehen
+N amigo el | Freund
+N amiga la | Freundin
+N día el | Tag
+N noche la | Nacht; Abend
+W buenas_tardes | guten Tag (nachmittags)
+W buenas_noches | guten Abend; gute Nacht
+W hasta_luego | bis später; tschüss
+W adiós | auf Wiedersehen
+X Ana | Ana (Name)
+X Pablo | Pablo (Name)
+X el | der (männlicher Artikel)
+X la | die (weiblicher Artikel)
+X un | ein (männlich)
+X una | eine (weiblich)
+X los | die (Mehrzahl, männlich)
+X las | die (Mehrzahl, weiblich)
+X cómo | wie
+S ¡Hola, Ana! = Hallo, Ana!
+S ¡Buenos_días! ¿Qué_tal? = Guten Morgen! Wie geht’s?
+S Bien, gracias. = Gut, danke.
+S Muy bien, gracias. ¿Y tú? = Sehr gut, danke. Und dir?
+S Yo estoy bien. = Mir geht es gut.
+S ¿Estás bien? = Geht es dir gut?
+S No, no estoy bien. = Nein, mir geht es nicht gut.
+S Pablo está muy bien. = Pablo geht es sehr gut.
+S Sí, por_favor. = Ja, bitte.
+S Perdón, Ana. = Entschuldigung, Ana.
+S Gracias, Pablo. – De_nada. = Danke, Pablo. – Gern geschehen.
+S ¿Qué_tal el día? = Wie läuft der Tag?
+S ¿Qué_tal la noche? = Wie war die Nacht?
+S ¿Cómo está la amiga de_Ana? = Wie geht es Anas Freundin?
+S El amigo de_Ana está bien. = Anas Freund geht es gut.
+S ¡Buenas_tardes! ¿Cómo estás? = Guten Tag! Wie geht es dir?
+S ¡Buenas_noches y hasta_luego! = Guten Abend und bis später!
+S ¡Adiós, amigo! = Auf Wiedersehen, mein Freund!
+S ¡Adiós y gracias! = Auf Wiedersehen und danke!
+X de_Ana | von Ana
+G Der, die, das: nur el und la
+> Spanische Nomen sind entweder männlich oder weiblich. Ein „das“ gibt es nicht.
+> | männlich | **el** amigo | der Freund |
+> | weiblich | **la** amiga | die Freundin |
+> Die Endung **-o** ist meist männlich, **-a** meist weiblich. Eine wichtige Ausnahme lernst du gleich hier: **el** día, der Tag.
+> ~ ¿Qué_tal el día? = Wie läuft der Tag?
+G Wie geht es dir? Das Verb estar
+> Für das Befinden nimmt man **estar**. Die Person steckt schon in der Endung, deshalb fällt **yo** oder **tú** oft weg.
+> | yo | estoy | ich bin |
+> | tú | estás | du bist |
+> | él / ella | está | er / sie ist |
+> ~ Estoy bien. = Mir geht es gut.
+> ~ ¿Cómo estás? = Wie geht es dir?
+D Auf der Straße | A=Ana | B=Pablo
+A: ¡Hola, Pablo! ¿Qué_tal? = Hallo, Pablo! Wie geht’s?
+B: ¡Hola, Ana! Muy bien, gracias. ¿Y tú? = Hallo, Ana! Sehr gut, danke. Und dir?
+A: Yo también estoy bien. = Mir geht es auch gut.
+B: Perdón, Ana. ¡Hasta_luego! = Entschuldige, Ana. Bis später!
+A: ¡Adiós, Pablo! = Tschüss, Pablo!
+X también | auch
+
+@unit e1u2 | ¿Quién eres? | Name, Herkunft, Wohnort | 🙋 | 🙋
+V llamarse | heißen | me_llamo te_llamas se_llama nos_llamamos os_llamáis se_llaman
+W cómo | wie
+A encantado | sehr erfreut
+W él | er
+W ella | sie (eine Frau)
+V ser | sein (wer oder was man ist) | soy eres es somos sois son
+W de | aus; von
+W de_dónde | woher
+W Alemania | Deutschland
+W España | Spanien
+A alemán | deutsch; Deutscher | alemana alemanes alemanas
+A español | spanisch; Spanier | española españoles españolas
+V hablar | sprechen | hablo hablas habla hablamos habláis hablan
+W un_poco | ein bisschen
+W también | auch
+W pero | aber
+V vivir | wohnen; leben | vivo vives vive vivimos vivís viven
+W dónde | wo
+W en | in; auf
+N ciudad la | Stadt
+N casa la | Haus; Zuhause
+V trabajar | arbeiten | trabajo trabajas trabaja trabajamos trabajáis trabajan
+W nosotros | wir
+W vosotros | ihr
+X Lucía | Lucía (Name)
+X Jonas | Jonas (Name)
+X Madrid | Madrid
+X Sevilla | Sevilla
+X Berlín | Berlin
+X quién | wer
+X ellos | sie (mehrere)
+S Me_llamo Jonas. = Ich heiße Jonas.
+S ¿Cómo te_llamas? = Wie heißt du?
+S Ella se_llama Lucía. = Sie heißt Lucía.
+S Encantado, Lucía. = Sehr erfreut, Lucía.
+S Él es Pablo. = Er ist Pablo.
+S ¿De_dónde eres? = Woher kommst du?
+S Soy de Alemania. = Ich komme aus Deutschland.
+S Somos de España. = Wir kommen aus Spanien.
+S Lucía es española. = Lucía ist Spanierin.
+S Él es alemán y ella es española. = Er ist Deutscher und sie ist Spanierin.
+S Hablo un_poco de español. = Ich spreche ein bisschen Spanisch.
+S ¿Hablas alemán? = Sprichst du Deutsch?
+S Yo también hablo español. = Ich spreche auch Spanisch.
+S Soy alemán, pero vivo en España. = Ich bin Deutscher, aber ich lebe in Spanien.
+S ¿Dónde vives? = Wo wohnst du?
+S Vivimos en una ciudad. = Wir wohnen in einer Stadt.
+S La casa está en Sevilla. = Das Haus ist in Sevilla.
+S Trabajo en casa. = Ich arbeite zu Hause.
+S Nosotros trabajamos en Madrid. = Wir arbeiten in Madrid.
+S ¿Vosotros habláis español? = Sprecht ihr Spanisch?
+G Zweimal „sein“: ser und estar
+> **ser** sagt, wer oder was jemand ist und woher er kommt. **estar** sagt, wie es jemandem geht und wo etwas ist.
+> | ser | Soy alemán. | Ich bin Deutscher. |
+> | estar | Estoy bien. | Mir geht es gut. |
+> | estar | La casa está en Sevilla. | Das Haus ist in Sevilla. |
+> ~ Soy de Alemania. = Ich komme aus Deutschland.
+> ~ ¿Dónde está Lucía? = Wo ist Lucía?
+G Verben auf -ar und -ir
+> Regelmäßige Verben tauschen nur die Endung. **vosotros** (ihr) benutzt man in Spanien ständig, in Lateinamerika fast nie.
+> | | hablar | vivir |
+> | yo | habl**o** | viv**o** |
+> | tú | habl**as** | viv**es** |
+> | él / ella | habl**a** | viv**e** |
+> | nosotros | habl**amos** | viv**imos** |
+> | vosotros | habl**áis** | viv**ís** |
+> | ellos / ellas | habl**an** | viv**en** |
+> ~ ¿Dónde vivís vosotros? = Wo wohnt ihr?
+> ~ Ellos hablan alemán. = Sie sprechen Deutsch.
+D Neu in der Stadt | A=Lucía | B=Jonas
+A: ¡Hola! Me_llamo Lucía. ¿Y tú? = Hallo! Ich heiße Lucía. Und du?
+B: Encantado, Lucía. Me_llamo Jonas. = Sehr erfreut, Lucía. Ich heiße Jonas.
+A: ¿De_dónde eres, Jonas? = Woher kommst du, Jonas?
+B: Soy de Berlín, pero vivo en Madrid. = Ich komme aus Berlin, aber ich wohne in Madrid.
+A: ¡Hablas muy bien español! = Du sprichst sehr gut Spanisch!
+B: Gracias, hablo un_poco. = Danke, ich spreche ein bisschen.
+
+@unit e1u3 | Tapas y café | Bestellen und bezahlen | 🫒 | 🫒
+N café el | Kaffee; Café
+N cerveza la | Bier
+N vino el | Wein
+N agua el | Wasser
+V querer | wollen; mögen | quiero quieres quiere queremos queréis quieren
+W un | ein (männlich)
+W una | eine (weiblich)
+W para_mí | für mich
+W con | mit
+W sin | ohne
+N leche la | Milch
+N pan el | Brot
+N queso el | Käse
+N jamón el | Schinken | jamones
+N tortilla la | Kartoffelomelett
+N aceituna la | Olive
+N tapa la | Tapa; Häppchen
+V comer | essen | como comes come comemos coméis comen
+V beber | trinken | bebo bebes bebe bebemos bebéis beben
+W qué | was
+N bar el | Bar; Kneipe
+N mesa la | Tisch
+N camarero el | Kellner
+A rico | lecker; reich
+W aquí | hier
+W algo_más | noch etwas
+N cuenta la | Rechnung
+W cuánto_es | wie viel kostet das
+X euros | Euro (Mehrzahl)
+X diez | zehn
+X doce | zwölf
+X dos | zwei
+S Un café, por_favor. = Einen Kaffee, bitte.
+S Quiero un café con leche. = Ich möchte einen Milchkaffee.
+S ¿Quieres una cerveza? = Möchtest du ein Bier?
+S Un vino y un agua, por_favor. = Einen Wein und ein Wasser, bitte.
+S Para_mí, un agua. = Für mich ein Wasser.
+S Un café sin leche, por_favor. = Einen Kaffee ohne Milch, bitte.
+S ¿Quieres pan con queso? = Möchtest du Brot mit Käse?
+S Quiero pan con jamón. = Ich möchte Brot mit Schinken.
+S Una tortilla para_mí, por_favor. = Eine Tortilla für mich, bitte.
+S Las aceitunas están muy ricas. = Die Oliven schmecken sehr gut.
+S Comemos tapas en el bar. = Wir essen Tapas in der Bar.
+S ¿Qué quieres beber? = Was möchtest du trinken?
+S Yo bebo vino y ella bebe agua. = Ich trinke Wein und sie trinkt Wasser.
+S No como jamón. = Ich esse keinen Schinken.
+S ¿Coméis aquí? = Esst ihr hier?
+S La mesa está aquí. = Der Tisch ist hier.
+S El camarero es muy amable. = Der Kellner ist sehr nett.
+S El queso está muy rico. = Der Käse schmeckt sehr gut.
+S ¿Quieres algo_más? = Möchtest du noch etwas?
+S La cuenta, por_favor. = Die Rechnung, bitte.
+S ¿Cuánto_es? – Diez euros. = Wie viel kostet das? – Zehn Euro.
+X amable | nett; freundlich
+G Ein und eine: un und una
+> **un** steht vor männlichen, **una** vor weiblichen Nomen. In der Mehrzahl werden **el** und **la** zu **los** und **las**.
+> | el café | un café | los cafés |
+> | la tapa | una tapa | las tapas |
+> Sonderfall: **agua** ist weiblich, heißt aber **el** agua und **un** agua, weil sich „la agua“ schlecht spricht.
+> ~ Quiero un agua y una tapa. = Ich möchte ein Wasser und eine Tapa.
+G Bestellen mit querer
+> **querer** wechselt bei fast allen Formen von **e** zu **ie**. Nur **nosotros** und **vosotros** behalten das **e**.
+> | yo | qu**ie**ro |
+> | tú | qu**ie**res |
+> | él / ella | qu**ie**re |
+> | nosotros | qu**e**remos |
+> | vosotros | qu**e**réis |
+> | ellos / ellas | qu**ie**ren |
+> In Spanien bestellt man locker und kurz. **Un café, por favor** ist völlig höflich.
+> ~ Queremos dos cervezas, por_favor. = Wir möchten zwei Bier, bitte.
+D In der Tapas-Bar | A=Camarero | B=Jonas | C=Lucía
+A: ¡Buenas_tardes! ¿Qué queréis beber? = Guten Tag! Was möchtet ihr trinken?
+B: Una cerveza para_mí, por_favor. = Ein Bier für mich, bitte.
+C: Y yo quiero un vino. = Und ich möchte einen Wein.
+A: ¿Queréis comer algo_más? = Möchtet ihr noch etwas essen?
+C: Sí, aceitunas y una tortilla. = Ja, Oliven und eine Tortilla.
+B: ¡La tortilla está muy rica! = Die Tortilla schmeckt sehr gut!
+C: La cuenta, por_favor. ¿Cuánto_es? = Die Rechnung, bitte. Wie viel kostet das?
+A: Doce euros. ¡Gracias y hasta_luego! = Zwölf Euro. Danke und bis bald!

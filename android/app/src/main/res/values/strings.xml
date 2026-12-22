@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Tapa a Tapa</string>
+    <string name="title_activity_main">Tapa a Tapa</string>
+    <string name="package_name">de.tapaatapa.app</string>
+    <string name="custom_url_scheme">de.tapaatapa.app</string>
+</resources>

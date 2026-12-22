@@ -1,0 +1,52 @@
+// Rollen-Missionen, Aufbau: I Lage, Z Ziel, N Gegenüber, + richtige Antwort, - falsche Antwort mit Erklärung
+
+@mission m1 | e1u2 | Fest auf der Dachterrasse | 🌇 | Lucía
+I Du bist Alex aus Deutschland und neu in Madrid. Auf einer Dachterrasse spricht dich jemand an.
+Z Stell dich vor
+Z Sag, woher du kommst und wo du wohnst
+Z Verabschiede dich
+N ¡Hola! ¿Cómo te_llamas? = Hallo! Wie heißt du?
++ Me_llamo Alex. ¿Y tú? = Ich heiße Alex. Und du?
+- Se_llama Alex. = Er heißt Alex. | Das klingt, als ginge es um jemand anderen. „Ich heiße“ ist „me llamo“.
+- Estoy bien, gracias. = Mir geht es gut, danke. | Gefragt wurde nach deinem Namen, nicht wie es dir geht.
+N Me_llamo Lucía. ¿De_dónde eres? = Ich heiße Lucía. Woher kommst du?
++ Soy de Alemania. = Ich komme aus Deutschland.
+- Estoy de Alemania. = (falsch) Ich bin aus Deutschland. | Bei der Herkunft nimmt man „ser“, also „soy“.
+- Vivo en una casa. = Ich wohne in einem Haus. | Das stimmt vielleicht, aber Lucía fragt nach deiner Herkunft.
+N ¡Hablas muy bien español! ¿Vives en Madrid? = Du sprichst sehr gut Spanisch! Wohnst du in Madrid?
++ Sí, vivo en Madrid. = Ja, ich wohne in Madrid.
+- Sí, vives en Madrid. = Ja, du wohnst in Madrid. | „vives“ heißt „du wohnst“. Von dir selbst sagst du „vivo“.
+- No, gracias. = Nein, danke. | Das passt, wenn dir jemand etwas anbietet.
+* Es ist spät geworden.
+N ¡Muy bien! Buenas_noches, Alex. = Sehr schön! Gute Nacht, Alex.
++ ¡Buenas_noches y hasta_luego! = Gute Nacht und bis bald!
+- ¡Buenos_días, Lucía! = Guten Morgen, Lucía! | Dafür ist es zu spät am Abend.
+- De_nada. = Gern geschehen. | Das antwortet man auf „gracias“.
+N ¡Hasta_luego! = Bis bald!
+X Alex | Alex (Name)
+
+@mission m2 | e1u3 | Allein an der Theke | 🍽️ | Kellner
+I Du sitzt in einer Bar in Sevilla und hast Hunger und Durst. Fleisch isst du nicht.
+Z Bestell etwas zu trinken
+Z Such dir etwas ohne Fleisch aus
+Z Bezahle
+N ¡Buenas_tardes! ¿Qué quieres beber? = Guten Tag! Was möchtest du trinken?
++ Un agua, por_favor. = Ein Wasser, bitte.
+- Una tortilla, por_favor. = Eine Tortilla, bitte. | Gefragt wurde nach einem Getränk.
+- Bebe agua. = Er trinkt Wasser. | „bebe“ ist die Form für „er“ oder „sie“. Zum Bestellen reicht „Un agua, por favor“.
+N ¿Y para comer? ¿Quieres pan con jamón? = Und zu essen? Möchtest du Brot mit Schinken?
++ No como jamón. Quiero pan con queso. = Ich esse keinen Schinken. Ich möchte Brot mit Käse.
+- Sí, con jamón, por_favor. = Ja, mit Schinken, bitte. | Du isst doch kein Fleisch.
+- La cuenta, por_favor. = Die Rechnung, bitte. | Noch hast du nichts gegessen.
+N Muy bien. ¿Algo_más? = Sehr gern. Noch etwas?
++ Sí, unas aceitunas. = Ja, ein paar Oliven.
+- Sí, una camarero. = (falsch) Ja, eine Kellner. | „camarero“ ist männlich, und bestellen kannst du ihn auch nicht.
+- Hasta_luego. = Bis später. | Dann bekämst du dein Essen nicht mehr.
+* Nach dem Essen winkst du dem Kellner.
+N ¿Qué_tal el queso? = Wie war der Käse?
++ Muy rico. ¿Cuánto_es? = Sehr lecker. Wie viel macht das?
+- Muy rica. ¿Cuánto_es? = Sehr lecker. Wie viel macht das? | „el queso“ ist männlich, also „rico“.
+- Estoy muy rico. = Ich bin sehr lecker. | Oha. Gemeint ist der Käse, nicht du.
+N Doce euros. ¡Gracias y hasta_luego! = Zwölf Euro. Danke und bis bald!
+X para | für
+X unas | ein paar; einige (weiblich)

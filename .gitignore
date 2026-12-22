@@ -1,0 +1,10 @@
+node_modules
+dist
+src/data/generated/
+*.log
+graphify-out/
+
+# Signierschlüssel nie einchecken
+*.keystore
+*.jks
+

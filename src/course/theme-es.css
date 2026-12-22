@@ -1,0 +1,206 @@
+/* Look von Tapa a Tapa: Kacheln in Blau und Weiß, Terrakotta, Sonne. Überschreibt nur Farben und Material aus look.css. */
+:root {
+  --hz-font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --bg: #fbf6ec;
+  --surface-2: #f2e9d9;
+  --ink: #1b2433;
+  --muted: #636a76;
+  --line: #ebe1cf;
+  --line-strong: #d6c8af;
+  --accent: #b4461f;
+  --accent-soft: #fae6db;
+  --shadow: 0 1px 1px rgba(70, 45, 15, 0.05), 0 10px 24px -14px rgba(70, 45, 15, 0.25);
+  --tusche: linear-gradient(#2b64a6, #1d4e89 55%, #163e6f);
+  --tusche-ink: #fff;
+  --jade-edge: #1d4e89;
+  --jade-deep: #133459;
+  --cast: rgba(70, 45, 15, 0.3);
+  --jade-rod: linear-gradient(#f3bd54, #e39a1f 50%, #c47d0e);
+  --groove: #eee3cf;
+  --groove-shade: rgba(90, 60, 20, 0.22);
+  --halo: rgba(232, 163, 23, 0.22);
+  --az-bg: #fffdf8;
+  --az-edge: #d9cdb8;
+  --az-blue: #1d4e89;
+  --az-sun: #e8a317;
+  --az-terra: #b4461f;
+  --az-shadow: rgba(40, 25, 5, 0.22);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #10151e;
+    --surface: #1a212d;
+    --surface-2: #232c3a;
+    --ink: #eef1f6;
+    --muted: #9aa4b3;
+    --line: #283242;
+    --line-strong: #3b485c;
+    --accent: #f08a5d;
+    --accent-soft: #3a2118;
+    --shadow: 0 1px 1px rgba(0, 0, 0, 0.3), 0 12px 24px -14px #000;
+    --tusche: linear-gradient(#4d8bd1, #3672b6 55%, #2c61a0);
+    --tusche-ink: #fff;
+    --cast: rgba(0, 0, 0, 0.7);
+    --groove: #0b0f16;
+    --groove-shade: rgba(0, 0, 0, 0.7);
+    --halo: rgba(232, 163, 23, 0.12);
+    --az-bg: #e9e3d6;
+    --az-edge: #0b0f16;
+    --az-shadow: rgba(0, 0, 0, 0.45);
+  }
+}
+:root[data-theme='dark'] {
+  --bg: #10151e;
+  --surface: #1a212d;
+  --surface-2: #232c3a;
+  --ink: #eef1f6;
+  --muted: #9aa4b3;
+  --line: #283242;
+  --line-strong: #3b485c;
+  --accent: #f08a5d;
+  --accent-soft: #3a2118;
+  --shadow: 0 1px 1px rgba(0, 0, 0, 0.3), 0 12px 24px -14px #000;
+  --tusche: linear-gradient(#4d8bd1, #3672b6 55%, #2c61a0);
+  --tusche-ink: #fff;
+  --cast: rgba(0, 0, 0, 0.7);
+  --groove: #0b0f16;
+  --groove-shade: rgba(0, 0, 0, 0.7);
+  --halo: rgba(232, 163, 23, 0.12);
+  --az-bg: #e9e3d6;
+  --az-edge: #0b0f16;
+  --az-shadow: rgba(0, 0, 0, 0.45);
+}
+
+.brand-mark {
+  background: linear-gradient(160deg, #2b64a6, #163e6f);
+  box-shadow: inset 0 0 0 2px #163e6f, inset 0 0 0 3px rgba(255, 246, 238, 0.7), 0 2px 5px -1px rgba(15, 40, 80, 0.5);
+}
+.azulejos {
+  width: 304px;
+  height: 320px;
+  display: block;
+  margin: 0 auto;
+}
+/* statt des Jade-Sockels nur der Knopf */
+.jade {
+  height: 150px;
+}
+.course {
+  box-shadow: 0 -10px 22px -12px rgba(70, 45, 15, 0.35);
+}
+.stage-go.btn-primary {
+  background: var(--tusche);
+  color: var(--tusche-ink);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 2px 3px rgba(0, 0, 0, 0.25), 0 14px 22px -10px rgba(20, 50, 95, 0.6);
+}
+
+/* Kacheln statt Mahjong-Steine */
+.mj,
+.coin {
+  font-family: var(--hz-font);
+  font-weight: 700;
+}
+.mj {
+  height: 48px;
+  font-size: 23px;
+  border-radius: 8px;
+  color: #1d4e89;
+  background: linear-gradient(160deg, #fffefa, #f6efe1);
+  box-shadow: inset 0 0 0 2px #fffdf8, inset 0 0 0 4px #1d4e89, 0 3px 0 #d9cdb8, 0 10px 12px -6px var(--cast);
+}
+.mj-locked {
+  background: linear-gradient(160deg, #3a74b6, #1d4e89 60%, #163e6f);
+  box-shadow: inset 0 0 0 2px #1d4e89, inset 0 0 0 4px rgba(255, 253, 248, 0.55), 0 3px 0 #133459, 0 10px 12px -6px var(--cast);
+}
+
+/* Wörter sind länger als Schriftzeichen: kleiner setzen und umbrechen lassen */
+.intro-hz.hz,
+.prompt-hz.hz,
+.word-hero-hz.hz,
+.fc-hz.hz,
+.duel-hz.hz,
+.conf-hz.hz {
+  font-size: clamp(1.6rem, 8vw, 2.3rem);
+  line-height: 1.2;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.opt-hz.hz,
+.newword-hz.hz,
+.match-item .hz,
+.chip-btn .hz,
+.word-row-hz.hz {
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.zh-text {
+  row-gap: 2px;
+}
+.zh-sm {
+  font-size: 1rem;
+}
+.zh-md {
+  font-size: 1.1rem;
+}
+.zh-lg {
+  font-size: 1.35rem;
+}
+.tok {
+  padding: 0;
+}
+
+.verb-forms {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  width: 100%;
+  margin: 10px 0;
+}
+.verb-form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 7px 12px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--surface-2);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+.key-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 12px;
+}
+.key-row .btn {
+  min-width: 36px;
+  padding-inline: 8px;
+}
+.sound-list li {
+  margin-bottom: 10px;
+}
+.tip-say {
+  display: inline-flex;
+  margin: 1px 2px;
+  padding: 1px 8px;
+  vertical-align: baseline;
+}
+.mini-card:disabled .mj,
+.mode:disabled .mj,
+.dimmed .mj {
+  background: linear-gradient(160deg, #3a74b6, #1d4e89 60%, #163e6f);
+}
+.switch:checked {
+  background: linear-gradient(#163e6f, #2b64a6);
+}
+input[type='range'] {
+  accent-color: #1d4e89;
+}
+.audio-xl {
+  background: radial-gradient(circle at 34% 24%, #7fb0e6, #2b64a6 46%, #133459);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.6), inset 0 -5px 10px rgba(10, 30, 60, 0.45), 0 16px 20px -10px var(--cast);
+}

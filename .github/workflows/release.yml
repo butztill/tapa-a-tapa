@@ -1,0 +1,76 @@
+name: Neue Version veröffentlichen
+
+# Nur von Hand: Actions → „Neue Version veröffentlichen“ → „Run workflow“ auf main.
+# Braucht den Signierschlüssel in den Repo-Secrets, siehe README.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+
+      - name: Web-App testen und bauen
+        run: |
+          npm ci
+          npm test
+          npm run build
+
+      - name: Android-Projekt aktualisieren
+        run: npx cap sync android
+
+      - name: Signierschlüssel aus Secrets holen
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "::error::Secret ANDROID_KEYSTORE_BASE64 fehlt (siehe README, Abschnitt „Signierschlüssel“)."
+            exit 1
+          fi
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.keystore"
+          echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/release.keystore" >> "$GITHUB_ENV"
+
+      - name: APK bauen und Update-Liste unterschreiben
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          (cd android && ./gradlew testReleaseUnitTest assembleRelease --no-daemon --stacktrace)
+          mkdir -p out
+          cp android/app/build/outputs/apk/release/app-release.apk "out/TapaATapa-1.${{ github.run_number }}.apk"
+          java scripts/SignUpdate.java ${{ github.run_number }} out out/update.json
+          rm "$ANDROID_KEYSTORE_PATH"
+
+      - name: Release veröffentlichen
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.${{ github.run_number }}
+          target_commitish: ${{ github.sha }}
+          name: Tapa a Tapa 1.${{ github.run_number }}
+          make_latest: true
+          fail_on_unmatched_files: true
+          files: out/*
+          body: |
+            „Tapa a Tapa“ – Spanisch lernen, Häppchen für Häppchen (Probeversion für Android).
+
+            Die `.apk` auf dem Handy herunterladen und öffnen. Android fragt beim ersten Mal, ob der Browser Apps installieren darf. Danach meldet sich die App selbst, wenn es eine neue Version gibt.

@@ -1,0 +1,43 @@
+name: Testen
+
+# Prüft jeden Stand, veröffentlicht nichts. Neue Versionen gibt es nur über release.yml.
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+
+      - name: Web-App testen und bauen
+        run: |
+          npm ci
+          npm test
+          npm run build
+
+      - name: Android-Projekt aktualisieren
+        run: npx cap sync android
+
+      - name: Android testen und bauen
+        working-directory: android
+        run: ./gradlew testDebugUnitTest assembleDebug --no-daemon --stacktrace
