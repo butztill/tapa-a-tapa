@@ -4,6 +4,7 @@ import { WORDS, shortGloss } from '../data';
 import type { Exercise, TipId } from '../lib/exercises';
 import { AudioButton } from '../components/common';
 import { PERSONS, PERSONS_DE } from '../components/WordForms';
+import { tenseInfo } from '../lib/tenses';
 import { checkSpelling } from '../lib/spelling';
 import { playSound } from '../lib/sound';
 import { speak } from '../lib/tts';
@@ -88,8 +89,9 @@ export function ArticleEx({ ex, locked, setReady, registerCheck }: ExProps<Extra
 
 export function ConjEx({ ex, locked, setReady, registerCheck }: ExProps<Extract<Exercise, { kind: 'conj' }>>) {
   const w = WORDS[ex.word];
-  const answer = w.forms![ex.person];
-  const person = PERSONS[ex.person];
+  const answer = (ex.tense ? w.tenses![ex.tense] : w.forms!)[ex.person];
+  const tense = tenseInfo(ex.tense);
+  const person = `${tense.before ? `${tense.before} ` : ''}${PERSONS[ex.person]}`;
   const [sel, setSel] = useState<string | null>(null);
   useEffect(() => {
     setReady(sel !== null);
@@ -120,6 +122,11 @@ export function ConjEx({ ex, locked, setReady, registerCheck }: ExProps<Extract<
         <div className="muted">
           {PERSONS_DE[ex.person]} · <strong lang={COURSE.lang}>{w.h}</strong> ({shortGloss(w.g)})
         </div>
+        {ex.tense && (
+          <div className="small">
+            <span className="tag">{tense.name}</span> <span className="muted">{tense.hint}</span>
+          </div>
+        )}
       </div>
       <Options options={ex.options} answer={answer} sel={sel} locked={locked} onPick={setSel} />
     </div>
@@ -301,7 +308,7 @@ export const TIPS_ES: Partial<Record<TipId, Tip>> = {
         <p>
           yo habl<strong>o</strong> · tú habl<strong>as</strong> · él/ella habl<strong>a</strong> · nosotros habl<strong>amos</strong> · vosotros habl<strong>áis</strong> · ellos habl<strong>an</strong>
         </p>
-        <p className="small muted">Beim höflichen „Sie“ (usted) nimmst du die Form von él/ella. Wähle in der Aufgabe die Form, die zur Person passt.</p>
+        <p className="small muted">Beim höflichen „Sie“ (usted) nimmst du die Form von él/ella. Wähle in der Aufgabe die Form, die zur Person passt. Später kommen Vergangenheit, Zukunft und mehr dazu, dann steht die Zeitform unter dem Verb.</p>
       </>
     ),
   },

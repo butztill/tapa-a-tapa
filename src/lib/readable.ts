@@ -31,7 +31,7 @@ export function sentencePool(): PoolSentence[] {
   for (const u of UNITS) unitSentences(u).forEach(add);
   for (const s of STORIES) s.sentences.forEach(add);
   for (const list of Object.values(EXAMPLES))
-    for (const e of list) add({ ...e, words: e.tokens.flatMap((t) => wordOf(t)?.id ?? []) });
+    for (const e of list) add({ ...e, words: e.words ?? e.tokens.flatMap((t) => wordOf(t)?.id ?? []) });
   pool = out;
   return out;
 }

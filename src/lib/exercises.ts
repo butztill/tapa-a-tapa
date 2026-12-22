@@ -12,11 +12,14 @@ import {
   wordOf,
   shortGloss,
   unitSentences,
+  TENSE_UNITS,
   type Sentence,
+  type Tense,
   type Unit,
 } from '../data';
 import { getState, listeningEnabled } from './store';
 import { SETTLED_IVL } from './srs';
+import { knownTenses } from './tenses';
 import { armOf, type Arms } from './experiment';
 import { GUESS_WORDS } from './guessWords';
 import { toneVariants } from './pinyin';
@@ -47,7 +50,7 @@ export type Exercise =
   /** Spanisch: el oder la? */
   | { kind: 'article'; word: string }
   /** Spanisch: passende Verbform zur Person (0 = yo … 5 = ellos) */
-  | { kind: 'conj'; word: string; person: number; options: string[] };
+  | { kind: 'conj'; word: string; person: number; options: string[]; /** ohne Angabe Gegenwart */ tense?: Tense };
 
 export type TipId = 'bausteine' | 'welcome' | 'intro' | 'pinyin' | 'tone' | 'listen' | 'match' | 'build' | 'fill' | 'write' | 'speak' | 'type' | 'measure' | 'article' | 'conj';
 
@@ -238,7 +241,13 @@ const pick = <T,>(arr: T[]): T => arr[Math.floor(Math.random() * arr.length)];
 const sample = <T,>(arr: T[], n: number): T[] => shuffle(arr).slice(0, n);
 
 const contentTokens = (s: Sentence) => s.tokens.filter((t) => !isPunct(t));
-const glossKey = (id: string) => shortGloss(WORDS[id].g).toLowerCase();
+const glossKeys = new Map<string, string>();
+/** Kurze Bedeutung zum Vergleichen; gemerkt, weil jede Aufgabe alle bisherigen Wörter durchgeht */
+function glossKey(id: string): string {
+  let key = glossKeys.get(id);
+  if (key === undefined) glossKeys.set(id, (key = shortGloss(WORDS[id].g).toLowerCase()));
+  return key;
+}
 
 /** Wörter bis einschließlich Einheit (für Distraktoren) */
 function wordsUpTo(unitIdx: number): string[] {
@@ -279,12 +288,22 @@ export function mcExercise(word: string, mode: McMode, pool: string[]): Exercise
 /** Ab der zweiten Einheit sind alle sechs Personen erklärt, davor nur yo, tú und él/ella */
 const personsKnown = () => (UNITS[1]?.words.some((w) => getState().srs[w]) ? 6 : 3);
 
+/** Jede zweite Aufgabe in der Gegenwart, sonst eine schon gelernte Zeitform */
+const pickTense = (known: Tense[]) => (known.length && Math.random() < 0.5 ? pick(known) : undefined);
+
 /** Spanisch: Artikel bei Nomen, Verbform bei Verben, sonst nichts */
-export function formExercise(word: string, persons = personsKnown()): Exercise | null {
+export function formExercise(word: string, persons = personsKnown(), tense = pickTense(knownTenses(getState()))): Exercise | null {
   const w = WORDS[word];
   if (w.art) return { kind: 'article', word };
   if (!w.forms) return null;
   const person = Math.floor(Math.random() * persons);
+  if (tense && w.tenses) {
+    // Zwei andere Personen und dieselbe Person in der Gegenwart: So zählen Endung und Zeit
+    const right = w.tenses[tense][person];
+    const others = sample([...new Set(w.tenses[tense])].filter((f) => f !== right), 3);
+    const wrong = w.forms[person] === right ? others : [w.forms[person], ...others.filter((f) => f !== w.forms![person])].slice(0, 3);
+    return { kind: 'conj', word, person, tense, options: shuffle([right, ...wrong]) };
+  }
   const right = w.forms[person];
   return { kind: 'conj', word, person, options: shuffle([right, ...sample([...new Set(w.forms)].filter((f) => f !== right), 3)]) };
 }
@@ -335,7 +354,7 @@ export function buildExercise(s: Sentence, mode: 'zh' | 'de' | 'listen', others:
 }
 
 export function fillExercise(s: Sentence, prefer: string[], pool: string[]): Exercise | null {
-  const idxs = s.tokens.map((t, i) => ({ t, i })).filter(({ t }) => WORDS[t]);
+  const idxs = s.tokens.map((t, i) => ({ t, i })).filter(({ t }) => WORDS[t] && s.words.includes(t));
   if (!idxs.length || contentTokens(s).length < 3) return null;
   const preferred = idxs.filter(({ t }) => prefer.includes(t));
   const { t, i } = pick(preferred.length ? preferred : idxs);
@@ -536,7 +555,10 @@ export function grammarSession(unitId: string): SessionSpec | null {
   });
   if (!COURSE.hanzi) {
     const byForm = (test: (w: string) => unknown) => sample(unit.words.filter(test), 3).flatMap((w) => formExercise(w, getUnitIndex(unitId) ? 6 : 3) || []);
-    ex.unshift(...byForm((w) => WORDS[w].forms), ...byForm((w) => WORDS[w].art));
+    // Erklärt die Einheit eine neue Zeitform, wird sie mit allen bisherigen Verben geübt
+    const fresh = (Object.keys(TENSE_UNITS) as Tense[]).find((t) => TENSE_UNITS[t] === unitId);
+    const verbs = fresh ? sample(pool.filter((w) => WORDS[w].tenses), 6).flatMap((w) => formExercise(w, 6, fresh) || []) : byForm((w) => WORDS[w].forms);
+    ex.unshift(...verbs, ...byForm((w) => WORDS[w].art));
   }
   return { title: `${unit.title} · Grammatik`, kind: 'grammar', id: unitId, exercises: ex };
 }
@@ -570,7 +592,7 @@ export function dialogueSession(unitId: string): SessionSpec | null {
 /** Sätze, die ein Wort enthalten */
 function sentencesWith(word: string): Sentence[] {
   const ex = EXAMPLES[word] || [];
-  return ex.map((e) => ({ ...e, words: e.tokens.flatMap((t) => wordOf(t)?.id ?? []) }));
+  return ex.map((e) => ({ ...e, words: e.words ?? e.tokens.flatMap((t) => wordOf(t)?.id ?? []) }));
 }
 
 /** Nummer des Satzes unter den Beispielsätzen des Wortes (-1 = keiner davon) */
@@ -777,7 +799,8 @@ export function examSession(level: number): SessionSpec {
   const m = mw.length ? measureExercise(pick(mw)) : null;
   if (m) ex.push({ ...m, section: 'Schreiben' });
   if (!COURSE.hanzi) {
-    sample(levelWords.filter((w) => WORDS[w].forms), 3).forEach((w) => ex.push({ ...formExercise(w, 6)!, section: 'Schreiben' }));
+    const taught = (Object.keys(TENSE_UNITS) as Tense[]).filter((t) => units.some((u) => u.id === TENSE_UNITS[t]));
+    sample(levelWords.filter((w) => WORDS[w].forms), 3).forEach((w) => ex.push({ ...formExercise(w, 6, pickTense(taught))!, section: 'Schreiben' }));
     sample(levelWords, 2).forEach((w) => ex.push({ kind: 'type', word: w, section: 'Schreiben' }));
   }
   sample(levelWords.filter((w) => [...w].length <= 2), 1).forEach((w) => {

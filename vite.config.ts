@@ -22,7 +22,7 @@ export default defineConfig({
       manifest: {
         name: 'Tapa a Tapa – Spanisch lernen',
         short_name: 'Tapa a Tapa',
-        description: 'Offline Spanisch lernen, Häppchen für Häppchen (A1)',
+        description: 'Offline Spanisch lernen, Häppchen für Häppchen (A1 bis B1)',
         lang: 'de',
         start_url: './',
         scope: './',

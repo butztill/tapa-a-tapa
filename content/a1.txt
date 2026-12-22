@@ -3,12 +3,17 @@
 // @unit id | Titel | Untertitel | Emoji | Zeichen auf dem Stein
 // W wort | deutsch                          sonstiges Lernwort
 // N wort el|la | deutsch [| Mehrzahl]       Nomen mit Artikel, Mehrzahl nur bei Ausnahmen
-// V verb | deutsch | sechs Formen           Präsens: yo tú él nosotros vosotros ellos
+// V verb | deutsch [| ie ue i í ú] [3]      Verb, alle Formen bildet scripts/conjugate.mjs. Dahinter der Stammwechsel
+//                                           (pensar ie → pienso), 3 = nur in der dritten Person üblich (gustar)
+//                                           Statt des Kürzels gehen auch alle sechs Präsensformen, sie werden geprüft
 // A adjektiv | deutsch [| f mpl fpl]        Adjektiv, Formen nur bei Ausnahmen
 // X wort | deutsch                          nur Glossar (Namen, Artikel)
 // S satz = deutsch                          Beispielsatz
+// T ind                                     Ab dieser Einheit wird die Zeitform geübt: perf ind imp fut cond sub pas
 // G, >, > ~, > |, D und A: / B:   Grammatik, Beispiel, Tabelle, Dialog mit Sprechern
 // Mehrteilige Wörter stehen mit Unterstrich: Buenos_días
+// Gehört eine Form zu mehreren Wörtern, legt {} das richtige fest: fue{ir}
+// npm run data -- --pruefen listet mehrdeutige Formen und Wörter auf, die vor ihrer Einheit vorkommen
 
 @unit e1u1 | ¡Hola! | Begrüßen und verabschieden | 👋 | 👋
 W hola | hallo
@@ -37,11 +42,11 @@ W adiós | auf Wiedersehen
 X Ana | Ana (Name)
 X Pablo | Pablo (Name)
 X el | der (männlicher Artikel)
-X la | die (weiblicher Artikel)
+X la | die (weiblicher Artikel); als Objekt: sie
 X un | ein (männlich)
 X una | eine (weiblich)
-X los | die (Mehrzahl, männlich)
-X las | die (Mehrzahl, weiblich)
+X los | die (Mehrzahl, männlich); als Objekt: sie
+X las | die (Mehrzahl, weiblich); als Objekt: sie
 X cómo | wie
 S ¡Hola, Ana! = Hallo, Ana!
 S ¡Buenos_días! ¿Qué_tal? = Guten Morgen! Wie geht’s?
@@ -242,3 +247,610 @@ C: Sí, aceitunas y una tortilla. = Ja, Oliven und eine Tortilla.
 B: ¡La tortilla está muy rica! = Die Tortilla schmeckt sehr gut!
 C: La cuenta, por_favor. ¿Cuánto_es? = Die Rechnung, bitte. Wie viel kostet das?
 A: Doce euros. ¡Gracias y hasta_luego! = Zwölf Euro. Danke und bis bald!
+
+@unit e1u4 | Números | Zählen, Alter, Telefonnummer | 🔢 | 🔢
+W uno | eins
+W dos | zwei
+W tres | drei
+W cuatro | vier
+W cinco | fünf
+W seis | sechs
+W siete | sieben
+W ocho | acht
+W nueve | neun
+W diez | zehn
+W veinte | zwanzig
+W treinta | dreißig
+W cien | hundert
+V tener | haben | tengo tienes tiene tenemos tenéis tienen
+N año el | Jahr
+A cuánto | wie viel
+N número el | Nummer; Zahl
+N teléfono el | Telefon
+N niño el | Junge; Kind
+N niña la | Mädchen
+N euro el | Euro
+N persona la | Person; Mensch
+W más | mehr; plus
+W menos | weniger; minus
+W o | oder
+X once | elf
+X trece | dreizehn
+X catorce | vierzehn
+X quince | fünfzehn
+X dieciséis | sechzehn
+X diecisiete | siebzehn
+X dieciocho | achtzehn
+X diecinueve | neunzehn
+X veintiuno | einundzwanzig
+X veintidós | zweiundzwanzig
+X veinticinco | fünfundzwanzig
+X cuarenta | vierzig
+X cincuenta | fünfzig
+X sesenta | sechzig
+X setenta | siebzig
+X ochenta | achtzig
+X noventa | neunzig
+X son_las | es ist (Uhrzeit)
+S Uno, dos, tres. = Eins, zwei, drei.
+S Cuatro más cinco son nueve. = Vier plus fünf ist neun.
+S Diez menos dos son ocho. = Zehn minus zwei ist acht.
+S Siete más seis son trece. = Sieben plus sechs ist dreizehn.
+S ¿Cuántos años tienes? = Wie alt bist du?
+S Tengo treinta años. = Ich bin dreißig Jahre alt.
+S El niño tiene cinco años. = Der Junge ist fünf Jahre alt.
+S La niña tiene ocho años. = Das Mädchen ist acht Jahre alt.
+S ¿Tienes teléfono? = Hast du ein Telefon?
+S ¿Cuál es tu número de teléfono? = Wie ist deine Telefonnummer?
+S Mi número es el seis, uno, cero. = Meine Nummer ist die sechs, eins, null.
+S Son veinte euros. = Das macht zwanzig Euro.
+S Un café, un euro. = Ein Kaffee, ein Euro.
+S Somos cuatro personas. = Wir sind vier Personen.
+S Tenemos una mesa para dos personas. = Wir haben einen Tisch für zwei Personen.
+S ¿Quieres una tapa o dos? = Möchtest du eine Tapa oder zwei?
+S Cien personas viven aquí. = Hier wohnen hundert Menschen.
+S Tengo tres amigos en España. = Ich habe drei Freunde in Spanien.
+S ¿Cuántas cervezas quieren? = Wie viele Biere möchten sie?
+S Más pan, por_favor. = Mehr Brot, bitte.
+S Lucía tiene veintidós años. = Lucía ist zweiundzwanzig Jahre alt.
+S ¿Tenéis diez euros? = Habt ihr zehn Euro?
+X cero | null
+X cuál | welcher; welche
+X para | für
+G Wie alt bist du? Alter mit tener
+> Im Spanischen **ist** man nicht dreißig, man **hat** dreißig Jahre. Deshalb nimmt man **tener**, nicht ser.
+> | yo | tengo |
+> | tú | tienes |
+> | él / ella | tiene |
+> | nosotros | tenemos |
+> | vosotros | tenéis |
+> | ellos / ellas | tienen |
+> ~ Tengo veinticinco años. = Ich bin fünfundzwanzig.
+G Zahlen bis 100
+> Bis 30 schreibt man die Zahlen in einem Wort, ab 31 mit **y**: treinta y uno, cuarenta y dos.
+> | 11–15 | once, doce, trece, catorce, quince |
+> | 16–19 | dieciséis, diecisiete, dieciocho, diecinueve |
+> | 21, 22 … | veintiuno, veintidós … |
+> | 40–90 | cuarenta, cincuenta, sesenta, setenta, ochenta, noventa |
+> Anders als im Deutschen kommt der Zehner immer zuerst.
+> ~ Tengo cuarenta y dos años. = Ich bin zweiundvierzig.
+G Wie viele? cuánto passt sich an
+> **cuánto** richtet sich nach dem Nomen: männlich oder weiblich, Einzahl oder Mehrzahl.
+> | ¿Cuánto pan? | Wie viel Brot? |
+> | ¿Cuánta leche? | Wie viel Milch? |
+> | ¿Cuántos años? | Wie viele Jahre? |
+> | ¿Cuántas personas? | Wie viele Personen? |
+> ~ ¿Cuántas personas sois? = Wie viele Personen seid ihr?
+D Ein Tisch, bitte | A=Camarera | B=Pablo
+A: ¡Buenas_noches! ¿Cuántas personas sois? = Guten Abend! Wie viele Personen seid ihr?
+B: Somos cinco, tres hombres y dos niños. = Wir sind zu fünft, drei Männer und zwei Kinder.
+A: ¿Cuántos años tienen los niños? = Wie alt sind die Kinder?
+B: Cuatro y siete años. = Vier und sieben Jahre.
+A: Muy bien. ¿Y un número de teléfono? = Sehr gut. Und eine Telefonnummer?
+B: Sí, es el seis, dos, cero, nueve, uno. = Ja, sie lautet sechs, zwei, null, neun, eins.
+X hombres | Männer
+
+@unit e1u5 | Mi familia | Familie, Haustiere, Besitz | 👨‍👩‍👧 | 👪
+N familia la | Familie
+N madre la | Mutter
+N padre el | Vater
+N hermano el | Bruder
+N hermana la | Schwester
+N hijo el | Sohn
+N hija la | Tochter
+N abuelo el | Großvater
+N abuela la | Großmutter
+N marido el | Ehemann
+N mujer la | Frau; Ehefrau
+N hombre el | Mann
+N nombre el | Name
+W mi | mein; meine
+W tu | dein; deine
+W su | sein; ihr; Ihr
+A nuestro | unser
+A vuestro | euer
+N perro el | Hund
+N gato el | Katze
+W quién | wer
+A casado | verheiratet
+A joven | jung | jóvenes
+A mayor | älter; alt (bei Menschen)
+A guapo | hübsch; gut aussehend
+X mis | meine (Mehrzahl)
+X tus | deine (Mehrzahl)
+X sus | seine; ihre (Mehrzahl)
+X Toby | Toby (Name)
+X Carmen | Carmen (Name)
+S Mi familia es de Sevilla. = Meine Familie ist aus Sevilla.
+S Mi madre se_llama Carmen. = Meine Mutter heißt Carmen.
+S Mi padre trabaja en Madrid. = Mein Vater arbeitet in Madrid.
+S ¿Tienes hermanos? = Hast du Geschwister?
+S Tengo un hermano y una hermana. = Ich habe einen Bruder und eine Schwester.
+S Tenemos dos hijos. = Wir haben zwei Kinder.
+S Su hija tiene seis años. = Seine Tochter ist sechs Jahre alt.
+S Mi hijo vive en Alemania. = Mein Sohn lebt in Deutschland.
+S El abuelo está en casa. = Der Großvater ist zu Hause.
+S Mi abuela habla mucho. = Meine Großmutter redet viel.
+S Mi marido es alemán. = Mein Mann ist Deutscher.
+S La mujer de Pablo es muy guapa. = Pablos Frau ist sehr hübsch.
+S ¿Quién es el hombre? = Wer ist der Mann?
+S ¿Cuál es tu nombre? = Wie ist dein Name?
+S Nuestro perro se_llama Toby. = Unser Hund heißt Toby.
+S Nuestra casa tiene tres baños. = Unser Haus hat drei Bäder.
+S El gato bebe leche. = Die Katze trinkt Milch.
+S ¿Dónde vive vuestra familia? = Wo wohnt eure Familie?
+S ¿Es vuestro gato? = Ist das eure Katze?
+S ¿Estás casada, Lucía? = Bist du verheiratet, Lucía?
+S Mis padres son muy jóvenes. = Meine Eltern sind sehr jung.
+S Mi hermana mayor vive en Berlín. = Meine ältere Schwester lebt in Berlin.
+S El perro es joven, pero el gato es mayor. = Der Hund ist jung, aber die Katze ist alt.
+S ¿Tu marido habla español? = Spricht dein Mann Spanisch?
+X mucho | viel
+X baños | Badezimmer (Mehrzahl)
+G Mein, dein, sein: die Besitzwörter
+> **mi, tu, su** bekommen in der Mehrzahl nur ein **-s**. **nuestro** und **vuestro** richten sich auch nach dem Geschlecht.
+> | mein | mi perro | mis perros |
+> | dein | tu casa | tus casas |
+> | sein / ihr | su hijo | sus hijos |
+> | unser | nuestro gato | nuestra casa |
+> | euer | vuestro gato | vuestra casa |
+> **tu** ohne Akzent heißt dein, **tú** mit Akzent heißt du.
+> ~ Mis hermanos viven en España. = Meine Geschwister leben in Spanien.
+G Pablos Hund: Besitz mit de
+> Ein „Pablos“ gibt es nicht. Man sagt **der Hund von Pablo**: el perro **de** Pablo.
+> ~ La casa de mi abuela es muy grande. = Das Haus meiner Großmutter ist sehr groß.
+> ~ ¿Cómo se_llama el perro de Ana? = Wie heißt Anas Hund?
+G Hermanos: männliche Mehrzahl für alle
+> Bei gemischten Gruppen nimmt man die männliche Mehrzahl. **hermanos** sind also Brüder oder Geschwister, **padres** Väter oder Eltern, **hijos** Söhne oder Kinder.
+> ~ Mis abuelos tienen cinco hijos. = Meine Großeltern haben fünf Kinder.
+D Das Familienfoto | A=Jonas | B=Lucía
+A: ¿Quién es la mujer joven? = Wer ist die junge Frau?
+B: Es mi hermana. Se_llama Ana. = Das ist meine Schwester. Sie heißt Ana.
+A: ¡Es muy guapa! ¿Está casada? = Sie ist sehr hübsch! Ist sie verheiratet?
+B: Sí, y tiene dos hijos. Su marido es alemán. = Ja, und sie hat zwei Kinder. Ihr Mann ist Deutscher.
+A: ¿Y el perro? ¿Es vuestro? = Und der Hund? Gehört der euch?
+B: No, es el perro de mis abuelos. = Nein, das ist der Hund meiner Großeltern.
+X grande | groß
+
+@unit e1u6 | ¿Qué hora es? | Uhrzeit, Wochentage, Datum | 🕒 | 🕒
+N hora la | Stunde; Uhrzeit
+W hoy | heute
+W mañana | morgen; der Morgen
+W ahora | jetzt
+N semana la | Woche
+N mes el | Monat
+N lunes el | Montag
+N martes el | Dienstag
+N miércoles el | Mittwoch
+N jueves el | Donnerstag
+N viernes el | Freitag
+N sábado el | Samstag
+N domingo el | Sonntag
+N fin_de_semana el | Wochenende | fines_de_semana
+N tarde la | Nachmittag
+W cuándo | wann
+W a | an; um; nach
+W media | halb
+N cuarto el | Viertel; Zimmer
+N minuto el | Minute
+N cumpleaños el | Geburtstag | cumpleaños
+V empezar | anfangen; beginnen | ie
+V terminar | enden; fertig werden
+A cerrado | geschlossen
+A abierto | geöffnet; offen
+X al | an den; zum (a + el)
+X del | von dem; vom (de + el)
+X enero | Januar
+X febrero | Februar
+X marzo | März
+X abril | April
+X mayo | Mai
+X junio | Juni
+X julio | Juli
+X agosto | August
+X septiembre | September
+X octubre | Oktober
+X noviembre | November
+X diciembre | Dezember
+X punto | Punkt
+X en_punto | Punkt (genau zur vollen Stunde)
+S ¿Qué hora es? = Wie spät ist es?
+S Es la una. = Es ist ein Uhr.
+S Son las tres de la tarde. = Es ist drei Uhr nachmittags.
+S Son las siete y media. = Es ist halb acht.
+S Son las ocho menos cuarto. = Es ist Viertel vor acht.
+S Son las diez y veinte. = Es ist zwanzig nach zehn.
+S Hoy es lunes. = Heute ist Montag.
+S Mañana es martes. = Morgen ist Dienstag.
+S Ahora no tengo tiempo. = Jetzt habe ich keine Zeit.
+S El miércoles trabajo en casa. = Am Mittwoch arbeite ich zu Hause.
+S El jueves es mi cumpleaños. = Am Donnerstag ist mein Geburtstag.
+S El viernes comemos en un bar. = Am Freitag essen wir in einer Bar.
+S El sábado estoy en Sevilla. = Am Samstag bin ich in Sevilla.
+S El domingo el museo está cerrado. = Am Sonntag ist das Museum geschlossen.
+S ¿Qué haces el fin_de_semana? = Was machst du am Wochenende?
+S Una semana tiene siete días. = Eine Woche hat sieben Tage.
+S Vivo un mes en Madrid. = Ich wohne einen Monat in Madrid.
+S ¿Cuándo es tu cumpleaños? = Wann hast du Geburtstag?
+S Mi cumpleaños es el dos de mayo. = Mein Geburtstag ist am zweiten Mai.
+S ¿A qué hora empiezas? = Um wie viel Uhr fängst du an?
+S Empiezo a las nueve. = Ich fange um neun an.
+S Terminamos a las seis. = Wir sind um sechs fertig.
+S El bar está abierto hoy. = Die Bar ist heute geöffnet.
+S Una hora tiene sesenta minutos. = Eine Stunde hat sechzig Minuten.
+S Trabajo por la mañana. = Ich arbeite vormittags.
+X tiempo | Zeit; Wetter
+X haces | du machst
+X museo | Museum
+X por | durch; für; am (Tageszeit)
+G Wie spät ist es?
+> Bei ein Uhr heißt es **es la una**, sonst immer **son las …**. Erst kommt die Stunde, dann die Minuten: mit **y** (nach) oder **menos** (vor).
+> | 2:00 | Son las dos. |
+> | 2:15 | Son las dos y cuarto. |
+> | 2:30 | Son las dos y media. |
+> | 2:45 | Son las tres menos cuarto. |
+> Achtung: **dos y media** ist halb **drei**, also zwei und eine halbe.
+> ~ Es la una y diez. = Es ist zehn nach eins.
+G Am Montag, um drei: Zeitangaben
+> Wochentage stehen mit **el**, ohne Präposition. In der Mehrzahl heißt es „jeden“. Bei der Uhrzeit fragt und antwortet man mit **a**.
+> | el lunes | am Montag |
+> | los lunes | montags |
+> | a las tres | um drei |
+> ~ Los domingos comemos con mis padres. = Sonntags essen wir bei meinen Eltern.
+> ~ La película empieza a las diez. = Der Film fängt um zehn an.
+G Das Datum
+> Man nimmt einfache Zahlen und **de**: el tres **de** mayo. Nur der Erste darf auch **el primero** heißen. Monate und Wochentage schreibt man klein.
+> ~ Hoy es el veinte de agosto. = Heute ist der zwanzigste August.
+D Wann treffen wir uns? | A=Ana | B=Pablo
+A: ¿Tienes tiempo el viernes? = Hast du am Freitag Zeit?
+B: ¿El viernes? No, trabajo hasta las diez. = Am Freitag? Nein, ich arbeite bis zehn.
+A: ¿Y el sábado por la tarde? = Und am Samstagnachmittag?
+B: Sí, muy bien. ¿A qué hora? = Ja, sehr gut. Um wie viel Uhr?
+A: A las cinco y media, en el bar. = Um halb sechs, in der Bar.
+B: ¡Perfecto! ¡Hasta el sábado! = Perfekt! Bis Samstag!
+X hasta | bis
+X película | Film
+X perfecto | perfekt
+
+@unit e1u7 | De compras | Preise, Dinge, dies und das | 🛍️ | 🛍️
+N tienda la | Laden; Geschäft
+N mercado el | Markt
+V comprar | kaufen
+V costar | kosten | ue
+V pagar | bezahlen
+V necesitar | brauchen
+N dinero el | Geld
+N tarjeta la | Karte
+N bolsa la | Tüte; Tasche
+N fruta la | Obst; Frucht
+N manzana la | Apfel
+N naranja la | Orange
+N tomate el | Tomate
+N huevo el | Ei
+N carne la | Fleisch
+N kilo el | Kilo
+N libro el | Buch
+A este | dieser; diese | esta estos estas
+W esto | das hier
+A ese | der da; jener | esa esos esas
+A caro | teuer
+A barato | billig; günstig
+A mucho | viel; sehr
+W algo | etwas
+W nada | nichts
+X medio | halb; ein halber
+S La tienda está cerrada. = Der Laden ist geschlossen.
+S Compro fruta en el mercado. = Ich kaufe Obst auf dem Markt.
+S ¿Cuánto cuesta este libro? = Wie viel kostet dieses Buch?
+S El libro cuesta doce euros. = Das Buch kostet zwölf Euro.
+S ¿Cuánto cuestan estas manzanas? = Wie viel kosten diese Äpfel?
+S Un kilo de tomates, por_favor. = Ein Kilo Tomaten, bitte.
+S Quiero medio kilo de naranjas. = Ich möchte ein halbes Kilo Orangen.
+S ¿Puedo pagar con tarjeta? = Kann ich mit Karte bezahlen?
+S No tengo dinero. = Ich habe kein Geld.
+S Necesito una bolsa. = Ich brauche eine Tüte.
+S ¿Necesitas algo más? = Brauchst du noch etwas?
+S No necesito nada. = Ich brauche nichts.
+S ¿Qué es esto? = Was ist das hier?
+S Esta tienda es muy cara. = Dieser Laden ist sehr teuer.
+S El vino aquí es barato. = Der Wein ist hier günstig.
+S Ese queso está muy rico. = Der Käse da schmeckt sehr gut.
+S No como carne. = Ich esse kein Fleisch.
+S Una tortilla necesita seis huevos. = Eine Tortilla braucht sechs Eier.
+S Compramos muchas cosas. = Wir kaufen viele Sachen.
+S Mi hermana tiene muchos libros. = Meine Schwester hat viele Bücher.
+S ¿Quieres comprar algo? = Möchtest du etwas kaufen?
+S Pago yo. = Ich bezahle.
+S Esas manzanas son muy caras. = Die Äpfel da sind sehr teuer.
+X puedo | ich kann
+X cosas | Dinge; Sachen
+G Dieser hier, der da: este und ese
+> **este** zeigt auf etwas in deiner Nähe, **ese** auf etwas beim Gegenüber. Beide richten sich nach dem Nomen.
+> | dieser hier | este libro | estos libros |
+> | diese hier | esta bolsa | estas bolsas |
+> | der da | ese libro | esos libros |
+> | die da | esa bolsa | esas bolsas |
+> **esto** und **eso** stehen allein, wenn du noch keinen Namen für das Ding hast.
+> ~ ¿Cuánto cuesta esa bolsa? = Wie viel kostet die Tasche da?
+G Doppelt verneint: no … nada
+> Nach dem Verb braucht **nada** zusätzlich ein **no** davor. Im Deutschen wäre das falsch, im Spanischen ist es Pflicht.
+> ~ No quiero nada. = Ich möchte nichts.
+> ~ No compramos nada hoy. = Wir kaufen heute nichts.
+G Adjektive passen sich an
+> Das Adjektiv steht meist **hinter** dem Nomen und hat dieselbe Endung: -o, -a, -os, -as. Auf **-e** oder Mitlaut ändert sich nur die Mehrzahl.
+> | un libro caro | libros caros |
+> | una tienda cara | tiendas caras |
+> | un perro grande | perros grandes |
+> ~ Es un vino muy caro. = Das ist ein sehr teurer Wein.
+D Auf dem Markt | A=Vendedor | B=Lucía
+A: ¡Buenos_días! ¿Qué quiere? = Guten Morgen! Was darf es sein?
+B: Un kilo de naranjas, por_favor. ¿Son caras? = Ein Kilo Orangen, bitte. Sind sie teuer?
+A: No, son muy baratas. Dos euros el kilo. = Nein, sie sind sehr günstig. Zwei Euro das Kilo.
+B: Muy bien. ¿Y cuánto cuestan los huevos? = Sehr gut. Und wie viel kosten die Eier?
+A: Tres euros. ¿Algo más? = Drei Euro. Noch etwas?
+B: No, nada más. ¿Puedo pagar con tarjeta? = Nein, das ist alles. Kann ich mit Karte zahlen?
+A: Claro. ¿Necesita una bolsa? = Klar. Brauchen Sie eine Tüte?
+X claro | klar; natürlich
+
+@unit e1u8 | En la ciudad | Orte finden, Wege beschreiben | 📍 | 📍
+W hay | es gibt
+V ir | gehen; fahren | voy vas va vamos vais van
+N calle la | Straße
+N plaza la | Platz
+N estación la | Bahnhof; Jahreszeit
+N hotel el | Hotel
+N banco el | Bank
+N farmacia la | Apotheke
+N supermercado el | Supermarkt
+N restaurante el | Restaurant
+N museo el | Museum
+N parque el | Park
+N playa la | Strand
+N baño el | Bad; Toilette
+N centro el | Zentrum; Mitte
+W cerca | in der Nähe
+W lejos | weit weg
+W al_lado_de | neben
+W detrás_de | hinter
+W delante_de | vor (räumlich)
+W a_la_izquierda | links
+W a_la_derecha | rechts
+W todo_recto | geradeaus
+W primero | zuerst; erster
+A grande | groß
+X al_lado_del | neben dem
+X detrás_del | hinter dem
+X delante_del | vor dem
+S ¿Hay un banco cerca? = Gibt es eine Bank in der Nähe?
+S La farmacia está detrás_de la plaza. = Die Apotheke ist hinter dem Platz.
+S Hay una farmacia en esta calle. = In dieser Straße gibt es eine Apotheke.
+S ¿Dónde está la estación? = Wo ist der Bahnhof?
+S La estación está lejos. = Der Bahnhof ist weit weg.
+S El hotel está en el centro. = Das Hotel ist im Zentrum.
+S El supermercado está al_lado_del banco. = Der Supermarkt ist neben der Bank.
+S El parque está detrás_del museo. = Der Park ist hinter dem Museum.
+S El perro está delante_de la casa. = Der Hund ist vor dem Haus.
+S ¿Dónde está el baño, por_favor? = Wo ist bitte die Toilette?
+S El baño está a_la_derecha. = Die Toilette ist rechts.
+S El restaurante está a_la_izquierda. = Das Restaurant ist links.
+S Todo_recto y después a_la_derecha. = Geradeaus und dann rechts.
+S Primero vas todo_recto. = Zuerst gehst du geradeaus.
+S Voy a la playa. = Ich gehe an den Strand.
+S ¿Vas al supermercado? = Gehst du in den Supermarkt?
+S Vamos al centro. = Wir fahren ins Zentrum.
+S La plaza es muy grande. = Der Platz ist sehr groß.
+S En la plaza hay muchos bares. = Auf dem Platz gibt es viele Bars.
+S Los niños van al parque. = Die Kinder gehen in den Park.
+S El museo está cerca de la plaza. = Das Museum ist in der Nähe des Platzes.
+S ¿Adónde vais? = Wohin geht ihr?
+S Vivo al_lado_de una farmacia. = Ich wohne neben einer Apotheke.
+X después | danach; dann
+X adónde | wohin
+G Es gibt oder ist? hay und estar
+> **hay** nimmst du bei Unbekanntem, also mit **un, una**, einer Zahl oder **mucho**. **estar** nimmst du bei Bekanntem, also mit **el, la** oder einem Namen.
+> | ¿Hay un bar aquí? | Gibt es hier eine Bar? |
+> | ¿Dónde está el bar? | Wo ist die Bar? |
+> **hay** bleibt immer gleich, auch in der Mehrzahl.
+> ~ En esta ciudad hay dos museos. = In dieser Stadt gibt es zwei Museen.
+G Wohin? ir a
+> **ir** ist völlig unregelmäßig. Das Ziel steht mit **a**, und **a + el** wird zu **al**. Genauso wird **de + el** zu **del**.
+> | yo | voy | nosotros | vamos |
+> | tú | vas | vosotros | vais |
+> | él / ella | va | ellos / ellas | van |
+> ~ Voy al banco. = Ich gehe zur Bank.
+> ~ El hotel está al_lado_del museo. = Das Hotel ist neben dem Museum.
+D Nach dem Weg fragen | A=Jonas | B=Mujer
+A: Perdón, ¿hay un supermercado cerca? = Entschuldigung, gibt es einen Supermarkt in der Nähe?
+B: Sí, en la plaza, al_lado_del hotel. = Ja, am Platz, neben dem Hotel.
+A: ¿Está lejos? = Ist das weit?
+B: No, está muy cerca. Primero vas todo_recto y después a_la_izquierda. = Nein, ganz nah. Zuerst gehst du geradeaus und dann nach links.
+A: Muchas gracias. ¿Y la estación? = Vielen Dank. Und der Bahnhof?
+B: La estación está detrás_del parque. = Der Bahnhof ist hinter dem Park.
+
+@unit e1u9 | Mi día | Tagesablauf, Hobbys, Vorlieben | ⚽ | ⚽
+V levantarse | aufstehen
+V ducharse | duschen
+V desayunar | frühstücken
+V cenar | zu Abend essen
+V dormir | schlafen | ue
+V salir | ausgehen; hinausgehen
+V hacer | machen; tun
+V leer | lesen
+V ver | sehen
+V escuchar | hören; zuhören
+V estudiar | lernen; studieren
+V jugar | spielen
+V gustar | gefallen; mögen | 3
+N música la | Musik
+N película la | Film
+N televisión la | Fernsehen
+N deporte el | Sport
+N fútbol el | Fußball
+N trabajo el | Arbeit
+W siempre | immer
+W a_veces | manchmal
+W nunca | nie
+W temprano | früh
+W después | danach; später
+W antes | vorher; früher
+X me | mich; mir
+X te | dich; dir
+X le | ihm; ihr; Ihnen
+X nos | uns
+X os | euch
+X les | ihnen; Ihnen
+X se | sich; man
+X que | dass; der; die; als
+S Me levanto a las siete. = Ich stehe um sieben auf.
+S ¿A qué hora te levantas? = Um wie viel Uhr stehst du auf?
+S Me ducho y desayuno. = Ich dusche und frühstücke.
+S Desayunamos café y pan. = Wir frühstücken Kaffee und Brot.
+S En España cenan a las diez. = In Spanien isst man um zehn zu Abend.
+S Los niños duermen mucho. = Die Kinder schlafen viel.
+S Salgo con mis amigos. = Ich gehe mit meinen Freunden aus.
+S ¿Qué haces hoy? = Was machst du heute?
+S Hago deporte los sábados. = Samstags mache ich Sport.
+S Mi abuelo lee un libro. = Mein Großvater liest ein Buch.
+S Veo la televisión. = Ich sehe fern.
+S Escucho música en casa. = Ich höre zu Hause Musik.
+S Estudiamos español. = Wir lernen Spanisch.
+S Jugamos al fútbol. = Wir spielen Fußball.
+S Me gusta la música. = Ich mag Musik.
+S ¿Te gusta el fútbol? = Magst du Fußball?
+S No me gusta el trabajo. = Ich mag die Arbeit nicht.
+S Me gustan las películas españolas. = Ich mag spanische Filme.
+S Siempre ceno en casa. = Ich esse immer zu Hause zu Abend.
+S A_veces salimos por la noche. = Manchmal gehen wir abends aus.
+S Nunca bebo cerveza. = Ich trinke nie Bier.
+S Mi madre se levanta muy temprano. = Meine Mutter steht sehr früh auf.
+S Primero ceno y después leo. = Zuerst esse ich zu Abend und danach lese ich.
+S Antes de cenar hago deporte. = Vor dem Abendessen mache ich Sport.
+G Ich mag: me gusta
+> **gustar** heißt eigentlich gefallen. Was dir gefällt, bestimmt die Form: **gusta** bei einem Ding oder einer Tätigkeit, **gustan** bei mehreren.
+> | me gusta | ich mag | nos gusta | wir mögen |
+> | te gusta | du magst | os gusta | ihr mögt |
+> | le gusta | er / sie mag | les gusta | sie mögen |
+> ~ Me gusta leer. = Ich lese gern.
+> ~ ¿Os gustan las tapas? = Mögt ihr Tapas?
+G Ich stehe auf: Verben mit sich
+> Bei Verben auf **-se** steht das passende Fürwort vor dem Verb.
+> | me levanto | ich stehe auf |
+> | te levantas | du stehst auf |
+> | se levanta | er / sie steht auf |
+> | nos levantamos | wir stehen auf |
+> | os levantáis | ihr steht auf |
+> | se levantan | sie stehen auf |
+> ~ Nos levantamos temprano. = Wir stehen früh auf.
+G Unregelmäßig nur bei yo
+> Einige häufige Verben tanzen nur in der ersten Person aus der Reihe.
+> | hacer | hago | haces |
+> | salir | salgo | sales |
+> | ver | veo | ves |
+> ~ Hago la cena. = Ich mache das Abendessen.
+> ~ Salgo a las ocho. = Ich gehe um acht aus dem Haus.
+D Was machst du am Wochenende? | A=Lucía | B=Jonas
+A: ¿Qué te gusta hacer el fin_de_semana? = Was machst du am Wochenende gern?
+B: Me gusta dormir. Nunca me levanto temprano. = Ich schlafe gern. Ich stehe nie früh auf.
+A: ¿Y después? = Und danach?
+B: Desayuno, leo y a_veces juego al fútbol. = Ich frühstücke, lese und spiele manchmal Fußball.
+A: ¿Te gustan las películas? = Magst du Filme?
+B: Sí, me gustan mucho. ¿Salimos el sábado? = Ja, sehr. Gehen wir am Samstag aus?
+X cena | Abendessen
+
+@unit e1u10 | De viaje | Verkehrsmittel, Wetter, Pläne | 🚆 | 🚆
+N tren el | Zug
+N autobús el | Bus | autobuses
+N metro el | U-Bahn
+N avión el | Flugzeug
+N coche el | Auto
+N bicicleta la | Fahrrad
+N billete el | Fahrkarte; Geldschein
+N maleta la | Koffer
+N viaje el | Reise
+V viajar | reisen
+V llegar | ankommen
+V coger | nehmen (Bus, Bahn)
+V esperar | warten; hoffen
+V llamar | anrufen; rufen
+V poder | können | puedo puedes puede podemos podéis pueden
+N móvil el | Handy | móviles
+N tiempo el | Wetter; Zeit
+N calor el | Hitze; Wärme
+N frío el | Kälte
+N sol el | Sonne
+N verano el | Sommer
+N invierno el | Winter
+V llover | regnen | ue 3
+W por_qué | warum
+W porque | weil
+S El tren llega a las cinco. = Der Zug kommt um fünf an.
+S ¿Dónde está el autobús? = Wo ist der Bus?
+S Voy al trabajo en metro. = Ich fahre mit der U-Bahn zur Arbeit.
+S Mi avión sale a las seis. = Mein Flugzeug fliegt um sechs ab.
+S No tengo coche. = Ich habe kein Auto.
+S ¿Vas en bicicleta? = Fährst du mit dem Fahrrad?
+S Dos billetes para Sevilla, por_favor. = Zwei Fahrkarten nach Sevilla, bitte.
+S Mi maleta es muy grande. = Mein Koffer ist sehr groß.
+S ¡Buen viaje! = Gute Reise!
+S Viajamos mucho en verano. = Im Sommer reisen wir viel.
+S Cojo el autobús todos los días. = Ich nehme jeden Tag den Bus.
+S Espero a mi hermana. = Ich warte auf meine Schwester.
+S Te llamo mañana. = Ich rufe dich morgen an.
+S ¿Puedes esperar cinco minutos? = Kannst du fünf Minuten warten?
+S No puedo salir hoy. = Ich kann heute nicht ausgehen.
+S ¿Tienes mi número de móvil? = Hast du meine Handynummer?
+S ¿Qué tiempo hace? = Wie ist das Wetter?
+S Hoy hace mucho calor. = Heute ist es sehr heiß.
+S En invierno hace frío. = Im Winter ist es kalt.
+S Hace sol en la playa. = Am Strand scheint die Sonne.
+S Llueve mucho en abril. = Im April regnet es viel.
+S ¿Por_qué no vienes? = Warum kommst du nicht?
+S No voy porque trabajo. = Ich gehe nicht hin, weil ich arbeite.
+S Voy a comprar una maleta. = Ich werde einen Koffer kaufen.
+X buen | gut (vor männlichen Nomen)
+X todos | alle
+X vienes | du kommst
+G Pläne: ir a + Verb
+> Mit **ir a** und der Grundform sagst du, was gleich oder bald passiert, wie „ich werde“ oder „ich habe vor“.
+> | voy a comer | ich werde essen |
+> | vas a salir | du wirst ausgehen |
+> | vamos a viajar | wir werden reisen |
+> ~ Mañana vamos a ir a la playa. = Morgen gehen wir an den Strand.
+> ~ ¿Qué vas a hacer en verano? = Was machst du im Sommer?
+G Das Wetter mit hacer
+> Das Wetter „macht“ Hitze, Kälte oder Sonne: **hace calor, hace frío, hace sol**. Nur Regen hat ein eigenes Verb: **llueve**.
+> Bist du selbst gemeint, nimmst du **tener**: tengo calor, mir ist heiß.
+> ~ Tengo frío. = Mir ist kalt.
+> ~ Hace muy buen tiempo. = Das Wetter ist sehr schön.
+G Warum und weil
+> **¿por qué?** schreibt man getrennt und mit Akzent, **porque** zusammen und ohne. Das Verb bleibt nach porque an seiner normalen Stelle.
+> ~ ¿Por_qué estudias español? = Warum lernst du Spanisch?
+> ~ Porque me gusta España. = Weil ich Spanien mag.
+D Am Telefon | A=Pablo | B=Ana
+A: ¡Hola, Ana! ¿Dónde estás? = Hallo, Ana! Wo bist du?
+B: En la estación. Voy a coger el tren a Málaga. = Am Bahnhof. Ich nehme gleich den Zug nach Málaga.
+A: ¿A qué hora llegas? = Um wie viel Uhr kommst du an?
+B: A las cuatro y media. ¿Qué tiempo hace en Málaga? = Um halb fünf. Wie ist das Wetter in Málaga?
+X Málaga | Málaga (Stadt am Meer)
+A: Hace mucho calor. ¡Vamos a ir a la playa! = Es ist sehr heiß. Wir gehen an den Strand!
+B: ¡Qué bien! Te llamo después. = Wie schön! Ich rufe dich später an.

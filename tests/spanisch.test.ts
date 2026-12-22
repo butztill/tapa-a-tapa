@@ -1,36 +1,36 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { COURSE } from '@course';
-import { EXAMPLES, MISSIONS, UNITS, WORDS, WORD_LIST, lookup, sentenceText, unitSentences, wordOf } from '../src/data';
+import { EXAMPLES, MISSIONS, STORIES, TENSE_UNITS, UNITS, WORDS, WORD_LIST, isFormOf, lookup, sentenceText, unitSentences, wordOf } from '../src/data';
 import { basicsSession, dialogueSession, examSession, formExercise, grammarSession, lessonSession, practiceSession, reviewSession, unitTestSession, withNewWords, withTips, type Exercise, type PracticeMode } from '../src/lib/exercises';
 import { checkSpelling } from '../src/lib/spelling';
 import { decodeDuel, duelQuestions, encodeDuel, pickDuelWords } from '../src/lib/duel';
+import { knownTenses } from '../src/lib/tenses';
 import { siblings } from '../src/lib/today';
 import { unitItems } from '../src/lib/progress';
-import { exportState, saveNow, setState } from '../src/lib/store';
+import { exportState, getState, saveNow, setState } from '../src/lib/store';
+// @ts-expect-error Bauskript ohne Typen
+import { conjugate } from '../scripts/conjugate.mjs';
 import { clearState, reviewCard } from './helpers';
 
 const HANZI_KINDS = new Set(['tone', 'write', 'measure', 'baustein', 'bquiz', 'guess']);
 
 beforeEach(clearState);
 
-function check(ex: Exercise) {
-  expect(HANZI_KINDS.has(ex.kind), ex.kind).toBe(false);
-  if (ex.kind === 'mc') {
-    expect(ex.mode).not.toBe('pinyin');
-    expect(ex.options).toHaveLength(4);
-    expect(new Set(ex.options).size).toBe(4);
-    expect(ex.options).toContain(ex.answer);
-  }
+/** Was an der Aufgabe nicht stimmt. Ein expect() je Einzelprüfung wäre bei Hunderttausenden Aufgaben zu langsam. */
+function problem(ex: Exercise): string | null {
+  const distinct = (list: string[], n = list.length) => list.length === n && new Set(list).size === n;
+  if (HANZI_KINDS.has(ex.kind)) return 'nur für Chinesisch';
+  if (ex.kind === 'mc' && (ex.mode === 'pinyin' || !distinct(ex.options, 4) || !ex.options.includes(ex.answer))) return 'Antworten';
   if (ex.kind === 'conj') {
-    expect(ex.options.filter((o) => o === WORDS[ex.word].forms![ex.person])).toHaveLength(1);
-    expect(new Set(ex.options).size).toBe(ex.options.length);
+    const w = WORDS[ex.word];
+    const right = (ex.tense ? w.tenses![ex.tense] : w.forms!)[ex.person];
+    if (!right || ex.options.length < 3 || !distinct(ex.options) || !ex.options.includes(right)) return 'Verbformen';
   }
-  if (ex.kind === 'fill') {
-    expect(ex.options).toContain(ex.sentence.tokens[ex.gap]);
-    expect(new Set(ex.options).size).toBe(4);
-  }
-  if (ex.kind === 'build') for (const t of ex.answer) expect(ex.bank).toContain(t);
+  if (ex.kind === 'fill' && (!distinct(ex.options, 4) || !ex.options.includes(ex.sentence.tokens[ex.gap]))) return 'Lücke';
+  if (ex.kind === 'build' && !ex.answer.every((t) => ex.bank.includes(t))) return 'Satzbau';
+  return null;
 }
+const problems = (list: Exercise[]) => list.flatMap((ex) => (problem(ex) ? [{ problem: problem(ex), ex }] : []));
 
 describe('Spanischkurs', () => {
   it('hat eigene Speicher- und Duellkennung', () => {
@@ -60,19 +60,21 @@ describe('Spanischkurs', () => {
   });
 
   it('baut nur Aufgaben, die zum Spanischen passen', () => {
+    // Alle Einheiten gelten als erledigt, damit auch jede Zeitform vorkommt
+    setState((s) => ({ ...s, lessons: Object.fromEntries(UNITS.map((u) => [`${u.id}-grammar`, { done: 1, best: 1, at: 0 }])) as never }));
     for (let round = 0; round < 25; round++) {
       const specs = [
         basicsSession(),
         ...UNITS.flatMap((u) => [...u.lessons.map((l) => lessonSession(l.id)), grammarSession(u.id), dialogueSession(u.id), unitTestSession(u.id)]),
-        examSession(1),
+        ...[1, 2, 3, 4].map(examSession),
         ...(['listen', 'sentences', 'speak', 'forms', 'articles', 'typing'] as PracticeMode[]).map((m) => practiceSession(m, WORD_LIST.map((w) => w.id))),
       ];
       for (const s of specs) {
         expect(s!.exercises.length).toBeGreaterThan(3);
-        withTips(withNewWords(s!.exercises, () => false), {}).forEach(check);
+        expect(problems(withTips(withNewWords(s!.exercises, () => false), {}))).toEqual([]);
       }
     }
-  });
+  }, 60_000);
 
   it('wiederholt Wörter auf jeder Stufe', () => {
     const now = Date.now();
@@ -81,7 +83,7 @@ describe('Spanischkurs', () => {
         setState((s) => ({ ...s, srs: Object.fromEntries(WORD_LIST.map((w) => [w.id, reviewCard(now, ivl, 1, { reps })])) }));
         const ex = reviewSession(WORD_LIST.map((w) => w.id)).exercises;
         expect(ex).toHaveLength(WORD_LIST.length);
-        ex.forEach(check);
+        expect(problems(ex)).toEqual([]);
       }
   });
 
@@ -94,7 +96,35 @@ describe('Spanischkurs', () => {
   it('setzt Mission, Blitzrunde und Prüfung in den Lernpfad', () => {
     expect(unitItems(UNITS[0])[0]).toMatchObject({ id: 'e1u1-basics', kind: 'basics' });
     expect(unitItems(UNITS[1]).map((i) => i.kind)).toEqual(expect.arrayContaining(['mission', 'blitz']));
-    expect(unitItems(UNITS[2]).map((i) => i.kind)).toEqual(expect.arrayContaining(['mission', 'exam']));
+    const exams = UNITS.flatMap((u) => unitItems(u).filter((i) => i.kind === 'exam').map(() => u.id));
+    expect(exams).toEqual([1, 2, 3, 4].map((l) => UNITS.filter((u) => u.level === l).at(-1)!.id));
+    expect(MISSIONS.length).toBeGreaterThanOrEqual(16);
+    expect(STORIES.length).toBeGreaterThanOrEqual(20);
+  });
+
+  it('hat den Umfang des Chinesischkurses: vier Stufen bis B1', () => {
+    expect(UNITS).toHaveLength(48);
+    expect(new Set(UNITS.map((u) => u.level)).size).toBe(4);
+    expect(WORD_LIST.length).toBeGreaterThanOrEqual(1200);
+    // Duell-Codes speichern die Wortnummer in zwei Zeichen zur Basis 36
+    expect(WORD_LIST.length).toBeLessThanOrEqual(36 ** 2);
+  });
+
+  it('übt eine Zeitform erst, wenn sie erklärt ist, und dann mit allen Verben', () => {
+    for (let i = 0; i < 50; i++) expect(formExercise('comer')).not.toHaveProperty('tense');
+    for (const [tense, unit] of Object.entries(TENSE_UNITS)) {
+      const conj = grammarSession(unit!)!.exercises.filter((e) => e.kind === 'conj');
+      expect(conj.length, tense).toBeGreaterThan(3);
+      expect(new Set(conj.map((e) => e.tense))).toEqual(new Set([tense]));
+    }
+    setState((s) => ({ ...s, lessons: { 'e2u7-grammar': { done: 1 } } as never }));
+    expect(knownTenses(getState())).toEqual(['perf']);
+  });
+
+  it('nennt bei gleichen Formen auch das andere Wort', () => {
+    expect(lookup('fue')?.g).toContain('auch');
+    expect(isFormOf('fue', 'ser') && isFormOf('fue', 'ir')).toBe(true);
+    expect(isFormOf('fue', 'estar')).toBe(false);
   });
 
   it('tauscht Duelle aus, aber keine der Chinesisch-App', () => {
@@ -104,6 +134,25 @@ describe('Spanischkurs', () => {
     expect(decodeDuel(`Schau mal: ${code}`)?.words).toEqual(words);
     expect(decodeDuel(code.replace('TT1', 'HW1'))).toBeNull();
     for (const q of duelQuestions(words)) expect(new Set(q.options).size).toBe(4);
+  });
+});
+
+describe('Verbformen', () => {
+  it.each([
+    ['hablar', '', 'ind', 'hablé hablaste habló hablamos hablasteis hablaron'],
+    ['ser', '', 'imp', 'era eras era éramos erais eran'],
+    ['ir', '', 'sub', 'vaya vayas vaya vayamos vayáis vayan'],
+    ['tener', 'ie', 'fut', 'tendré tendrás tendrá tendremos tendréis tendrán'],
+    ['hacer', '', 'cond', 'haría harías haría haríamos haríais harían'],
+    ['decir', 'i', 'pas', 'dijera dijeras dijera dijéramos dijerais dijeran'],
+    ['dormir', 'ue', 'ind', 'dormí dormiste durmió dormimos dormisteis durmieron'],
+    ['pagar', '', 'ind', 'pagué pagaste pagó pagamos pagasteis pagaron'],
+    ['leer', '', 'ind', 'leí leíste leyó leímos leísteis leyeron'],
+    ['pedir', 'i', 'sub', 'pida pidas pida pidamos pidáis pidan'],
+  ] as const)('%s %s %s', (verb, change, tense, forms) => expect(conjugate(verb, change)[tense]).toEqual(forms.split(' ')));
+  it('bildet rückbezügliche Verben und das Perfekt', () => {
+    expect(conjugate('levantarse', '').ind[0]).toBe('me levanté');
+    expect(conjugate('escribir', '').perf[2]).toBe('ha escrito');
   });
 });
 
