@@ -1,0 +1,856 @@
+// Spanisch (Spanien), Stufe A1+. Aufbau wie in a1.txt.
+
+@unit e2u1 | ¿Cómo es? | Aussehen und Charakter | 🧑‍🤝‍🧑 | 😊
+A alto | groß (Körpergröße); hoch
+A bajo | klein (Körpergröße); niedrig
+A delgado | schlank
+A moreno | dunkelhaarig; braun gebrannt
+A rubio | blond
+N pelo el | Haar; Haare
+N ojo el | Auge
+A simpático | sympathisch; nett
+A inteligente | intelligent; klug
+A tranquilo | ruhig
+A divertido | lustig; unterhaltsam
+A aburrido | langweilig; gelangweilt
+A feliz | glücklich
+A triste | traurig
+A contento | zufrieden; froh
+A cansado | müde
+N novio el | fester Freund; Bräutigam
+N novia la | feste Freundin; Braut
+N tío el | Onkel
+N tía la | Tante
+N primo el | Cousin
+N vecino el | Nachbar
+N chico el | Junge; junger Mann
+N chica la | Mädchen; junge Frau
+N gente la | Leute
+V conocer | kennen; kennenlernen
+A pequeño | klein
+S Mi hermano es alto y delgado. = Mein Bruder ist groß und schlank.
+S Mi abuela es baja. = Meine Großmutter ist klein.
+S ¿Tu novia es rubia o morena? = Ist deine Freundin blond oder dunkelhaarig?
+S Tiene el pelo largo. = Sie hat lange Haare.
+S El niño tiene los ojos azules. = Der Junge hat blaue Augen.
+S Tus amigos son muy simpáticos. = Deine Freunde sind sehr nett.
+S Es una chica inteligente. = Sie ist ein kluges Mädchen.
+S Mi padre es un hombre tranquilo. = Mein Vater ist ein ruhiger Mann.
+S Mi tío es muy divertido. = Mein Onkel ist sehr lustig.
+S La película es aburrida. = Der Film ist langweilig.
+S Estoy aburrido en casa. = Mir ist zu Hause langweilig.
+S Somos muy felices aquí. = Wir sind hier sehr glücklich.
+S ¿Por_qué estás triste? = Warum bist du traurig?
+S Mi madre está contenta. = Meine Mutter ist froh.
+S Estoy muy cansada hoy. = Ich bin heute sehr müde.
+S El novio de Ana es alemán. = Anas Freund ist Deutscher.
+S Mi tía vive en un pueblo pequeño. = Meine Tante wohnt in einem kleinen Dorf.
+S Mi primo tiene diez años. = Mein Cousin ist zehn Jahre alt.
+S Nuestros vecinos tienen un gato. = Unsere Nachbarn haben eine Katze.
+S ¿Quién es ese chico? = Wer ist der junge Mann da?
+S La gente aquí es muy amable. = Die Leute hier sind sehr freundlich.
+S ¿Conoces a mi hermana? = Kennst du meine Schwester?
+S No conozco esta ciudad. = Ich kenne diese Stadt nicht.
+S Quiero conocer gente nueva. = Ich möchte neue Leute kennenlernen.
+G Langweilig oder gelangweilt? ser und estar mit Adjektiven
+> Mit **ser** beschreibst du eine Eigenschaft, mit **estar** einen Zustand. Manchmal ändert das die Bedeutung.
+> | ser aburrido | langweilig sein |
+> | estar aburrido | sich langweilen |
+> | ser guapo | hübsch sein |
+> | estar guapo | gerade hübsch aussehen |
+> | ser rico | reich sein |
+> | estar rico | lecker schmecken |
+> ~ El libro es aburrido y yo estoy aburrida. = Das Buch ist langweilig und ich langweile mich.
+G Ich kenne Ana: das a vor Personen
+> Ist das Objekt ein bestimmter Mensch, steht **a** davor. Bei Dingen nicht. Übersetzt wird es nicht.
+> ~ Conozco a tu tío. = Ich kenne deinen Onkel.
+> ~ Conozco esta plaza. = Ich kenne diesen Platz.
+G Er hat blaue Augen
+> Körperteile stehen mit **tener** und Artikel: tener **los** ojos verdes. **pelo** steht in der Einzahl, **gente** auch: la gente **es** simpática.
+> ~ Mi prima tiene el pelo negro. = Meine Cousine hat schwarze Haare.
+D Der Neue | A=Ana | B=Lucía
+A: ¿Conoces al chico nuevo de la oficina? = Kennst du den Neuen im Büro?
+B: ¿Cómo es? = Wie ist er denn?
+A: Es alto, moreno y tiene los ojos verdes. = Er ist groß, dunkelhaarig und hat grüne Augen.
+B: ¡Ah, sí! Es mi primo Pablo. = Ach ja! Das ist mein Cousin Pablo.
+A: ¿Tu primo? ¡Es muy guapo! ¿Tiene novia? = Dein Cousin? Er sieht sehr gut aus! Hat er eine Freundin?
+B: No, y es muy simpático. ¿Quieres conocer a Pablo? = Nein, und er ist sehr nett. Möchtest du Pablo kennenlernen?
+X largo | lang
+X pueblo | Dorf
+X prima | Cousine
+X ah | ach
+X oficina | Büro
+
+@unit e2u2 | Un día normal | Tagesablauf und Gewohnheiten | ⏰ | ⏰
+V despertarse | aufwachen | ie
+V lavarse | sich waschen
+V vestirse | sich anziehen | i
+V acostarse | ins Bett gehen | ue
+V volver | zurückkommen; zurückkehren | ue
+V cocinar | kochen
+V limpiar | putzen
+N oficina la | Büro
+N comida la | Essen; Mittagessen
+N desayuno el | Frühstück
+N cena la | Abendessen
+N mediodía el | Mittag
+N cama la | Bett
+N café_con_leche el | Milchkaffee | cafés_con_leche
+A todo | ganz; alles; alle
+W cada | jeder; jede; jedes
+W normalmente | normalerweise
+W a_menudo | oft
+N medianoche la | Mitternacht
+W pronto | bald; früh
+W luego | dann; später
+W hasta | bis
+W desde | seit; von … aus
+W ya | schon
+W todavía | noch; immer noch
+S Me despierto a las seis y media. = Ich wache um halb sieben auf.
+S Mi hijo se lava las manos. = Mein Sohn wäscht sich die Hände.
+S Me visto y desayuno. = Ich ziehe mich an und frühstücke.
+S Los niños se acuestan a las nueve. = Die Kinder gehen um neun ins Bett.
+S ¿A qué hora vuelves a casa? = Um wie viel Uhr kommst du nach Hause?
+S Vuelvo de la oficina a las seis. = Ich komme um sechs aus dem Büro zurück.
+S Mi marido cocina muy bien. = Mein Mann kocht sehr gut.
+S Los sábados limpiamos la casa. = Samstags putzen wir das Haus.
+S La comida está en la mesa. = Das Essen steht auf dem Tisch.
+S El desayuno es a las ocho. = Frühstück gibt es um acht.
+S ¿Qué hay de cena? = Was gibt es zum Abendessen?
+S Como{comer} a mediodía con mis compañeros. = Mittags esse ich mit meinen Kollegen.
+S El gato duerme en mi cama. = Die Katze schläft in meinem Bett.
+S Desayuno un café_con_leche. = Zum Frühstück trinke ich einen Milchkaffee.
+S Trabajo todo el día. = Ich arbeite den ganzen Tag.
+S Cada mañana me ducho. = Jeden Morgen dusche ich.
+S Normalmente ceno a las diez. = Normalerweise esse ich um zehn zu Abend.
+S Salimos a_menudo con amigos. = Wir gehen oft mit Freunden aus.
+S Hoy me acuesto muy tarde. = Heute gehe ich sehr spät ins Bett.
+S El bar cierra a medianoche. = Die Bar schließt um Mitternacht.
+X cierra | schließt
+S Vuelvo pronto. = Ich komme bald zurück.
+S Primero cocino y luego comemos. = Erst koche ich, und dann essen wir.
+S Duermo hasta las diez. = Ich schlafe bis zehn.
+S Vivo aquí desde enero. = Ich wohne seit Januar hier.
+S ¿Ya estás en casa? = Bist du schon zu Hause?
+S Todavía estoy en la oficina. = Ich bin noch im Büro.
+G Vokalwechsel im Stamm
+> Bei vielen Verben ändert sich der Vokal, wenn er betont ist. Das betrifft alle Personen außer **nosotros** und **vosotros**.
+> | e → ie | despertarse | me desp**ie**rto | nos despertamos |
+> | o → ue | volver | v**ue**lvo | volvemos |
+> | e → i | vestirse | me v**i**sto | nos vestimos |
+> ~ Ella se acuesta tarde, pero nosotros nos acostamos temprano. = Sie geht spät ins Bett, aber wir gehen früh ins Bett.
+G Gerade jetzt: estar + gerundio
+> Was in diesem Moment passiert, sagt man mit **estar** und der Form auf **-ando** (-ar) oder **-iendo** (-er, -ir).
+> | hablar | estoy hablando | ich spreche gerade |
+> | comer | estoy comiendo | ich esse gerade |
+> | escribir | estoy escribiendo | ich schreibe gerade |
+> Unregelmäßig: leer – **leyendo**, dormir – **durmiendo**.
+> ~ Ahora estoy cocinando. = Ich koche gerade.
+> ~ El niño está durmiendo. = Der Junge schläft gerade.
+G Der ganze Tag, jeden Tag
+> **todo el día** heißt den ganzen Tag, **todos los días** jeden Tag. Auch **cada** heißt jeder, danach steht aber kein Artikel.
+> ~ Todos los días cojo el metro. = Ich nehme jeden Tag die U-Bahn.
+> ~ Cada día leo un poco. = Jeden Tag lese ich ein wenig.
+D Anruf am Abend | A=Pablo | B=Lucía
+A: ¡Hola, Lucía! ¿Qué estás haciendo? = Hallo, Lucía! Was machst du gerade?
+B: Estoy cocinando. ¿Y tú? ¿Ya estás en casa? = Ich koche gerade. Und du? Bist du schon zu Hause?
+A: No, todavía estoy en la oficina. = Nein, ich bin noch im Büro.
+B: ¿A las nueve? ¡Es muy tarde! = Um neun? Das ist sehr spät!
+A: Sí, normalmente salgo a las siete. = Ja, normalerweise gehe ich um sieben.
+B: Ven{venir} a cenar. ¡Hay tortilla para todos! = Komm zum Abendessen. Es gibt Tortilla für alle!
+X manos | Hände
+X compañeros | Kollegen
+X poco | wenig; ein wenig
+X ven | komm
+
+@unit e2u3 | En el restaurante | Bestellen wie die Einheimischen | 🥘 | 🥘
+N menú el | Menü; Speisekarte | menús
+N plato el | Teller; Gericht
+N postre el | Nachtisch
+N sopa la | Suppe
+N ensalada la | Salat
+N pescado el | Fisch (zum Essen)
+N pollo el | Hähnchen
+N arroz el | Reis
+N patata la | Kartoffel
+N verdura la | Gemüse
+N helado el | Eis
+N sal la | Salz
+N azúcar el | Zucker
+N vaso el | Glas (für Wasser)
+N copa la | Weinglas; Drink
+N botella la | Flasche
+N cuchillo el | Messer
+N tenedor el | Gabel
+N hambre el | Hunger
+N sed la | Durst
+V pedir | bestellen; bitten um | i
+V traer | bringen; mitbringen
+V probar | probieren | ue
+V recomendar | empfehlen | ie
+V reservar | reservieren
+A favorito | Lieblings-
+W usted | Sie (höflich, eine Person)
+S ¿Nos trae el menú, por_favor? = Bringen Sie uns bitte die Speisekarte?
+S Mi plato favorito es la paella. = Mein Lieblingsgericht ist Paella.
+S De postre quiero fruta. = Als Nachtisch möchte ich Obst.
+S La sopa está muy caliente. = Die Suppe ist sehr heiß.
+S De primero, una ensalada. = Als Vorspeise einen Salat.
+S El pescado está muy rico. = Der Fisch schmeckt sehr gut.
+S De segundo, pollo con patatas. = Als Hauptgericht Hähnchen mit Kartoffeln.
+S No me gusta el arroz. = Ich mag keinen Reis.
+S Como{comer} mucha verdura. = Ich esse viel Gemüse.
+S ¿Quieres un helado? = Möchtest du ein Eis?
+S Falta sal en la sopa. = In der Suppe fehlt Salz.
+S Café sin azúcar, por_favor. = Kaffee ohne Zucker, bitte.
+S ¿Me trae un vaso de agua? = Bringen Sie mir ein Glas Wasser?
+S Una copa de vino, por_favor. = Ein Glas Wein, bitte.
+S Pedimos una botella de agua. = Wir bestellen eine Flasche Wasser.
+S Necesito un cuchillo y un tenedor. = Ich brauche ein Messer und eine Gabel.
+S Tengo mucha hambre. = Ich habe großen Hunger.
+S ¿Tenéis sed? = Habt ihr Durst?
+S ¿Qué vas a pedir? = Was bestellst du?
+S ¿Quieres probar mi postre? = Möchtest du meinen Nachtisch probieren?
+S ¿Qué me recomienda usted? = Was empfehlen Sie mir?
+S Quiero reservar una mesa. = Ich möchte einen Tisch reservieren.
+S ¿Es usted el camarero? = Sind Sie der Kellner?
+G Höflich: usted
+> Für „Sie“ nimmst du **usted**, bei mehreren Personen **ustedes**. Das Verb steht dann in der Form von **él/ella** oder **ellos/ellas**.
+> | ¿Qué quieres? | Was möchtest du? |
+> | ¿Qué quiere usted? | Was möchten Sie? |
+> In Spanien duzt man schnell, auch im Lokal. Bei älteren Leuten und Behörden ist usted sicherer.
+> ~ ¿Tiene usted una mesa libre? = Haben Sie einen freien Tisch?
+G Ihn, sie, es: lo, la, los, las
+> Diese Wörtchen ersetzen ein bekanntes Objekt und stehen **vor** dem Verb.
+> | el pollo | **Lo** quiero. | Ich möchte es. |
+> | la sopa | **La** quiero. | Ich möchte sie. |
+> | los helados | **Los** quiero. | Ich möchte sie. |
+> | las patatas | **Las** quiero. | Ich möchte sie. |
+> ~ ¿El pescado? Lo recomiendo. = Der Fisch? Den empfehle ich.
+> ~ ¿La cuenta? La traigo ahora. = Die Rechnung? Die bringe ich gleich.
+G Hunger und Durst haben
+> Wie im Deutschen **hat** man Hunger und Durst. Für „großen“ nimmt man **mucho**. **hambre** ist weiblich, heißt aber **el** hambre.
+> ~ No tengo hambre, pero tengo mucha sed. = Ich habe keinen Hunger, aber großen Durst.
+D Das Mittagsmenü | A=Camarera | B=Jonas
+A: ¡Buenas_tardes! ¿Qué va a tomar? = Guten Tag! Was nehmen Sie?
+B: El menú del día. De primero, la sopa. = Das Tagesmenü. Als Vorspeise die Suppe.
+A: ¿Y de segundo? Tenemos pollo o pescado. = Und als Hauptgericht? Wir haben Hähnchen oder Fisch.
+B: ¿Qué me recomienda? = Was empfehlen Sie mir?
+A: El pescado. Lo preparamos con patatas. = Den Fisch. Wir bereiten ihn mit Kartoffeln zu.
+B: Muy bien, lo pruebo. Y una botella de agua, por_favor. = Sehr gut, den probiere ich. Und eine Flasche Wasser, bitte.
+X lo | ihn; es
+X paella | Paella
+X caliente | heiß; warm
+X segundo | zweiter; Hauptgericht
+X falta | fehlt
+X ustedes | Sie (höflich, mehrere)
+X libre | frei
+X tomar | nehmen; trinken
+X preparamos | wir bereiten zu
+
+@unit e2u4 | Ropa y colores | Kleidung kaufen, Farben, Größen | 👕 | 👕
+N ropa la | Kleidung
+N camisa la | Hemd
+N camiseta la | T-Shirt
+N pantalón el | Hose
+N falda la | Rock
+N vestido el | Kleid
+N zapato el | Schuh
+N abrigo el | Mantel
+N chaqueta la | Jacke
+N gafas las | Brille | gafas
+N color el | Farbe
+A rojo | rot
+A azul | blau
+A verde | grün
+A amarillo | gelb
+A negro | schwarz
+A blanco | weiß
+N talla la | Größe (Kleidung)
+V llevar | tragen; mitnehmen
+V ponerse | anziehen (Kleidung)
+V probarse | anprobieren | ue
+A nuevo | neu
+A viejo | alt
+A bonito | schön; hübsch
+A corto | kurz
+A largo | lang
+W lo | ihn; es
+S Necesito ropa para el invierno. = Ich brauche Kleidung für den Winter.
+S Lleva una camisa blanca. = Er trägt ein weißes Hemd.
+S La camiseta amarilla es barata. = Das gelbe T-Shirt ist günstig.
+S Este pantalón es muy largo. = Diese Hose ist sehr lang.
+S Me gusta la falda roja. = Der rote Rock gefällt mir.
+S ¡Qué vestido tan bonito! = Was für ein schönes Kleid!
+S Los zapatos negros cuestan cien euros. = Die schwarzen Schuhe kosten hundert Euro.
+S Hace frío, ponte el abrigo. = Es ist kalt, zieh den Mantel an.
+S Mi chaqueta es azul. = Meine Jacke ist blau.
+S Mi padre lleva gafas. = Mein Vater trägt eine Brille.
+S ¿De qué color es tu coche? = Welche Farbe hat dein Auto?
+S Quiero una chaqueta verde. = Ich möchte eine grüne Jacke.
+S ¿Qué talla tiene usted? = Welche Größe haben Sie?
+S ¿Puedo probarme esta falda? = Kann ich diesen Rock anprobieren?
+S Me pongo los zapatos nuevos. = Ich ziehe die neuen Schuhe an.
+S Es un abrigo muy viejo. = Das ist ein sehr alter Mantel.
+S El vestido es corto, pero bonito. = Das Kleid ist kurz, aber schön.
+S ¿Te gusta? Lo compro. = Gefällt es dir? Ich kaufe es.
+S Las gafas negras son de mi hermana. = Die schwarze Brille gehört meiner Schwester.
+S ¿Llevas un vestido o un pantalón? = Trägst du ein Kleid oder eine Hose?
+S Siempre lleva ropa cara. = Sie trägt immer teure Kleidung.
+S Me pruebo la camisa azul. = Ich probiere das blaue Hemd an.
+G Farben passen sich an
+> Farben stehen hinter dem Nomen. Auf **-o** haben sie vier Formen, sonst nur zwei.
+> | un zapato rojo | una falda roja |
+> | dos zapatos rojos | dos faldas rojas |
+> | un zapato verde | una falda verde |
+> | dos zapatos azules | dos faldas azules |
+> ~ Busco unos zapatos blancos. = Ich suche weiße Schuhe.
+G Was für ein …! Ausrufe mit qué
+> Mit **¡Qué …!** drückst du Begeisterung oder Ärger aus. Steht ein Nomen dabei, kommt vor das Adjektiv **más** oder **tan**.
+> | ¡Qué bonito! | Wie schön! |
+> | ¡Qué caro! | Wie teuer! |
+> | ¡Qué color más feo! | Was für eine hässliche Farbe! |
+> ~ ¡Qué zapatos más caros! = Was für teure Schuhe!
+G Fürwörter hinter der Grundform
+> Nach einer Grundform hängt man **lo, la, me, te …** hinten an oder stellt sie ganz nach vorn. Beides ist richtig.
+> | Quiero probarlo. | Lo quiero probar. | Ich möchte es probieren. |
+> ~ ¿La chaqueta? Voy a comprarla. = Die Jacke? Ich werde sie kaufen.
+> ~ ¿Puedes traerme otra talla? = Kannst du mir eine andere Größe bringen?
+D In der Umkleide | A=Vendedora | B=Ana
+A: ¡Hola! ¿Buscas algo? = Hallo! Suchst du etwas?
+B: Sí, un vestido para una fiesta. = Ja, ein Kleid für eine Party.
+A: Este rojo es muy bonito. ¿Qué talla tienes? = Das rote hier ist sehr schön. Welche Größe hast du?
+B: La treinta y ocho. ¿Puedo probármelo? = Die 38. Kann ich es anprobieren?
+A: Claro. ¿Y? ¿Te gusta? = Klar. Und? Gefällt es dir?
+B: Es bonito, pero muy corto. ¿Lo tenéis en azul? = Es ist schön, aber sehr kurz. Habt ihr es in Blau?
+X tan | so
+X busco | ich suche
+X buscas | du suchst
+X otra | eine andere; noch eine
+X feo | hässlich
+X fiesta | Party; Fest
+X unos | ein paar; einige
+
+@unit e2u5 | Por la ciudad | Richtungen, Verkehr, Anweisungen | 🚌 | 🚌
+N parada la | Haltestelle
+N línea la | Linie
+N esquina la | Ecke
+N semáforo el | Ampel
+N puente el | Brücke
+N mapa el | Karte; Stadtplan
+N kilómetro el | Kilometer
+N entrada la | Eingang; Eintrittskarte
+N salida la | Ausgang; Abfahrt
+N aeropuerto el | Flughafen
+N taxi el | Taxi
+N tráfico el | Verkehr
+V cruzar | überqueren
+V girar | abbiegen
+V seguir | weitergehen; folgen | i
+V subir | einsteigen; hinaufgehen
+V entrar | hineingehen; eintreten
+V bajar | aussteigen; hinuntergehen
+V conducir | Auto fahren
+V aparcar | parken
+V buscar | suchen
+V encontrar | finden | ue
+V tomar | nehmen; trinken
+W a_pie | zu Fuß
+W cerca_de | in der Nähe von
+A siguiente | nächster; folgender
+A libre | frei
+S ¿Dónde está la parada de autobús? = Wo ist die Bushaltestelle?
+S Coge la línea cinco. = Nimm die Linie fünf.
+S Hay un banco en la esquina. = An der Ecke ist eine Bank.
+S Gira a_la_izquierda en el semáforo. = Bieg an der Ampel links ab.
+S Cruza el puente. = Geh über die Brücke.
+S No encuentro la calle en el mapa. = Ich finde die Straße nicht auf dem Stadtplan.
+S El aeropuerto está a veinte kilómetros. = Der Flughafen ist zwanzig Kilometer entfernt.
+S La entrada está a_la_derecha. = Der Eingang ist rechts.
+S ¿Dónde está la salida? = Wo ist der Ausgang?
+S Vamos en taxi al aeropuerto. = Wir fahren mit dem Taxi zum Flughafen.
+S Entramos en el museo. = Wir gehen ins Museum hinein.
+S Hay mucho tráfico hoy. = Heute ist viel Verkehr.
+S Sigue todo_recto. = Geh weiter geradeaus.
+S Subimos al tren. = Wir steigen in den Zug.
+S ¿Bajas en esta parada? = Steigst du an dieser Haltestelle aus?
+S Mi abuela conduce muy bien. = Meine Großmutter fährt sehr gut Auto.
+S No puedo aparcar aquí. = Ich kann hier nicht parken.
+S Busco un hotel barato. = Ich suche ein günstiges Hotel.
+S Toma el metro, es rápido. = Nimm die U-Bahn, die ist schnell.
+S Voy a_pie al trabajo. = Ich gehe zu Fuß zur Arbeit.
+S Vivimos cerca_de la playa. = Wir wohnen in der Nähe des Strandes.
+S Baja en la siguiente parada. = Steig an der nächsten Haltestelle aus.
+S ¿Está libre este taxi? = Ist dieses Taxi frei?
+S Cruce la calle y siga hasta la plaza. = Überqueren Sie die Straße und gehen Sie weiter bis zum Platz.
+G Geh, nimm, bieg ab: der Imperativ mit tú
+> Für „du“ nimmst du einfach die Form von **él/ella**. Acht häufige Verben haben eine eigene Kurzform.
+> | tomar | toma | nimm |
+> | seguir | sigue | geh weiter |
+> | ir | ve | geh |
+> | hacer | haz | mach |
+> | venir | ven | komm |
+> | poner | pon | stell; leg |
+> | tener | ten | hab |
+> | salir | sal | geh raus |
+> | decir | di | sag |
+> | ser | sé | sei |
+> ~ Ve{ir} al banco y luego ven{venir} aquí. = Geh zur Bank und komm dann her.
+G Höfliche Anweisungen mit usted
+> Bei **usted** tauschen die Endungen den Vokal: -ar bekommt **-e**, -er und -ir bekommen **-a**.
+> | tomar | tome | nehmen Sie |
+> | bajar | baje | steigen Sie aus |
+> | seguir | siga | gehen Sie weiter |
+> ~ Gire en la siguiente calle. = Biegen Sie in die nächste Straße ab.
+G Wie weit? estar a
+> Entfernungen gibst du mit **estar a** an, in Kilometern oder in Zeit.
+> ~ La playa está a diez minutos a_pie. = Der Strand ist zehn Minuten zu Fuß entfernt.
+D Verlaufen in Valencia | A=Jonas | B=Señora
+A: Perdone, no encuentro la estación. = Entschuldigen Sie, ich finde den Bahnhof nicht.
+B: Está cerca. Siga todo_recto hasta el semáforo. = Er ist in der Nähe. Gehen Sie geradeaus bis zur Ampel.
+A: ¿Y después? = Und dann?
+B: Gire a_la_derecha y cruce el puente. = Biegen Sie rechts ab und gehen Sie über die Brücke.
+A: ¿Está lejos a_pie? = Ist es zu Fuß weit?
+B: Diez minutos. También puede tomar el autobús, la parada está en la esquina. = Zehn Minuten. Sie können auch den Bus nehmen, die Haltestelle ist an der Ecke.
+X perdone | entschuldigen Sie
+X rápido | schnell
+
+@unit e2u6 | Cuerpo y salud | Beim Arzt, Sport, Ratschläge | 🩺 | 🩺
+N cuerpo el | Körper
+N cabeza la | Kopf
+N mano la | Hand
+N pie el | Fuß
+N pierna la | Bein
+N brazo el | Arm
+N espalda la | Rücken
+N estómago el | Magen; Bauch
+N garganta la | Hals; Kehle
+N boca la | Mund
+N diente el | Zahn
+N médico el | Arzt
+N hospital el | Krankenhaus
+N salud la | Gesundheit
+N fiebre la | Fieber
+N medicina la | Medikament; Medizin
+A enfermo | krank
+A sano | gesund
+V doler | wehtun | ue 3
+V sentirse | sich fühlen | ie
+V descansar | sich ausruhen
+V correr | laufen; rennen
+V nadar | schwimmen
+V fumar | rauchen
+V deber | sollen; müssen
+W mal | schlecht
+S El deporte es bueno para el cuerpo. = Sport ist gut für den Körper.
+S Me duele la cabeza. = Ich habe Kopfschmerzen.
+S ¿Te duelen los pies? = Tun dir die Füße weh?
+S Dame la mano. = Gib mir die Hand.
+S Me duele mucho la pierna. = Mein Bein tut sehr weh.
+S No puedo mover el brazo. = Ich kann den Arm nicht bewegen.
+S A mi padre le duele la espalda. = Meinem Vater tut der Rücken weh.
+S ¿Le duele el estómago? = Haben Sie Bauchschmerzen?
+S Me duele la garganta. = Ich habe Halsschmerzen.
+S Abra la boca, por_favor. = Öffnen Sie bitte den Mund.
+S Me lavo los dientes. = Ich putze mir die Zähne.
+S Tienes que ir al médico. = Du musst zum Arzt gehen.
+S Mi tía trabaja en un hospital. = Meine Tante arbeitet in einem Krankenhaus.
+S Fumar es malo para la salud. = Rauchen ist schlecht für die Gesundheit.
+S La niña tiene fiebre. = Das Mädchen hat Fieber.
+S Tomo la medicina tres veces al día. = Ich nehme das Medikament dreimal am Tag.
+S Estoy enferma. = Ich bin krank.
+S Comemos fruta porque es sana. = Wir essen Obst, weil es gesund ist.
+S ¿Cómo te sientes? = Wie fühlst du dich?
+S Me siento muy mal. = Ich fühle mich sehr schlecht.
+S Debes descansar. = Du solltest dich ausruhen.
+S Corro cinco kilómetros cada semana. = Ich laufe jede Woche fünf Kilometer.
+S Los niños nadan en el mar. = Die Kinder schwimmen im Meer.
+S Mi vecino fuma mucho. = Mein Nachbar raucht viel.
+G Mir tut etwas weh: me duele
+> **doler** funktioniert wie **gustar**. Bei einem Körperteil heißt es **duele**, bei mehreren **duelen**. Statt „mein“ steht nur der Artikel.
+> | me duele la cabeza | mir tut der Kopf weh |
+> | te duelen los pies | dir tun die Füße weh |
+> | le duele la espalda | ihm / ihr tut der Rücken weh |
+> ~ Nos duelen las piernas. = Uns tun die Beine weh.
+G Müssen und sollen: tener que, deber, hay que
+> **tener que** sagt, was jemand tun muss. **deber** klingt nach einem Rat. **hay que** heißt „man muss“ und nennt niemanden.
+> | Tengo que trabajar. | Ich muss arbeiten. |
+> | Debes dormir más. | Du solltest mehr schlafen. |
+> | Hay que beber agua. | Man muss Wasser trinken. |
+> ~ Tenemos que llamar al médico. = Wir müssen den Arzt anrufen.
+> ~ Hay que descansar. = Man muss sich ausruhen.
+G Gut und schlecht: bien, bueno, mal, malo
+> **bien** und **mal** beschreiben, **wie** etwas geschieht. **bueno** und **malo** beschreiben ein Nomen. Vor männlichen Nomen werden sie zu **buen** und **mal**.
+> ~ Es un buen médico, pero habla mal alemán. = Er ist ein guter Arzt, aber er spricht schlecht Deutsch.
+D In der Praxis | A=Médico | B=Lucía
+A: Buenos_días. ¿Qué le pasa? = Guten Tag. Was fehlt Ihnen?
+B: Me siento mal. Me duelen la cabeza y la garganta. = Ich fühle mich schlecht. Mir tun Kopf und Hals weh.
+A: ¿Tiene fiebre? = Haben Sie Fieber?
+B: Sí, un_poco. ¿Es grave? = Ja, ein bisschen. Ist es schlimm?
+A: No, pero debe descansar y beber mucha agua. = Nein, aber Sie sollten sich ausruhen und viel Wasser trinken.
+B: ¿Y tengo que tomar medicinas? = Und muss ich Medikamente nehmen?
+A: Sí, esta, dos veces al día. = Ja, dieses, zweimal am Tag.
+X bueno | gut
+X buena | gut (weiblich)
+X malo | schlecht
+X veces | Male; mal
+X mover | bewegen
+X mar | Meer
+X grave | schlimm; ernst
+X pasa | passiert; ist los
+
+@unit e2u7 | En clase | Unterricht, Fragen, was du heute gemacht hast | 🎓 | 🎓
+T perf
+V haber | haben (Hilfsverb)
+N escuela la | Schule
+N clase la | Unterricht; Klasse
+N profesor el | Lehrer
+N profesora la | Lehrerin
+N alumno el | Schüler
+N examen el | Prüfung | exámenes
+N pregunta la | Frage
+N respuesta la | Antwort
+N ejercicio el | Übung
+N palabra la | Wort
+N idioma el | Sprache
+N papel el | Papier; Rolle
+N universidad la | Universität
+V aprender | lernen
+V enseñar | unterrichten; zeigen
+V entender | verstehen | ie
+V saber | wissen; können (gelernt)
+V escribir | schreiben
+V preguntar | fragen
+V explicar | erklären
+V repetir | wiederholen | i
+V olvidar | vergessen
+A fácil | leicht; einfach
+A difícil | schwierig
+A importante | wichtig
+S He estudiado mucho. = Ich habe viel gelernt.
+S Los niños van a la escuela. = Die Kinder gehen in die Schule.
+S La clase empieza a las nueve. = Der Unterricht fängt um neun an.
+S Nuestro profesor es muy divertido. = Unser Lehrer ist sehr lustig.
+S La profesora explica la gramática. = Die Lehrerin erklärt die Grammatik.
+S En la clase hay veinte alumnos. = In der Klasse sind zwanzig Schüler.
+S Mañana tengo un examen. = Morgen habe ich eine Prüfung.
+S ¿Puedo hacer una pregunta? = Kann ich eine Frage stellen?
+S No sé la respuesta. = Ich weiß die Antwort nicht.
+S Este ejercicio es muy fácil. = Diese Übung ist sehr einfach.
+S ¿Qué significa esta palabra? = Was bedeutet dieses Wort?
+S Mi hermana habla tres idiomas. = Meine Schwester spricht drei Sprachen.
+S ¿Tienes papel? = Hast du Papier?
+S Estudio en la universidad. = Ich studiere an der Universität.
+S Estamos aprendiendo español. = Wir lernen gerade Spanisch.
+S Mi madre enseña alemán. = Meine Mutter unterrichtet Deutsch.
+S No entiendo la pregunta. = Ich verstehe die Frage nicht.
+S ¿Sabes nadar? = Kannst du schwimmen?
+S Escribo un correo a mi amiga. = Ich schreibe meiner Freundin eine E-Mail.
+S Siempre pregunta mucho. = Er fragt immer viel.
+S ¿Puede repetir, por_favor? = Können Sie das bitte wiederholen?
+S He olvidado mi libro. = Ich habe mein Buch vergessen.
+S El examen ha sido muy difícil. = Die Prüfung war sehr schwierig.
+S Es importante practicar cada día. = Es ist wichtig, jeden Tag zu üben.
+G Heute habe ich …: das Perfekt
+> Für Dinge, die **heute, diese Woche** oder **schon einmal** passiert sind, nimmst du **haber** und das Partizip auf **-ado** (-ar) oder **-ido** (-er, -ir).
+> | yo | he hablado |
+> | tú | has comido |
+> | él / ella | ha vivido |
+> | nosotros | hemos estudiado |
+> | vosotros | habéis salido |
+> | ellos / ellas | han llegado |
+> haber und Partizip trennt man nie. Anders als im Deutschen steht immer haber, auch bei Bewegung.
+> ~ Hoy he ido al mercado. = Heute bin ich auf den Markt gegangen.
+> ~ ¿Has comido ya? = Hast du schon gegessen?
+G Unregelmäßige Partizipien
+> Ein paar häufige Verben muss man sich merken.
+> | hacer | hecho | gemacht |
+> | ver | visto | gesehen |
+> | escribir | escrito | geschrieben |
+> | decir | dicho | gesagt |
+> | volver | vuelto | zurückgekommen |
+> | abrir | abierto | geöffnet |
+> | poner | puesto | gestellt |
+> ~ ¿Qué has hecho hoy? = Was hast du heute gemacht?
+> ~ Todavía no he visto esa película. = Den Film habe ich noch nicht gesehen.
+G Können und kennen: saber, poder, conocer
+> | saber | wissen; etwas gelernt haben | Sé nadar. |
+> | poder | die Möglichkeit haben | Hoy no puedo nadar. |
+> | conocer | Menschen und Orte kennen | Conozco Madrid. |
+> ~ Sé cocinar, pero hoy no puedo. = Ich kann kochen, aber heute geht es nicht.
+D Nach der Prüfung | A=Ana | B=Jonas
+A: ¿Qué tal el examen? = Wie war die Prüfung?
+B: Muy mal. He olvidado muchas palabras. = Sehr schlecht. Ich habe viele Wörter vergessen.
+A: ¿Has estudiado? = Hast du gelernt?
+B: Sí, he hecho todos los ejercicios, pero ha sido difícil. = Ja, ich habe alle Übungen gemacht, aber es war schwer.
+A: ¿Has entendido las preguntas? = Hast du die Fragen verstanden?
+B: Las preguntas sí. ¡Las respuestas no! = Die Fragen schon. Die Antworten nicht!
+X gramática | Grammatik
+X significa | bedeutet
+X correo | E-Mail; Post
+X practicar | üben
+
+@unit e2u8 | Vacaciones | Urlaub, Hotel, Wetterbericht | 🏖️ | 🏖️
+T ind
+N vacaciones las | Urlaub; Ferien | vacaciones
+N habitación la | Zimmer
+N reserva la | Reservierung
+N llave la | Schlüssel
+N pasaporte el | Reisepass
+N montaña la | Berg; Gebirge
+N mar el | Meer
+N isla la | Insel
+N pueblo el | Dorf
+N país el | Land | países
+N mundo el | Welt
+N foto la | Foto
+N turista el | Tourist
+N viento el | Wind
+N nube la | Wolke
+N lluvia la | Regen
+N nieve la | Schnee
+N vista la | Aussicht
+N grado el | Grad
+N primavera la | Frühling
+N otoño el | Herbst
+W ayer | gestern
+A pasado | vergangen; letzter
+V visitar | besuchen; besichtigen
+V quedarse | bleiben
+V alquilar | mieten
+V abrir | öffnen
+S El verano pasado viajamos a Mallorca. = Letzten Sommer sind wir nach Mallorca gereist.
+S Mis vacaciones empiezan mañana. = Mein Urlaub fängt morgen an.
+S Quiero una habitación con baño. = Ich möchte ein Zimmer mit Bad.
+S Tenemos una reserva para tres noches. = Wir haben eine Reservierung für drei Nächte.
+S Aquí tiene la llave. = Hier ist der Schlüssel.
+S ¿Dónde está mi pasaporte? = Wo ist mein Reisepass?
+S Me gusta más la montaña que la playa. = Ich mag die Berge lieber als den Strand.
+S La habitación tiene vistas al mar. = Das Zimmer hat Meerblick.
+S La isla es pequeña y tranquila. = Die Insel ist klein und ruhig.
+S Mis abuelos viven en un pueblo. = Meine Großeltern wohnen in einem Dorf.
+S ¿Cuántos países conoces? = Wie viele Länder kennst du?
+S Quiero viajar por todo el mundo. = Ich möchte um die ganze Welt reisen.
+S Hice muchas fotos. = Ich habe viele Fotos gemacht.
+S Hay muchos turistas en agosto. = Im August gibt es viele Touristen.
+S Hoy hace mucho viento. = Heute ist es sehr windig.
+S No hay nubes en el cielo. = Es sind keine Wolken am Himmel.
+S No me gusta la lluvia. = Ich mag keinen Regen.
+S En la montaña hay nieve. = In den Bergen liegt Schnee.
+S Mañana vamos a tener treinta grados. = Morgen werden es dreißig Grad.
+S En primavera llueve a_menudo. = Im Frühling regnet es oft.
+S En otoño hace viento. = Im Herbst ist es windig.
+S Ayer visité el museo. = Gestern habe ich das Museum besucht.
+S Nos quedamos una semana en Granada. = Wir blieben eine Woche in Granada.
+S Alquilamos un coche ayer. = Gestern haben wir ein Auto gemietet.
+S ¿A qué hora abre el museo? = Um wie viel Uhr öffnet das Museum?
+G Gestern: das Indefinido
+> Für Abgeschlossenes, also **ayer, la semana pasada, en 2019**, nimmst du das **Indefinido**. Im Deutschen steht hier meist auch das Perfekt.
+> | | hablar | comer | vivir |
+> | yo | habl**é** | com**í** | viv**í** |
+> | tú | habl**aste** | com**iste** | viv**iste** |
+> | él / ella | habl**ó** | com**ió** | viv**ió** |
+> | nosotros | habl**amos** | com**imos** | viv**imos** |
+> | vosotros | habl**asteis** | com**isteis** | viv**isteis** |
+> | ellos / ellas | habl**aron** | com**ieron** | viv**ieron** |
+> Der Akzent zählt: **hablo** ist ich spreche, **habló** ist er sprach.
+> ~ La semana pasada comí en un restaurante muy bueno. = Letzte Woche habe ich in einem sehr guten Restaurant gegessen.
+> ~ Mi hermano compró un coche. = Mein Bruder hat ein Auto gekauft.
+G Heute oder gestern? Perfekt und Indefinido
+> In Spanien hängt die Wahl davon ab, ob der Zeitraum noch läuft.
+> | hoy, esta semana, este año | he viajado |
+> | ayer, el año pasado, en mayo | viajé |
+> ~ Hoy he trabajado mucho, pero ayer no trabajé. = Heute habe ich viel gearbeitet, aber gestern nicht.
+G Schreibweise bei yo
+> Damit der Klang gleich bleibt, ändert sich bei manchen Verben der Buchstabe vor dem **é**.
+> | llegar | llegué |
+> | buscar | busqué |
+> | empezar | empecé |
+> ~ Llegué al hotel a las ocho. = Ich kam um acht im Hotel an.
+D An der Rezeption | A=Recepcionista | B=Ana
+A: ¡Bienvenida! ¿Tiene una reserva? = Willkommen! Haben Sie eine Reservierung?
+B: Sí, reservé una habitación la semana pasada. = Ja, ich habe letzte Woche ein Zimmer reserviert.
+A: ¿Me da su pasaporte, por_favor? = Geben Sie mir bitte Ihren Reisepass?
+B: Aquí está. ¿La habitación tiene vistas al mar? = Hier ist er. Hat das Zimmer Meerblick?
+A: Sí. La llave es esta. El desayuno empieza a las ocho. = Ja. Das hier ist der Schlüssel. Frühstück gibt es ab acht.
+B: Perfecto. ¿Va a llover mañana? = Perfekt. Regnet es morgen?
+A: No, vamos a tener sol y veinticinco grados. = Nein, wir bekommen Sonne und fünfundzwanzig Grad.
+X Mallorca | Mallorca
+X Granada | Granada
+X cielo | Himmel
+X bienvenida | willkommen (zu einer Frau)
+X da | gibt
+
+@unit e2u9 | ¡Fiesta! | Feiern, Einladungen, Erzählen | 🎉 | 🎉
+N fiesta la | Party; Fest
+N regalo el | Geschenk
+N tarta la | Torte
+N boda la | Hochzeit
+N Navidad la | Weihnachten
+N canción la | Lied
+N concierto el | Konzert
+N teatro el | Theater
+N cine el | Kino
+N idea la | Idee
+N plan el | Plan
+N invitado el | Gast
+V invitar | einladen
+V bailar | tanzen
+V cantar | singen
+V celebrar | feiern
+V regalar | schenken
+V dar | geben
+V recibir | bekommen; empfangen
+V divertirse | Spaß haben | ie
+V venir | kommen
+V decir | sagen
+W juntos | zusammen
+W felicidades | herzlichen Glückwunsch
+W anoche | gestern Abend; letzte Nacht
+S ¿Vienes a mi fiesta? = Kommst du zu meiner Party?
+S Tengo un regalo para ti. = Ich habe ein Geschenk für dich.
+S La tarta está muy rica. = Die Torte schmeckt sehr gut.
+S La boda fue en mayo. = Die Hochzeit war im Mai.
+S En Navidad comemos con la familia. = An Weihnachten essen wir mit der Familie.
+S ¿Conoces esta canción? = Kennst du dieses Lied?
+S El concierto fue muy divertido. = Das Konzert hat viel Spaß gemacht.
+S Mis padres van al teatro. = Meine Eltern gehen ins Theater.
+S ¿Vamos al cine esta noche? = Gehen wir heute Abend ins Kino?
+S ¡Qué buena idea! = Was für eine gute Idee!
+S ¿Tienes planes para el sábado? = Hast du für Samstag etwas vor?
+S Vinieron cien invitados{invitado}. = Es kamen hundert Gäste.
+S Te invito a cenar. = Ich lade dich zum Abendessen ein.
+S Bailamos toda la noche. = Wir haben die ganze Nacht getanzt.
+S Mi abuelo canta muy bien. = Mein Großvater singt sehr gut.
+S Celebramos el cumpleaños de Pablo. = Wir feiern Pablos Geburtstag.
+S Le regalé un libro. = Ich habe ihr ein Buch geschenkt.
+S ¿Me das tu número? = Gibst du mir deine Nummer?
+S Recibí muchos regalos. = Ich habe viele Geschenke bekommen.
+S ¿Te divertiste en la fiesta? = Hattest du Spaß auf der Party?
+S ¿Qué dijo tu hermana? = Was hat deine Schwester gesagt?
+S Vamos a cocinar juntos. = Wir kochen zusammen.
+S ¡Felicidades, Lucía! = Herzlichen Glückwunsch, Lucía!
+S Anoche fuimos{ir} a un concierto. = Gestern Abend waren wir auf einem Konzert.
+S Me dijo que no puede venir. = Er hat mir gesagt, dass er nicht kommen kann.
+G Unregelmäßig in der Vergangenheit
+> Diese Verben haben im Indefinido einen eigenen Stamm und **keine Akzente**.
+> | ser und ir | fui, fuiste, fue, fuimos, fuisteis, fueron |
+> | hacer | hice, hiciste, hizo, hicimos, hicisteis, hicieron |
+> | tener | tuve, tuviste, tuvo … |
+> | estar | estuve, estuviste, estuvo … |
+> | venir | vine, viniste, vino … |
+> | decir | dije, dijiste, dijo … dijeron |
+> **ser** und **ir** sehen gleich aus. Was gemeint ist, zeigt der Satz: „fue a“ gehört zu ir.
+> ~ El sábado fui{ir} a una boda y fue muy bonita. = Am Samstag war ich auf einer Hochzeit und sie war sehr schön.
+> ~ ¿Qué hiciste ayer? = Was hast du gestern gemacht?
+G Wem? me, te, le, nos, os, les
+> So sagst du, wer etwas bekommt. Auch diese Wörtchen stehen vor dem Verb.
+> | me | mir | nos | uns |
+> | te | dir | os | euch |
+> | le | ihm, ihr, Ihnen | les | ihnen, Ihnen |
+> Oft steht die Person trotzdem noch einmal dabei: **Le** doy el libro **a Ana**.
+> ~ Les regalamos una botella de vino. = Wir schenken ihnen eine Flasche Wein.
+> ~ Le digo la verdad a mi madre. = Ich sage meiner Mutter die Wahrheit.
+G Einladen und antworten
+> Mit **¿Vamos a …?** oder **¿Te apetece …?** schlägst du etwas vor. Eine Absage klingt netter mit Grund.
+> | ¿Te apetece ir al cine? | Hast du Lust, ins Kino zu gehen? |
+> | ¡Claro que sí! | Aber klar! |
+> | Lo siento, no puedo. | Tut mir leid, ich kann nicht. |
+> ~ Lo siento{sentirse}, tengo que trabajar. = Tut mir leid, ich muss arbeiten.
+D Nach der Party | A=Pablo | B=Ana
+A: ¿Fuiste{ir} a la fiesta de Lucía? = Warst du auf Lucías Party?
+B: Sí, fue muy divertida. Bailamos hasta las tres. = Ja, sie war richtig lustig. Wir haben bis drei getanzt.
+A: ¿Quién vino? = Wer war da?
+B: Vinieron todos sus primos y Jonas hizo una tarta. = Alle ihre Cousins waren da und Jonas hat eine Torte gemacht.
+A: ¿Qué le regalaste? = Was hast du ihr geschenkt?
+B: Le di dos entradas para un concierto. = Ich habe ihr zwei Konzertkarten gegeben.
+X ti | dich; dir
+X mí | mich; mir
+X apetece | hat Lust auf
+X verdad | Wahrheit
+
+@unit e2u10 | En mi opinión | Vergleiche, Gründe, Meinungen | ⚖️ | ⚖️
+V pensar | denken | ie
+V creer | glauben
+V preferir | lieber mögen; bevorzugen | ie
+V parecer | scheinen; wirken
+N opinión la | Meinung
+N verdad la | Wahrheit
+N razón la | Grund; Recht
+N problema el | Problem
+N solución la | Lösung
+N cosa la | Sache; Ding
+N vida la | Leben
+W mejor | besser
+W peor | schlechter
+W tan | so
+W como | wie; als
+W que | dass; der; die; als
+W de_acuerdo | einverstanden
+X tal | so; solch
+W claro | klar; natürlich
+W quizás | vielleicht
+W bastante | ziemlich; genug
+W demasiado | zu viel; zu sehr
+W casi | fast
+W solo | nur
+A interesante | interessant
+A rápido | schnell
+A bueno | gut
+A malo | schlecht
+S ¿Qué piensas? = Was denkst du?
+S Creo que es una buena idea. = Ich glaube, das ist eine gute Idee.
+S Prefiero el té al café. = Ich mag Tee lieber als Kaffee.
+S Me parece muy interesante. = Ich finde es sehr interessant.
+S En mi opinión, es demasiado caro. = Meiner Meinung nach ist es zu teuer.
+S Dime{decir} la verdad. = Sag mir die Wahrheit.
+S Tienes razón. = Du hast recht.
+S No hay ningún problema. = Es gibt kein Problem.
+S Tenemos que encontrar una solución. = Wir müssen eine Lösung finden.
+S Hay cosas más importantes. = Es gibt wichtigere Dinge.
+S La vida en el pueblo es tranquila. = Das Leben im Dorf ist ruhig.
+S Este vino es mejor. = Dieser Wein ist besser.
+S Hoy el tiempo es peor que ayer. = Heute ist das Wetter schlechter als gestern.
+S Mi hermana es tan alta como yo. = Meine Schwester ist so groß wie ich.
+S El tren es más rápido que el autobús. = Der Zug ist schneller als der Bus.
+S Estoy de_acuerdo contigo. = Ich bin deiner Meinung.
+S ¡Claro que sí! = Aber natürlich!
+S Quizás viene mañana. = Vielleicht kommt er morgen.
+S El examen es bastante difícil. = Die Prüfung ist ziemlich schwer.
+S Como{comer} demasiado. = Ich esse zu viel.
+S Son casi las dos. = Es ist fast zwei.
+S Solo tengo cinco euros. = Ich habe nur fünf Euro.
+S Es un libro muy interesante. = Das ist ein sehr interessantes Buch.
+S El vino malo no me gusta. = Schlechten Wein mag ich nicht.
+G Größer, kleiner, gleich
+> Vergleiche bildest du mit **más … que** (mehr als), **menos … que** (weniger als) und **tan … como** (so wie).
+> | más barato que | billiger als |
+> | menos caro que | weniger teuer als |
+> | tan caro como | so teuer wie |
+> Unregelmäßig: bueno – **mejor**, malo – **peor**, mucho – **más**.
+> ~ Madrid es más grande que Sevilla. = Madrid ist größer als Sevilla.
+> ~ El metro es menos caro que el taxi. = Die U-Bahn ist weniger teuer als das Taxi.
+G Der größte: der Superlativ
+> Mit Artikel wird aus dem Vergleich ein Superlativ. „Von“ oder „in“ heißt hier immer **de**.
+> | la ciudad más grande | die größte Stadt |
+> | el mejor bar | die beste Bar |
+> ~ Es el restaurante más caro de la ciudad. = Das ist das teuerste Restaurant der Stadt.
+> ~ Eres mi mejor amigo. = Du bist mein bester Freund.
+G Ich glaube, dass …
+> Nach **creo que** und **pienso que** folgt ein normaler Satz. Das **que** darf nie fehlen, auch wenn man „dass“ im Deutschen weglassen kann.
+> ~ Creo que Ana no viene. = Ich glaube, Ana kommt nicht.
+> ~ Pienso que tienes razón. = Ich denke, dass du recht hast.
+D Meer oder Berge? | A=Lucía | B=Pablo
+A: ¿Qué prefieres, la playa o la montaña? = Was magst du lieber, Strand oder Berge?
+B: Prefiero la montaña. Es más tranquila que la playa. = Lieber die Berge. Da ist es ruhiger als am Strand.
+A: Pero en la playa hace mejor tiempo. = Aber am Strand ist das Wetter besser.
+B: Tienes razón, pero hay demasiada gente. = Da hast du recht, aber da sind zu viele Leute.
+A: Entonces vamos a un pueblo cerca_del mar. = Dann fahren wir in ein Dorf in der Nähe des Meeres.
+B: De_acuerdo, me parece una buena idea. = Einverstanden, das finde ich eine gute Idee.
+X té | Tee
+X ningún | kein
+X contigo | mit dir
+X demasiada | zu viel (weiblich)
+X entonces | dann
+X cerca_del | in der Nähe des

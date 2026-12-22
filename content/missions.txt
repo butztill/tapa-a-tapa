@@ -50,3 +50,351 @@ N ¿Qué_tal el queso? = Wie war der Käse?
 N Doce euros. ¡Gracias y hasta_luego! = Zwölf Euro. Danke und bis bald!
 X para | für
 X unas | ein paar; einige (weiblich)
+
+@mission m3 | e1u6 | Endlich Zeit? | 📆 | Ana
+I Du willst dich mit Ana treffen. Montags bis donnerstags arbeitest du abends, und am Sonntag bist du bei deinen Eltern.
+Z Finde einen Tag, der dir passt
+Z Mach eine Uhrzeit aus
+N ¡Hola! ¿Tienes tiempo el martes por la noche? = Hallo! Hast du am Dienstagabend Zeit?
++ No, el martes trabajo. = Nein, am Dienstag arbeite ich.
+- Sí, el martes es perfecto. = Ja, Dienstag ist perfekt. | Dienstagabend arbeitest du doch.
+- Hoy es martes. = Heute ist Dienstag. | Sie wollte wissen, ob du Zeit hast.
+N ¿Y el domingo? = Und am Sonntag?
++ El domingo como{comer} con mis padres. ¿Y el sábado? = Am Sonntag esse ich mit meinen Eltern. Und am Samstag?
+- El domingo es un día. = Der Sonntag ist ein Tag. | Stimmt, hilft Ana aber nicht weiter.
+- Sí, el domingo no trabajo. = Ja, sonntags arbeite ich nicht. | Da bist du bei deinen Eltern.
+N El sábado, muy bien. ¿A qué hora? = Samstag, sehr gut. Um wie viel Uhr?
++ A las ocho y media. = Um halb neun.
+- Son las ocho y media. = Es ist halb neun. | So sagst du, wie spät es gerade ist. Für „um“ brauchst du „a las“.
+- Media hora. = Eine halbe Stunde. | Das ist eine Dauer, keine Uhrzeit.
+N ¿A las ocho y media? ¿Y dónde? = Um halb neun? Und wo?
++ En el bar de la plaza. = In der Bar am Platz.
+- De la plaza. = Vom Platz. | „de“ heißt „von“. Einen Ort nennst du mit „en“.
+- El lunes, en el bar. = Am Montag, in der Bar. | Ihr hattet euch gerade auf Samstag geeinigt.
+N ¡Perfecto! ¡Hasta el sábado! = Perfekt! Bis Samstag!
+
+@mission m4 | e1u8 | Verlaufen in Toledo | 🧭 | Passantin
+I Du bist in Toledo und musst schnell zum Bahnhof. Dein Handy ist aus.
+Z Frag nach dem Bahnhof
+Z Versteh die Wegbeschreibung
+Z Finde vorher noch eine Toilette
+N ¡Hola! ¿Necesitas algo? = Hallo! Brauchst du etwas?
++ Sí, por_favor. ¿Dónde está la estación? = Ja, bitte. Wo ist der Bahnhof?
+- Sí. ¿Dónde hay la estación? = (falsch) Ja. Wo gibt es der Bahnhof? | Bei etwas Bestimmtem mit „la“ steht „está“, nicht „hay“.
+- No, gracias. Estoy bien. = Nein, danke. Mir geht es gut. | Und wer bringt dich jetzt zum Bahnhof?
+N Vas todo_recto y después a_la_izquierda, detrás_del parque. = Du gehst geradeaus und dann nach links, hinter den Park.
++ ¿A_la_izquierda, detrás_del parque? ¿Está lejos? = Nach links, hinter den Park? Ist das weit?
+- ¿A_la_derecha, delante_del parque? = Nach rechts, vor den Park? | Genau andersherum: „izquierda“ ist links, „detrás“ ist hinten.
+- El parque es muy grande. = Der Park ist sehr groß. | Mag sein. Aber hast du den Weg verstanden?
+N No, diez minutos. = Nein, zehn Minuten.
++ ¿Y hay un baño cerca? = Und gibt es eine Toilette in der Nähe?
+- ¿Y está un baño cerca? = (falsch) Und ist eine Toilette in der Nähe? | Mit „un“ fragst du nach etwas Unbekanntem, also „hay“.
+- ¿Y hay una playa cerca? = Und gibt es einen Strand in der Nähe? | In Toledo wird das schwierig. Du suchst eine Toilette.
+N Sí, en el bar, al_lado_del museo. = Ja, in der Bar neben dem Museum.
++ Muchas gracias. ¡Adiós! = Vielen Dank. Auf Wiedersehen!
+- De_nada. ¡Adiós! = Gern geschehen. Auf Wiedersehen! | „De nada“ sagt der, dem gedankt wird.
+- Por_favor. ¡Adiós! = Bitte. Auf Wiedersehen! | Hier bedankst du dich: „gracias“.
+N ¡De_nada, y buen viaje! = Gern geschehen, und gute Reise!
+
+@mission m5 | e1u10 | Der letzte Zug | 🚉 | Schalter
+I Du willst heute noch nach Valencia. Du hast 30 Euro und einen großen Koffer.
+Z Kauf eine Fahrkarte für heute
+Z Bleib unter 30 Euro
+N ¡Buenas_tardes! ¿Adónde va? = Guten Tag! Wohin fahren Sie?
++ A Valencia. Un billete, por_favor. = Nach Valencia. Eine Fahrkarte, bitte.
+- En Valencia, por_favor. = (falsch) In Valencia, bitte. | Bei einem Ziel steht „a“, nicht „en“.
+- Vengo de Valencia. = Ich komme aus Valencia. | Dann wärst du ja schon wieder zurück.
+N ¿Para hoy o para mañana? = Für heute oder für morgen?
++ Para hoy, por_favor. ¿A qué hora sale el tren? = Für heute, bitte. Um wie viel Uhr fährt der Zug?
+- Para mañana por la mañana. = Für morgen früh. | Du wolltest noch heute fahren.
+- Hoy hace mucho calor. = Heute ist es sehr heiß. | Kein Wetterbericht, eine Fahrkarte!
+N Hay uno a las seis por cincuenta euros y uno a las nueve por veinticinco. = Es gibt einen um sechs für fünfzig Euro und einen um neun für fünfundzwanzig.
++ El tren de las nueve, por_favor. = Den Zug um neun, bitte.
+- El tren de las seis, por_favor. = Den Zug um sechs, bitte. | Dafür reichen deine 30 Euro nicht.
+- Los dos, por_favor. = Beide, bitte. | Ein Zug reicht dir.
+N Muy bien. ¿Tiene maletas? = Sehr gut. Haben Sie Koffer?
++ Sí, tengo una maleta grande. = Ja, ich habe einen großen Koffer.
+- Sí, soy una maleta grande. = Ja, ich bin ein großer Koffer. | „soy“ heißt „ich bin“. Du brauchst „tengo“.
+- No, no tengo nada. = Nein, ich habe nichts dabei. | Und was steht da neben dir?
+N No hay problema. ¡Buen viaje! = Kein Problem. Gute Reise!
+X Valencia | Valencia
+
+@mission m6 | e2u2 | Zwei Leben, eine Wohnung | 🛋️ | Pablo
+I Du suchst ein WG-Zimmer. Du stehst früh auf und brauchst nachts Ruhe. Kochen macht dir Spaß.
+Z Erzähl von deinem Tagesablauf
+Z Finde heraus, ob ihr zusammenpasst
+N ¡Hola! ¿A qué hora te levantas normalmente? = Hallo! Wann stehst du normalerweise auf?
++ Me levanto a las seis y media. = Ich stehe um halb sieben auf.
+- Me acuesto a las seis y media. = Ich gehe um halb sieben ins Bett. | „acostarse“ ist ins Bett gehen. Gefragt war das Aufstehen.
+- Se levanta a las seis y media. = Er steht um halb sieben auf. | Von dir selbst sagst du „me levanto“.
+N ¡Qué temprano! Yo duermo hasta las diez. ¿Y por la noche? = So früh! Ich schlafe bis zehn. Und abends?
++ Me acuesto pronto. Necesito silencio. = Ich gehe früh ins Bett. Ich brauche Ruhe.
+- Salgo todas las noches hasta las cuatro. = Ich gehe jede Nacht bis vier aus. | Und um halb sieben stehst du auf? Du brauchst doch nachts Ruhe.
+- Por la noche es de noche. = Nachts ist es Nacht. | Da kann Pablo schlecht widersprechen. Aber wann schläfst du?
+N Bueno. ¿Cocinas? = Na gut. Kochst du?
++ Sí, me gusta mucho cocinar. = Ja, ich koche sehr gern.
+- Sí, me gustan mucho cocinar. = (falsch) Ja, ich koche sehr gern. | Bei einer Tätigkeit steht immer „gusta“.
+- No, nunca como. = Nein, ich esse nie. | Das wäre ungesund, und gefragt war das Kochen.
+N ¡Genial! Yo limpio y tú cocinas. ¿Qué estás haciendo ahora? = Genial! Ich putze und du kochst. Was machst du gerade?
++ Estoy buscando piso, ¡claro! = Na, eine Wohnung suchen!
+- Soy buscando piso. = (falsch) Ich bin eine Wohnung suchend. | Für „gerade jetzt“ nimmst du „estar“: „estoy buscando“.
+- Ayer trabajo. = (falsch) Gestern arbeite ich. | Gefragt ist, was du jetzt gerade machst.
+N Pues ya tienes uno. ¡Bienvenido! = Na, dann hast du jetzt eine. Willkommen!
+X genial | genial; super
+X bienvenido | willkommen
+X pues | na ja; also
+
+@mission m7 | e2u4 | Das Hemd passt nicht | 👔 | Verkäuferin
+I Du brauchst für eine Hochzeit ein weißes Hemd in Größe 40. Mehr als 50 Euro willst du nicht ausgeben.
+Z Sag, was du suchst
+Z Achte auf Farbe, Größe und Preis
+N ¡Hola! ¿Qué buscas? = Hallo! Was suchst du?
++ Busco una camisa blanca. = Ich suche ein weißes Hemd.
+- Busco una camisa blanco. = (falsch) Ich suche ein weißes Hemd. | „camisa“ ist weiblich, also „blanca“.
+- Llevo una camisa azul. = Ich trage ein blaues Hemd. | Das sieht sie. Sie will wissen, was du suchst.
+N ¿Qué talla tienes? = Welche Größe hast du?
++ La cuarenta. ¿Puedo probármela? = Die 40. Kann ich es anprobieren?
+- Tengo cuarenta años. = Ich bin vierzig Jahre alt. | Größe, nicht Alter!
+- Mido poco. = Ich bin nicht sehr groß. | Bei Kleidung heißt „talla“ die Konfektionsgröße.
+* Du kommst aus der Umkleide. Die Ärmel sind viel zu lang.
+N ¿Qué tal te queda? = Wie passt es dir?
++ Es muy larga. ¿Tienes otra? = Es ist sehr lang. Hast du ein anderes?
+- Es muy corta. La compro. = Es ist sehr kurz. Ich nehme es. | Die Ärmel sind zu lang, und so willst du es sicher nicht kaufen.
+- Me queda en casa. = (falsch) Es bleibt mir zu Hause. | Hier fragt sie, ob das Hemd passt.
+N Tengo esta por cuarenta y cinco euros y esa por noventa. = Ich habe das hier für 45 Euro und das da für 90.
++ La de cuarenta y cinco me gusta. Me la llevo. = Das für 45 gefällt mir. Ich nehme es.
+- La de noventa, por_favor. = Das für 90, bitte. | Du wolltest höchstens 50 Euro ausgeben.
+- Me lo llevo, la camisa. = (falsch) Ich nehme ihn, das Hemd. | „la camisa“ wird durch „la“ ersetzt: „me la llevo“.
+N ¡Estás muy guapo! ¡Que te diviertas en la boda! = Du siehst sehr gut aus! Viel Spaß auf der Hochzeit!
+X mido | ich messe; ich bin groß
+
+@mission m8 | e2u6 | Beim Arzt | 🩺 | Ärztin
+I Seit gestern hast du Halsschmerzen und Fieber. Gegen ein Medikament namens Penicillin bist du allergisch.
+Z Beschreib, was dir wehtut
+Z Erwähne deine Allergie
+N Buenos_días. ¿Qué le pasa? = Guten Tag. Was fehlt Ihnen?
++ Me duele la garganta y tengo fiebre. = Mir tut der Hals weh und ich habe Fieber.
+- Me duelen la garganta y soy fiebre. = (falsch) Mir tun der Hals weh und ich bin Fieber. | Ein Körperteil: „duele“. Und Fieber hat man: „tengo fiebre“.
+- Me duele el pie. = Mir tut der Fuß weh. | Dein Problem sitzt weiter oben.
+N ¿Desde cuándo? = Seit wann?
++ Desde ayer. = Seit gestern.
+- Hasta ayer. = Bis gestern. | „hasta“ heißt „bis“. Dann wärst du ja wieder gesund.
+- Mañana. = Morgen. | Die Schmerzen hast du schon.
+N Abra la boca, por_favor. ¿Tiene alguna alergia? = Öffnen Sie bitte den Mund. Haben Sie eine Allergie?
++ Sí, a la penicilina. = Ja, gegen Penicillin.
+- No, ninguna. = Nein, keine. | Das wäre gefährlich. Denk an das Penicillin.
+- Sí, a la boca. = Ja, gegen den Mund. | Den sollst du nur öffnen.
+N Entonces le doy otra medicina. Debe descansar tres días. = Dann gebe ich Ihnen ein anderes Medikament. Sie sollten sich drei Tage ausruhen.
++ ¿Cuántas veces al día tengo que tomarla? = Wie oft am Tag muss ich es nehmen?
+- ¿Tengo que correr mucho? = Muss ich viel laufen? | Ausruhen, hat sie gesagt.
+- ¿Cuántos años tiene la medicina? = Wie alt ist das Medikament? | Wichtiger ist, wie oft du es nehmen musst.
+N Dos veces, después de comer. ¡Que se mejore! = Zweimal, nach dem Essen. Gute Besserung!
+X penicilina | Penicillin
+
+@mission m9 | e2u8 | Ein Zimmer, bitte | 🏨 | Rezeption
+I Du kommst spätabends im Hotel an. Du hast letzte Woche ein Doppelzimmer für drei Nächte reserviert. Morgen musst du sehr früh raus.
+Z Checke ein
+Z Frag nach dem Frühstück
+N Buenas_noches. ¿Tiene una reserva? = Guten Abend. Haben Sie eine Reservierung?
++ Sí, reservé una habitación la semana pasada. = Ja, ich habe letzte Woche ein Zimmer reserviert.
+- Sí, reservo una habitación la semana pasada. = (falsch) Ja, ich reserviere letzte Woche ein Zimmer. | Letzte Woche ist vorbei: „reservé“.
+- No, solo quiero cenar. = Nein, ich möchte nur zu Abend essen. | Und wo schläfst du heute?
+N ¿Para cuántas noches? = Für wie viele Nächte?
++ Para tres noches. = Für drei Nächte.
+- Hace tres noches. = Vor drei Nächten. | „hace“ heißt hier „vor“. Du bleibst aber noch drei Nächte.
+- Tres personas. = Drei Personen. | Gefragt sind die Nächte.
+N Perfecto. Su pasaporte, por_favor. = Perfekt. Ihren Pass, bitte.
++ Aquí tiene. ¿A qué hora es el desayuno? = Hier, bitte. Um wie viel Uhr gibt es Frühstück?
+- Lo olvidé en Alemania. = Den habe ich in Deutschland vergessen. | Dann wärst du kaum hier angekommen.
+- El pasaporte es rojo. = Der Pass ist rot. | Schön, aber sie möchte ihn sehen.
+N A partir de las ocho. = Ab acht Uhr.
++ Mañana salgo a las seis. ¿Puedo desayunar antes? = Morgen gehe ich um sechs. Kann ich vorher frühstücken?
+- Muy bien, me levanto a las nueve. = Sehr gut, ich stehe um neun auf. | Du musst morgen sehr früh raus.
+- ¿Y a qué hora ceno el desayuno? = Und wann esse ich das Frühstück zu Abend? | „cenar“ ist Abendessen. Zum Frühstück passt „desayunar“.
+N Claro, le preparamos algo para llevar. Aquí tiene la llave. = Klar, wir machen Ihnen etwas zum Mitnehmen. Hier ist der Schlüssel.
+X partir | (a partir de) ab
+
+@mission m10 | e3u2 | Wohnung gesucht | 🏢 | Vermieterin
+I Du besichtigst eine Wohnung. Höchstens 800 Euro im Monat, ruhig soll sie sein, und du hast einen kleinen Hund.
+Z Frag nach Lärm und Miete
+Z Sag, dass du einen Hund hast
+N Pase, pase. Este es el salón. = Kommen Sie, kommen Sie. Das ist das Wohnzimmer.
++ Tiene mucha luz. ¿Hay ruido por la noche? = Es ist schön hell. Ist es nachts laut?
+- Tiene mucha luz. ¿Soy ruido por la noche? = (falsch) Es ist hell. Bin ich nachts Lärm? | Vielleicht. Aber für „gibt es“ brauchst du „hay“.
+- ¿Dónde está el salón? = Wo ist das Wohnzimmer? | Du stehst mittendrin.
+N No, es un barrio muy tranquilo. Antes había un bar, pero cerró. = Nein, das Viertel ist sehr ruhig. Früher gab es eine Bar, aber sie hat zugemacht.
++ ¡Qué bien! ¿Y cuánto es el alquiler? = Wie schön! Und wie hoch ist die Miete?
+- Entonces voy al bar esta noche. = Dann gehe ich heute Abend in die Bar. | Die gibt es nicht mehr.
+- ¿Y cuánto es la escalera? = Und wie viel kostet die Treppe? | Die ist im Preis inbegriffen. Frag nach der Miete.
+N Setecientos cincuenta euros al mes. = Siebenhundertfünfzig Euro im Monat.
++ Me parece bien. Tengo un perro pequeño. ¿Es un problema? = Das passt mir. Ich habe einen kleinen Hund. Ist das ein Problem?
+- Es demasiado para mí. = Das ist mir zu viel. | Du kannst bis zu 800 Euro zahlen.
+- Me parece bien. No tengo animales. = Das passt mir. Ich habe keine Tiere. | Und wer bellt da draußen?
+N ¿Un perro? Bueno... ¿Es tranquilo? = Ein Hund? Na ja ... Ist er ruhig?
++ Sí, casi siempre está durmiendo. = Ja, er schläft fast immer.
+- Sí, trabaja en un banco. = Ja, er arbeitet in einer Bank. | Das wäre ein sehr besonderer Hund.
+- No, de_pequeño era tranquilo. = Nein, als Welpe war er ruhig. | So bekommst du die Wohnung nicht.
+N Entonces no hay problema. ¿Cuándo se muda? = Dann ist das kein Problem. Wann ziehen Sie ein?
+X setecientos | siebenhundert
+
+@mission m11 | e3u4 | Der Koffer im Taxi | 🧳 | Taxizentrale
+I Du hast deinen blauen Koffer im Taxi vergessen. Das Taxi hat dich um zehn Uhr am Hotel Sol abgesetzt. In zwei Stunden geht dein Flug.
+Z Erklär, was passiert ist
+Z Beschreib den Koffer
+Z Sorg dafür, dass er rechtzeitig kommt
+N Radio Taxi, ¿dígame? = Taxizentrale, hallo?
++ Buenos_días. He olvidado mi maleta en un taxi. = Guten Tag. Ich habe meinen Koffer in einem Taxi vergessen.
+- Buenos_días. Olvido un taxi en mi maleta. = Guten Tag. Ich vergesse ein Taxi in meinem Koffer. | Andersherum. Und es ist schon passiert: „he olvidado“.
+- Quiero comprar una maleta. = Ich möchte einen Koffer kaufen. | Du hast schon einen, er ist nur gerade unterwegs.
+N Tranquilo. ¿Cuándo y dónde bajó del taxi? = Ganz ruhig. Wann und wo sind Sie ausgestiegen?
++ Bajé a las diez, delante_del Hotel Sol. = Ich bin um zehn vor dem Hotel Sol ausgestiegen.
+- Bajaba siempre a las diez. = Ich stieg immer um zehn aus. | Es geht um ein einmaliges Ereignis: „bajé“.
+- Bajaré mañana en el hotel. = Ich steige morgen am Hotel aus. | Das war heute, und es ist vorbei.
+N ¿Cómo es la maleta? = Wie sieht der Koffer aus?
++ Es azul y bastante grande. = Er ist blau und ziemlich groß.
+- Está triste sin mí. = Er ist traurig ohne mich. | Bestimmt. Aber wie sieht er aus?
+- Es roja y pequeña. = Er ist rot und klein. | Dein Koffer ist blau.
+N La tenemos. El conductor puede ir al hotel esta tarde. = Wir haben ihn. Der Fahrer kann heute Nachmittag zum Hotel kommen.
++ No puedo esperar, mi avión sale en dos horas. ¿Puede llevarla al aeropuerto? = Ich kann nicht warten, mein Flugzeug geht in zwei Stunden. Kann er ihn zum Flughafen bringen?
+- Perfecto, espero en el hotel. = Perfekt, ich warte im Hotel. | Dann verpasst du deinen Flug.
+- El avión no necesita maleta. = Das Flugzeug braucht keinen Koffer. | Du aber schon.
+N Claro. En veinte minutos está en la puerta de salidas. = Klar. In zwanzig Minuten ist er am Eingang der Abflughalle.
+X radio | Radio
+X dígame | hallo? (am Telefon)
+
+@mission m12 | e3u11 | Zu Gast bei Carmen | 🎁 | Carmen
+I Die Mutter deiner Freundin Ana hat dich zum Essen eingeladen. Du bist satt nach dem zweiten Teller, willst aber höflich bleiben.
+Z Überreich ein Geschenk
+Z Erzähl, wie du Ana kennengelernt hast
+Z Lehn höflich ab
+N ¡Hola! ¡Por_fin te conozco! Pasa, pasa. = Hallo! Endlich lerne ich dich kennen! Komm rein, komm rein.
++ Encantado, Carmen. Le he traído unas flores. = Sehr erfreut, Carmen. Ich habe Ihnen Blumen mitgebracht.
+- Encantado, Carmen. ¿Dónde está la comida? = Sehr erfreut, Carmen. Wo ist das Essen? | Ein bisschen Geduld. Erst kommt das Geschenk.
+- Le he llevado las flores. = Ich habe die Blumen weggebracht. | Zum Gastgeber hin heißt es „traer“.
+N ¡Qué bonitas! ¿Cómo os conocisteis Ana y tú? = Wie schön! Wie habt ihr euch kennengelernt, Ana und du?
++ Nos conocimos en un curso de cocina. = Wir haben uns in einem Kochkurs kennengelernt.
+- Nos conocíamos cada día. = Wir lernten uns jeden Tag kennen. | Kennengelernt habt ihr euch einmal: „nos conocimos“.
+- No la conozco. = Ich kenne sie nicht. | Sie sitzt neben dir.
+N ¡Entonces sabes cocinar! ¿Te gusta la paella? = Dann kannst du ja kochen! Schmeckt dir die Paella?
++ Está buenísima. ¿Me da la receta? = Sie schmeckt großartig. Geben Sie mir das Rezept?
+- Es buenísima persona. = Sie ist ein sehr guter Mensch. | Die Paella? Beim Geschmack nimmst du „está“.
+- Mi madre la hace mejor. = Meine Mutter macht sie besser. | Das sagt man in Spanien nie. Wirklich nie.
+N ¡Claro! Pero come un poco más. = Klar! Aber iss noch ein bisschen.
++ Muchas gracias, de verdad, pero ya no puedo más. = Vielen Dank, wirklich, aber ich kann nicht mehr.
+- No quiero. = Ich will nicht. | Etwas zu schroff. Bedank dich erst.
+- Sí, tres platos más, por_favor. = Ja, noch drei Teller, bitte. | Du bist doch schon satt.
+N Bueno, bueno. ¡Entonces te preparo un táper para casa! = Na gut. Dann mache ich dir eine Dose für zu Hause fertig!
+X táper | Frischhaltedose
+
+@mission m13 | e4u3 | Die Bewerbung | 💼 | Personalchefin
+I Du bewirbst dich in einem Hotel in Málaga. Zwei Jahre hast du an einer Rezeption gearbeitet. Anfangen kannst du ab Juni.
+Z Erzähl von deiner Erfahrung
+Z Sag, warum du die Stelle willst
+Z Stell selbst eine kluge Frage
+N Gracias por venir. ¿Qué experiencia tiene? = Danke, dass Sie gekommen sind. Welche Erfahrung haben Sie?
++ Trabajé dos años en la recepción de un hotel. = Ich habe zwei Jahre an der Rezeption eines Hotels gearbeitet.
+- Dormí dos años en un hotel. = Ich habe zwei Jahre in einem Hotel geschlafen. | Klingt gemütlich, ist aber keine Berufserfahrung.
+- Trabajaré dos años en la recepción. = Ich werde zwei Jahre an der Rezeption arbeiten. | Es geht um die Vergangenheit: „trabajé“.
+N ¿Por_qué quiere trabajar con nosotros? = Warum möchten Sie bei uns arbeiten?
++ Porque me encanta tratar con gente de otros países. = Weil ich sehr gern mit Menschen aus anderen Ländern zu tun habe.
+- Porque la playa está cerca. = Weil der Strand in der Nähe ist. | Ehrlich, aber behalte das lieber für dich.
+- Porque no me gusta la gente. = Weil ich Menschen nicht mag. | Für ein Hotel ist das keine gute Antwort.
+N Es importante que hable idiomas. = Es ist wichtig, dass Sie Sprachen sprechen.
++ Hablo alemán, inglés y español. = Ich spreche Deutsch, Englisch und Spanisch.
+- Sí, los idiomas hablan mucho. = Ja, die Sprachen reden viel. | Sag, welche Sprachen du sprichst.
+- No creo que sea importante. = Ich glaube nicht, dass das wichtig ist. | Sie hat gerade gesagt, dass es wichtig ist.
+N ¿Cuándo podría empezar? = Wann könnten Sie anfangen?
++ Estaré disponible a partir de junio. = Ab Juni bin ich verfügbar.
+- Empecé en junio. = Ich habe im Juni angefangen. | Sie fragt nach der Zukunft.
+- Cuando quiero. = Wann ich will. | Das klingt frech. Nenn einen Termin.
+N Muy bien. ¿Tiene alguna pregunta? = Sehr gut. Haben Sie noch eine Frage?
++ Sí. ¿Cómo es un día normal en este puesto? = Ja. Wie sieht ein normaler Tag auf dieser Stelle aus?
+- Sí. ¿Cuándo son las vacaciones? = Ja. Wann ist Urlaub? | Vielleicht nicht als allererste Frage.
+- No, ninguna. Adiós. = Nein, keine. Auf Wiedersehen. | Eine Frage zeigt, dass du dich interessierst.
+N Buena pregunta. Venga, se lo enseño. = Gute Frage. Kommen Sie, ich zeige es Ihnen.
+X recepción | Rezeption
+X partir | (a partir de) ab
+
+@mission m14 | e4u5 | Flug verpasst! | ✈️ | Schalter
+I Wegen eines Staus hast du deinen Flug nach Berlin verpasst. Dein Koffer ist schon aufgegeben, und morgen Mittag musst du zu einer Hochzeit.
+Z Erklär, warum du zu spät bist
+Z Finde einen Flug, der rechtzeitig ankommt
+Z Frag nach deinem Koffer
+N Buenas_tardes. ¿En qué puedo ayudarle? = Guten Tag. Wie kann ich Ihnen helfen?
++ He perdido mi vuelo a Berlín porque había mucho tráfico. = Ich habe meinen Flug nach Berlin verpasst, weil viel Verkehr war.
+- He perdido Berlín en el tráfico. = Ich habe Berlin im Verkehr verloren. | Berlin ist noch da. Verpasst hast du den Flug.
+- Mi vuelo me ha perdido. = Mein Flug hat mich verpasst. | So kann man es auch sehen. Sag es lieber andersherum.
+N Lo siento{sentirse}. Hay un vuelo mañana a las tres de la tarde. = Das tut mir leid. Es gibt einen Flug morgen um drei Uhr nachmittags.
++ ¿No hay nada antes? Tengo que llegar antes de mediodía. = Gibt es nichts früher? Ich muss vor Mittag ankommen.
+- Perfecto, me lo quedo. = Perfekt, den nehme ich. | Dann verpasst du auch noch die Hochzeit.
+- ¿Y pasado_mañana? = Und übermorgen? | Dann ist die Feier längst vorbei.
+N A las seis de la mañana, pero cuesta cien euros más. = Um sechs Uhr morgens, aber der kostet hundert Euro mehr.
++ No importa, lo cojo. ¿Y mi maleta? Ya la había facturado. = Macht nichts, den nehme ich. Und mein Koffer? Den hatte ich schon aufgegeben.
+- No importa. No tengo maleta. = Macht nichts. Ich habe keinen Koffer. | Doch, und dein Anzug ist drin.
+- Si fuera{ser} rico, sería más barato. = Wenn ich reich wäre, wäre er billiger. | Schöne Grammatik, falsche Logik.
+N Su maleta viajará con usted mañana. = Ihr Koffer reist morgen mit Ihnen.
++ Menos_mal. Se lo agradezco mucho. = Gott sei Dank. Ich danke Ihnen sehr.
+- ¿Y con quién viajo yo? = Und mit wem reise ich? | Mit deinem Koffer, hat sie gerade gesagt.
+- ¡Qué vergüenza! Quiero una queja. = Wie peinlich! Ich will eine Beschwerde. | Der Stau war nicht ihre Schuld, und sie hat dir geholfen.
+N De_nada. Y mañana, ¡salga de casa con tiempo! = Gern geschehen. Und fahren Sie morgen rechtzeitig los!
+X importa | (no importa) macht nichts
+
+@mission m15 | e4u7 | Das habe ich nicht bestellt | 🥘 | Kellner
+I Du hast gegrillten Fisch bestellt und bekommst rohes Fleisch. Du isst kein Fleisch. Bezahlen willst du mit Karte.
+Z Beschwer dich höflich
+Z Bestell etwas anderes
+Z Bezahl mit Karte
+N Aquí tiene. ¡Que aproveche! = Bitte sehr. Guten Appetit!
++ Perdone, creo que hay un error. Yo había pedido pescado. = Entschuldigung, ich glaube, da ist ein Fehler. Ich hatte Fisch bestellt.
+- ¡Usted no sabe trabajar! = Sie können Ihre Arbeit nicht! | Höflicher kommst du schneller zu deinem Fisch.
+- Gracias, me encanta la carne. = Danke, ich liebe Fleisch. | Du isst doch gar kein Fleisch.
+N Ay, lo siento{sentirse} mucho. ¿Quiere que se lo cambie? = Oh, das tut mir sehr leid. Soll ich es Ihnen tauschen?
++ Sí, por_favor. No como{comer} carne. = Ja, bitte. Ich esse kein Fleisch.
+- No, déjelo así. = Nein, lassen Sie es so. | Und was isst du dann?
+- Sí, quiero que lo cambio. = (falsch) Ja, ich will, dass ich es tausche. | Nach „quiero que“ folgt der Subjuntivo: „que lo cambie“.
+N El pescado se ha terminado. ¿Le apetecen unas verduras al horno? = Der Fisch ist aus. Hätten Sie Lust auf Ofengemüse?
++ Sí, siempre_que no lleven jamón. = Ja, sofern kein Schinken drin ist.
+- Sí, con mucho jamón. = Ja, mit viel Schinken. | Auch Schinken ist Fleisch.
+- ¿El horno está rico? = Schmeckt der Ofen gut? | Gegessen wird das Gemüse.
+* Eine Stunde später.
+N ¿Todo bien? La casa le invita al postre. = Alles gut? Der Nachtisch geht aufs Haus.
++ ¡Qué detalle! ¿Me trae la cuenta? Pago con tarjeta. = Wie nett! Bringen Sie mir die Rechnung? Ich zahle mit Karte.
+- ¡Qué detalle! Pago en efectivo. = Wie nett! Ich zahle bar. | Du wolltest mit Karte bezahlen.
+- No, quiero una factura del postre. = Nein, ich will eine Rechnung für den Nachtisch. | Der ist geschenkt.
+N En_seguida. ¡Gracias por su paciencia! = Sofort. Danke für Ihre Geduld!
+X aproveche | (que aproveche) guten Appetit
+X ay | oh; ach
+X apetecen | (le apetecen) Sie haben Lust auf
+
+@mission m16 | e4u13 | Die geheime Feier | 🎂 | Jonas
+I Ana hat am Samstag Geburtstag. Mit Jonas planst du eine Überraschung. Ana darf nichts merken, und du brauchst einen Plan für schlechtes Wetter.
+Z Halte die Feier geheim
+Z Hab einen Plan B
+Z Sorg dafür, dass alle rechtzeitig da sind
+N El sábado es el cumpleaños de Ana. ¿Qué hacemos? = Am Samstag hat Ana Geburtstag. Was machen wir?
++ Podríamos organizar una fiesta, pero que no se entere. = Wir könnten eine Party organisieren, aber sie darf nichts erfahren.
+- La llamo ahora y se lo cuento. = Ich rufe sie jetzt an und erzähle es ihr. | Dann ist es keine Überraschung mehr.
+- Ojalá fuera{ser} sábado. = Wäre doch nur Samstag. | Ist es bald. Also los, planen!
+N ¡Me gusta! ¿Dónde la hacemos? = Gefällt mir! Wo machen wir sie?
++ En el parque. Y si llueve, en mi casa. = Im Park. Und wenn es regnet, bei mir.
+- En el parque. No creo que llueva nunca. = Im Park. Ich glaube nicht, dass es je regnet. | Optimistisch, aber du brauchst einen Plan B.
+- En casa de Ana. = Bei Ana zu Hause. | Das könnte sie merken.
+N De_acuerdo. ¿De qué me encargo yo? = Einverstanden. Worum kümmere ich mich?
++ Encárgate de la tarta y avisa a los demás. = Kümmere dich um die Torte und sag den anderen Bescheid.
+- Encárgate de avisar a Ana. = Sag Ana Bescheid. | Genau sie darf es nicht erfahren!
+- Encárgate del tiempo. = Kümmere dich um das Wetter. | Da überschätzt du Jonas.
+N Ana llegará a las siete. ¿A qué hora quedamos? = Ana kommt um sieben. Wann treffen wir uns?
++ A las seis y media, para que todo esté listo. = Um halb sieben, damit alles fertig ist.
+- A las ocho, sin prisa. = Um acht, ohne Eile. | Dann ist Ana vor euch da.
+- Cuando llegó Ana. = Als Ana ankam. | Das ist Vergangenheit. Gesucht ist eine Uhrzeit vor sieben.
+* Am Freitag schreibt dir Jonas ganz aufgeregt.
+N ¡Ana me ha preguntado qué hago el sábado! ¿Qué le digo? = Ana hat mich gefragt, was ich am Samstag mache! Was sage ich ihr?
++ Dile que tienes que trabajar. = Sag ihr, dass du arbeiten musst.
+- Dile que le hemos comprado una tarta. = Sag ihr, dass wir ihr eine Torte gekauft haben. | Damit verrätst du alles.
+- Dile que venga a su fiesta. = Sag ihr, sie soll zu ihrer Party kommen. | Welche Party? Pst!
+N ¡Uf, qué nervios! Va a ser una fiesta inolvidable. = Puh, wie aufregend! Das wird eine unvergessliche Party.
+X demás | (los demás) die anderen
+X uf | puh
+X nervios | Nerven; Aufregung
+X inolvidable | unvergesslich
+X prisa | Eile

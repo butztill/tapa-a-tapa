@@ -1,0 +1,304 @@
+// Geschichten zum Lesen
+// @story id | Stufe | Titel | Icon | empfohlen nach Einheit
+// S Satz = Übersetzung
+// Q Frage | richtige Antwort | falsche Antwort | falsche Antwort
+// X Glossar wie in den Kursdateien
+
+@story s1 | 1 | Lucías Familie | 👪 | e1u5
+S Me_llamo Lucía y soy española. = Ich heiße Lucía und bin Spanierin.
+S Tengo veintidós años y vivo en Madrid. = Ich bin zweiundzwanzig und wohne in Madrid.
+S Mi familia no vive aquí. = Meine Familie wohnt nicht hier.
+S Mis padres viven en Sevilla con mi hermano Pablo. = Meine Eltern wohnen mit meinem Bruder Pablo in Sevilla.
+S Mi madre trabaja en un bar. = Meine Mutter arbeitet in einer Bar.
+S Su tortilla es muy rica. = Ihre Tortilla ist sehr lecker.
+S También tenemos un perro, Toby. = Wir haben auch einen Hund, Toby.
+S Toby tiene diez años y come mucho jamón. = Toby ist zehn Jahre alt und frisst viel Schinken.
+Q Wo wohnt Lucía? | in Madrid | in Sevilla | in Berlin
+Q Wo arbeitet ihre Mutter? | in einer Bar | in einem Museum | zu Hause
+Q Was frisst Toby gern? | Schinken | Tortilla | Käse
+
+@story s2 | 1 | Drei Kaffee, bitte | ☕ | e1u4
+S Ana, Pablo y Jonas están en un bar. = Ana, Pablo und Jonas sind in einer Bar.
+S Ana quiere un café con leche. = Ana möchte einen Milchkaffee.
+S Pablo quiere un café sin leche. = Pablo möchte einen Kaffee ohne Milch.
+S Jonas quiere una cerveza. = Jonas möchte ein Bier.
+S ¡Son las diez de la mañana, Jonas! = Es ist zehn Uhr morgens, Jonas!
+S Perdón, un café para_mí también. = Entschuldigung, für mich auch einen Kaffee.
+S La cuenta, por_favor. = Die Rechnung, bitte.
+S Tres cafés son seis euros. = Drei Kaffee machen sechs Euro.
+Q Wie trinkt Pablo seinen Kaffee? | ohne Milch | mit Milch | gar nicht
+Q Was möchte Jonas zuerst? | ein Bier | ein Wasser | einen Wein
+Q Wie viel kostet alles zusammen? | sechs Euro | drei Euro | zehn Euro
+
+@story s3 | 1 | Eine volle Woche | 📅 | e1u6
+S Hoy es lunes y Pablo trabaja hasta las ocho. = Heute ist Montag und Pablo arbeitet bis acht.
+S El martes come con su abuela. = Am Dienstag isst er bei seiner Großmutter.
+S El miércoles habla con un amigo de Alemania. = Am Mittwoch spricht er mit einem Freund aus Deutschland.
+S El jueves es el cumpleaños de Ana. = Am Donnerstag hat Ana Geburtstag.
+S El viernes bebe un vino con Lucía. = Am Freitag trinkt er mit Lucía einen Wein.
+S ¿Y el sábado? = Und am Samstag?
+S El sábado Pablo está en casa. = Am Samstag ist Pablo zu Hause.
+S No trabaja, no habla y no come: ¡duerme! = Er arbeitet nicht, redet nicht und isst nicht: Er schläft!
+Q Wann isst Pablo bei seiner Großmutter? | am Dienstag | am Montag | am Freitag
+Q Wer hat am Donnerstag Geburtstag? | Ana | Lucía | Pablo
+Q Was macht Pablo am Samstag? | Er schläft. | Er arbeitet. | Er trinkt Wein.
+
+@story s4 | 1 | Auf dem Markt | 🍊 | e1u7
+S Es sábado y Ana va al mercado. = Es ist Samstag und Ana geht auf den Markt.
+S Necesita tomates, huevos y fruta. = Sie braucht Tomaten, Eier und Obst.
+S Las naranjas son baratas, un euro el kilo. = Die Orangen sind günstig, ein Euro das Kilo.
+S Ana compra cinco kilos. = Ana kauft fünf Kilo.
+S También compra un queso muy caro. = Sie kauft auch einen sehr teuren Käse.
+S Ahora no tiene dinero para los huevos. = Jetzt hat sie kein Geld für die Eier.
+S En casa, su marido pregunta: ¿Qué comemos hoy? = Zu Hause fragt ihr Mann: Was essen wir heute?
+S ¡Naranjas con queso! = Orangen mit Käse!
+Q Wie viele Kilo Orangen kauft Ana? | fünf | eins | zwei
+Q Was ist teuer? | der Käse | die Orangen | die Tomaten
+Q Was hat Ana nicht gekauft? | Eier | Käse | Orangen
+
+@story s5 | 1 | Wo ist das Hotel? | 🏨 | e1u8
+S Jonas está en Granada y busca su hotel. = Jonas ist in Granada und sucht sein Hotel.
+S Una mujer dice: El hotel está en la plaza. = Eine Frau sagt: Das Hotel ist am Platz.
+S Jonas va a la plaza, pero allí hay un banco. = Jonas geht zum Platz, aber dort ist eine Bank.
+S Un hombre dice: Está detrás_del museo. = Ein Mann sagt: Es ist hinter dem Museum.
+S Detrás_del museo hay un parque. = Hinter dem Museum ist ein Park.
+S Una niña pregunta: ¿Qué hotel es? = Ein Mädchen fragt: Welches Hotel ist es?
+S Es el Hotel Sol, dice Jonas. = Das Hotel Sol, sagt Jonas.
+S El Hotel Sol está en Sevilla, dice la niña. = Das Hotel Sol ist in Sevilla, sagt das Mädchen.
+Q In welcher Stadt ist Jonas? | in Granada | in Sevilla | in Madrid
+Q Was ist hinter dem Museum? | ein Park | das Hotel | eine Bank
+Q Warum findet Jonas das Hotel nicht? | Es ist in einer anderen Stadt. | Es ist geschlossen. | Es ist sehr klein.
+
+@story s6 | 1 | Zwei Brüder | 🛏️ | e1u9
+S Pablo y Diego son hermanos y viven juntos. = Pablo und Diego sind Brüder und wohnen zusammen.
+S Pablo se levanta a las seis y hace deporte. = Pablo steht um sechs auf und macht Sport.
+S Diego se levanta a las once. = Diego steht um elf auf.
+S Pablo desayuna fruta. = Pablo frühstückt Obst.
+S Diego desayuna tortilla con cerveza. = Diego frühstückt Tortilla mit Bier.
+S Por la noche, Pablo lee un libro. = Abends liest Pablo ein Buch.
+S Diego sale con sus amigos y vuelve muy tarde. = Diego geht mit seinen Freunden aus und kommt sehr spät zurück.
+S A las seis de la mañana los dos beben café juntos. = Um sechs Uhr morgens trinken die beiden zusammen Kaffee.
+S Pablo empieza su día y Diego termina su noche. = Pablo beginnt seinen Tag und Diego beendet seine Nacht.
+X Diego | Diego (Name)
+Q Wann steht Diego auf? | um elf | um sechs | um acht
+Q Was macht Pablo abends? | Er liest. | Er geht aus. | Er macht Sport.
+Q Wann trinken sie zusammen Kaffee? | um sechs Uhr morgens | um elf | am Abend
+
+@story s7 | 1 | Regen am Strand | 🌧️ | e1u10
+S Es verano y Ana quiere ir a la playa. = Es ist Sommer und Ana will an den Strand.
+S Coge el tren a las ocho de la mañana. = Sie nimmt um acht Uhr morgens den Zug.
+S El viaje es largo, pero hace sol. = Die Reise ist lang, aber die Sonne scheint.
+S Ana llega a la playa a las once. = Ana kommt um elf am Strand an.
+S ¡Y ahora llueve! = Und jetzt regnet es!
+S Ana va a un bar y espera. = Ana geht in eine Bar und wartet.
+S Come tapas y habla con el camarero. = Sie isst Tapas und unterhält sich mit dem Kellner.
+S A las cinco hace sol, pero Ana no sale. = Um fünf scheint die Sonne, aber Ana geht nicht raus.
+S El camarero es muy guapo. = Der Kellner sieht sehr gut aus.
+Q Wie reist Ana? | mit dem Zug | mit dem Auto | mit dem Bus
+Q Wie ist das Wetter um elf? | Es regnet. | Die Sonne scheint. | Es ist kalt.
+Q Warum bleibt Ana in der Bar? | Ihr gefällt der Kellner. | Es regnet noch. | Sie hat Hunger.
+
+@story s8 | 1 | Das neue Handy | 📱 | e1u10
+S El abuelo de Lucía tiene un móvil nuevo. = Lucías Großvater hat ein neues Handy.
+S Tiene ochenta años y no le gusta el teléfono. = Er ist achtzig und mag das Telefon nicht.
+S Lucía llama a su abuelo a las diez. = Lucía ruft ihren Großvater um zehn an.
+S El abuelo no contesta. = Der Großvater geht nicht ran.
+S Lucía llama a las once, a las doce y a la una. = Lucía ruft um elf, um zwölf und um eins an.
+S Nada. Lucía coge el autobús y va a su casa. = Nichts. Lucía nimmt den Bus und fährt zu ihm.
+S El abuelo está en el sofá y ve la televisión. = Der Großvater sitzt auf dem Sofa und sieht fern.
+S ¿Dónde está tu móvil, abuelo? = Wo ist dein Handy, Opa?
+S En la nevera, dice él. Ahí hace menos ruido. = Im Kühlschrank, sagt er. Da macht es weniger Lärm.
+Q Wie alt ist der Großvater? | achtzig | siebzig | neunzig
+Q Wie kommt Lucía zu ihm? | mit dem Bus | mit der U-Bahn | zu Fuß
+Q Wo ist das Handy? | im Kühlschrank | auf dem Sofa | im Bett
+
+@story s9 | 2 | Die zwei Pablos | 👥 | e2u1
+S En mi oficina hay dos hombres que se_llaman Pablo. = In meinem Büro gibt es zwei Männer, die Pablo heißen.
+S Uno es alto, rubio y muy serio. = Der eine ist groß, blond und sehr ernst.
+S El otro es bajo, moreno y muy divertido. = Der andere ist klein, dunkelhaarig und sehr lustig.
+S Un día llega una carta para Pablo. = Eines Tages kommt ein Brief für Pablo.
+S La carta dice: Me gustan tus ojos y tu risa. = In dem Brief steht: Ich mag deine Augen und dein Lachen.
+S El Pablo serio lee la carta y se pone rojo. = Der ernste Pablo liest den Brief und wird rot.
+S Ahora está contento y habla con todos. = Jetzt ist er fröhlich und redet mit allen.
+S La carta era para el otro Pablo, pero nadie dice nada. = Der Brief war für den anderen Pablo, aber niemand sagt etwas.
+X risa | Lachen
+X carta | Brief
+Q Wie ist der blonde Pablo? | ernst | lustig | klein
+Q Was kommt eines Tages an? | ein Brief | ein Geschenk | eine Rechnung
+Q Für wen war der Brief? | für den lustigen Pablo | für den ernsten Pablo | für die Chefin
+
+@story s10 | 2 | Das Menü des Tages | 🍽️ | e2u3
+S Jonas tiene hambre y entra en un restaurante pequeño. = Jonas hat Hunger und geht in ein kleines Restaurant.
+S No entiende todas las palabras del menú. = Er versteht nicht alle Wörter auf der Speisekarte.
+S Pide callos porque le gusta la palabra. = Er bestellt „callos“, weil ihm das Wort gefällt.
+S El camarero trae un plato muy caliente. = Der Kellner bringt einen sehr heißen Teller.
+S Jonas lo prueba. ¡Está buenísimo! = Jonas probiert es. Es schmeckt großartig!
+S ¿Qué es?, pregunta después de comer. = Was ist das?, fragt er nach dem Essen.
+S Es estómago de vaca, dice el camarero. = Das ist Kuhmagen, sagt der Kellner.
+S Jonas bebe un vaso de agua y piensa un momento. = Jonas trinkt ein Glas Wasser und denkt einen Moment nach.
+S Otro plato, por_favor. = Noch einen Teller, bitte.
+X callos | Kutteln
+X buenísimo | großartig; köstlich
+Q Warum bestellt Jonas „callos“? | Das Wort gefällt ihm. | Der Kellner empfiehlt es. | Es ist billig.
+Q Was sind „callos“? | Kuhmagen | Hähnchen | Fischsuppe
+Q Was macht Jonas am Ende? | Er bestellt noch einen Teller. | Er geht weg. | Er bestellt Nachtisch.
+
+@story s11 | 2 | Der falsche Mantel | 🧥 | e2u4
+S Hace mucho frío y Ana compra un abrigo negro. = Es ist sehr kalt und Ana kauft einen schwarzen Mantel.
+S Por la noche va a un bar con Lucía. = Abends geht sie mit Lucía in eine Bar.
+S A las doce Ana coge su abrigo y vuelve a casa. = Um zwölf nimmt Ana ihren Mantel und geht nach Hause.
+S En casa busca las llaves. = Zu Hause sucht sie die Schlüssel.
+S Encuentra unas gafas, un billete de cincuenta euros y un número de teléfono. = Sie findet eine Brille, einen Fünfzigeuroschein und eine Telefonnummer.
+S ¡Este no es su abrigo! = Das ist nicht ihr Mantel!
+S Ana llama al número. = Ana ruft die Nummer an.
+S ¡Hola!, dice una mujer. ¡Yo tengo tus llaves y tú tienes mis gafas! = Hallo!, sagt eine Frau. Ich habe deine Schlüssel und du hast meine Brille!
+Q Welche Farbe hat Anas Mantel? | Schwarz | Blau | Rot
+Q Was findet Ana im Mantel? | eine Brille | ihre Schlüssel | ein Handy
+Q Was ist passiert? | Zwei Mäntel wurden vertauscht. | Der Mantel wurde gestohlen. | Ana hat zwei Mäntel gekauft.
+
+@story s12 | 2 | Der kranke Pablo | 🤧 | e2u6
+S Pablo llama a su jefa: Me siento muy mal. = Pablo ruft seine Chefin an: Ich fühle mich sehr schlecht.
+S Le duelen la cabeza y la garganta. = Ihm tun Kopf und Hals weh.
+S La jefa dice que tiene que descansar. = Die Chefin sagt, dass er sich ausruhen muss.
+S Pero hoy hace sol y Pablo no quiere estar en la cama. = Aber heute scheint die Sonne und Pablo will nicht im Bett sein.
+S Pablo va al parque y juega al fútbol. = Pablo geht in den Park und spielt Fußball.
+S Corre mucho y está muy contento. = Er rennt viel und ist sehr zufrieden.
+S Entonces ve a una mujer con un perro. = Da sieht er eine Frau mit einem Hund.
+S ¡Hola, Pablo!, dice su jefa. = Hallo, Pablo!, sagt seine Chefin.
+S Ahora Pablo se siente mal de verdad. = Jetzt fühlt sich Pablo wirklich schlecht.
+Q Was sagt die Chefin am Telefon? | Er soll sich ausruhen. | Er soll zur Arbeit kommen. | Er soll zum Arzt gehen.
+Q Was macht Pablo im Park? | Er spielt Fußball. | Er schläft. | Er geht mit dem Hund spazieren.
+Q Wen trifft er dort? | seine Chefin | seinen Arzt | seine Mutter
+
+@story s13 | 2 | Drei Tage auf der Insel | 🏝️ | e2u8
+S El mes pasado viajé a una isla pequeña. = Letzten Monat bin ich auf eine kleine Insel gereist.
+S Reservé una habitación con vistas al mar. = Ich habe ein Zimmer mit Meerblick reserviert.
+S El primer día visité el pueblo y comí pescado. = Am ersten Tag habe ich das Dorf besichtigt und Fisch gegessen.
+S El segundo día alquilé una bicicleta. = Am zweiten Tag habe ich ein Fahrrad gemietet.
+S El viento era muy fuerte y volví a_pie. = Der Wind war sehr stark und ich bin zu Fuß zurückgegangen.
+S El tercer día no salió el barco. = Am dritten Tag fuhr das Schiff nicht.
+S La mujer del hotel me dijo: Tranquilo, aquí el tiempo es así. = Die Frau vom Hotel sagte mir: Ganz ruhig, so ist das Wetter hier.
+S Me quedé una semana más. ¡Qué mala suerte! = Ich bin noch eine Woche geblieben. So ein Pech!
+Q Was hat die Person am zweiten Tag gemietet? | ein Fahrrad | ein Auto | ein Boot
+Q Warum fuhr das Schiff nicht? | wegen des Wetters | Es war kaputt. | Es war Sonntag.
+Q Wie lange blieb die Person zusätzlich? | eine Woche | einen Tag | einen Monat
+X mala | schlecht (weiblich)
+
+@story s14 | 2 | Die Überraschung | 🎂 | e2u9
+S Ayer fue el cumpleaños de mi padre. = Gestern hatte mein Vater Geburtstag.
+S Invitamos a toda la familia y a los vecinos. = Wir haben die ganze Familie und die Nachbarn eingeladen.
+S Mi tía hizo una tarta enorme. = Meine Tante hat eine riesige Torte gemacht.
+S A las ocho apagamos la luz y esperamos. = Um acht haben wir das Licht ausgemacht und gewartet.
+S A las nueve mi padre todavía no estaba en casa. = Um neun war mein Vater immer noch nicht zu Hause.
+S Mi madre lo llamó: ¿Dónde estás? = Meine Mutter rief ihn an: Wo bist du?
+S Estoy en un restaurante, contestó. = Ich bin in einem Restaurant, antwortete er.
+S Quería daros una sorpresa. ¡Os espero aquí a todos! = Ich wollte euch überraschen. Ich warte hier auf euch alle!
+X enorme | riesig
+Q Wer hatte Geburtstag? | der Vater | die Tante | die Mutter
+Q Was hat die Tante gemacht? | eine Torte | ein Geschenk | das Abendessen
+Q Wo war der Vater? | in einem Restaurant | bei der Arbeit | bei den Nachbarn
+
+@story s15 | 3 | Das Haus der Großeltern | 🏡 | e3u2
+S Cuando éramos niños, pasábamos los veranos en casa de mis abuelos. = Als wir Kinder waren, verbrachten wir die Sommer bei meinen Großeltern.
+S La casa era vieja y tenía una escalera que hacía mucho ruido. = Das Haus war alt und hatte eine Treppe, die viel Lärm machte.
+S Mi abuelo contaba cuentos y mi abuela preparaba helado de limón. = Mein Großvater erzählte Geschichten und meine Großmutter machte Zitroneneis.
+S Una noche oímos pasos en la escalera. = Eines Nachts hörten wir Schritte auf der Treppe.
+S Teníamos mucho miedo y no podíamos dormir. = Wir hatten große Angst und konnten nicht schlafen.
+S Mi hermana encendió la luz y abrió la puerta. = Meine Schwester machte das Licht an und öffnete die Tür.
+S Era mi abuelo. Bajaba a la cocina para comerse el helado. = Es war mein Großvater. Er ging in die Küche hinunter, um das Eis zu essen.
+S No le digáis nada a la abuela, dijo. ¿Queréis un poco? = Sagt Oma nichts, sagte er. Wollt ihr auch etwas?
+X oímos | wir hörten
+Q Was war mit der Treppe? | Sie machte viel Lärm. | Sie war neu. | Sie war kaputt.
+Q Wer öffnete die Tür? | die Schwester | die Großmutter | der Großvater
+Q Was wollte der Großvater in der Küche? | Eis essen | Wasser trinken | das Licht ausmachen
+
+@story s16 | 3 | Nachricht vom Chef | 💻 | e3u7
+S Lucía estaba enfadada porque su jefe le había enviado trabajo{trabajo} el viernes por la tarde. = Lucía war sauer, weil ihr Chef ihr am Freitagnachmittag Arbeit geschickt hatte.
+S Escribió un mensaje a su amiga Ana: ¡Mi jefe es imposible! = Sie schrieb ihrer Freundin Ana eine Nachricht: Mein Chef ist unmöglich!
+S Un minuto después vio el error. = Eine Minute später sah sie den Fehler.
+S Se lo había enviado a su jefe. = Sie hatte es ihrem Chef geschickt.
+S Lucía se puso muy nerviosa y no durmió en toda la noche. = Lucía wurde sehr nervös und schlief die ganze Nacht nicht.
+S El lunes, su jefe la llamó a su despacho. = Am Montag rief ihr Chef sie in sein Büro.
+S Tienes razón, le dijo. No voy a enviar más trabajo los viernes. = Du hast recht, sagte er zu ihr. Ich schicke freitags keine Arbeit mehr.
+S Pero la próxima vez, dímelo a la cara. = Aber sag es mir das nächste Mal ins Gesicht.
+X despacho | Büro (Einzelzimmer)
+Q Wem wollte Lucía schreiben? | ihrer Freundin Ana | ihrem Chef | ihrem Bruder
+Q Wie fühlte sie sich danach? | nervös | glücklich | gelangweilt
+Q Was ändert der Chef? | Er schickt freitags keine Arbeit mehr. | Er entlässt Lucía. | Er gibt ihr mehr Geld.
+
+@story s17 | 3 | Wer war zuerst da? | 🐈 | e3u12
+S En nuestro barrio vive un gato gris que no es de nadie. = In unserem Viertel lebt eine graue Katze, die niemandem gehört.
+S Por la mañana desayuna en casa de Carmen, que lo llama Simón. = Morgens frühstückt sie bei Carmen, die sie Simón nennt.
+S A mediodía come en el bar, donde todos lo llaman Pelé. = Mittags frisst sie in der Bar, wo alle sie Pelé nennen.
+S Por la noche duerme en mi sofá y yo lo llamo Tigre. = Nachts schläft sie auf meinem Sofa und ich nenne sie Tigre.
+S Durante años nadie sabía nada de los demás. = Jahrelang wusste niemand etwas von den anderen.
+S Pero la semana pasada el gato desapareció y los tres lo buscamos en la calle. = Aber letzte Woche verschwand die Katze und wir suchten sie alle drei auf der Straße.
+S ¡Simón! ¡Pelé! ¡Tigre!, gritábamos. = Simón! Pelé! Tigre!, riefen wir.
+S Así nos conocimos. Ahora cenamos juntos los viernes y, por supuesto, el gato también. = So haben wir uns kennengelernt. Jetzt essen wir freitags zusammen zu Abend, und die Katze natürlich auch.
+X gris | grau
+X demás | (los demás) die anderen
+X gritábamos | wir riefen
+X Simón | Simón (Name)
+X Pelé | Pelé (Name)
+X Tigre | Tiger (Name)
+X supuesto | (por supuesto) selbstverständlich
+Q Wo schläft die Katze? | auf dem Sofa des Erzählers | bei Carmen | in der Bar
+Q Wie viele Namen hat sie? | drei | zwei | einen
+Q Was machen die drei Menschen jetzt freitags? | Sie essen zusammen. | Sie suchen die Katze. | Sie gehen in die Bar.
+
+@story s18 | 4 | Das Vorstellungsgespräch | 👔 | e4u5
+S Marta llevaba seis meses buscando empleo cuando por_fin la invitaron a una entrevista. = Marta suchte schon seit sechs Monaten Arbeit, als sie endlich zu einem Vorstellungsgespräch eingeladen wurde.
+S Aquella mañana todo salió mal: se le cayó el café en la camisa y perdió el metro. = An jenem Morgen ging alles schief: Sie verschüttete den Kaffee auf ihr Hemd und verpasste die U-Bahn.
+S En la calle, una señora mayor le preguntó cómo llegar al hospital. = Auf der Straße fragte eine ältere Dame sie nach dem Weg zum Krankenhaus.
+S Marta sabía que llegaría tarde, pero la acompañó hasta la puerta. = Marta wusste, dass sie zu spät kommen würde, aber sie begleitete sie bis zur Tür.
+S Cuando entró en la empresa, había pasado media hora. = Als sie die Firma betrat, war eine halbe Stunde vergangen.
+S Siento{sentirse} el retraso, dijo, no tengo ninguna excusa buena. = Entschuldigen Sie die Verspätung, sagte sie, ich habe keine gute Ausrede.
+S El director sonrió: Mi madre acaba de llamarme desde el hospital. = Der Direktor lächelte: Meine Mutter hat mich gerade aus dem Krankenhaus angerufen.
+S Dice que contrate a la chica de la camisa sucia. = Sie sagt, ich soll die junge Frau mit dem schmutzigen Hemd einstellen.
+X Marta | Marta (Name)
+X aquella | jene
+X acompañó | begleitete
+X señora | Dame; Frau
+X excusa | Ausrede
+Q Wie lange suchte Marta schon Arbeit? | sechs Monate | einen Monat | zwei Jahre
+Q Warum kam sie zu spät? | Sie half einer Dame. | Sie hatte verschlafen. | Sie hat sich verlaufen.
+Q Wer war die alte Dame? | die Mutter des Direktors | eine Ärztin | Martas Großmutter
+
+@story s19 | 4 | Das Dorf ohne Internet | 📡 | e4u11
+S En un pueblo de la montaña dejó de funcionar internet durante dos semanas. = In einem Bergdorf fiel zwei Wochen lang das Internet aus.
+S Al_principio todos se quejaban: los jóvenes, el médico e incluso el cura. = Anfangs beschwerten sich alle: die Jugendlichen, der Arzt und sogar der Pfarrer.
+S El tercer día, los vecinos empezaron a reunirse en la plaza. = Am dritten Tag begannen die Nachbarn, sich auf dem Platz zu treffen.
+S Una chica enseñó a los mayores a bailar y un abuelo enseñó a los niños a hacer queso. = Ein Mädchen brachte den Älteren das Tanzen bei und ein Großvater den Kindern das Käsemachen.
+S Cuando vino el técnico, el alcalde le ofreció un café. = Als der Techniker kam, bot ihm der Bürgermeister einen Kaffee an.
+S ¿Es posible que la reparación dure un poco más?, le preguntó. = Kann es sein, dass die Reparatur etwas länger dauert?, fragte er ihn.
+S El técnico miró la plaza llena de gente y guardó sus herramientas. = Der Techniker sah auf den Platz voller Menschen und packte sein Werkzeug ein.
+S Me falta una pieza, dijo. Quizás la reciba en otoño. = Mir fehlt ein Teil, sagte er. Vielleicht bekomme ich es im Herbst.
+X e | und (vor i-)
+X cura | Pfarrer
+X reunirse | sich treffen
+X técnico | Techniker
+X alcalde | Bürgermeister
+X ofreció | bot an
+X reparación | Reparatur
+X miró | sah an
+X pieza | Teil; Stück
+Q Wie lange gab es kein Internet? | zwei Wochen | drei Tage | einen Monat
+Q Was brachte der Großvater den Kindern bei? | Käse machen | Tanzen | Reparieren
+Q Was wollte der Bürgermeister? | dass die Reparatur länger dauert | dass es schneller geht | dass der Techniker tanzt
+
+@story s20 | 4 | Wenn ich noch einmal zwanzig wäre | 🚐 | e4u15
+S A los setenta años, Carmen vendió su piso y se compró una furgoneta. = Mit siebzig verkaufte Carmen ihre Wohnung und kaufte sich einen Lieferwagen.
+S Sus hijos pensaban que se había vuelto{volverse} loca. = Ihre Kinder dachten, sie sei verrückt geworden.
+S ¿Y si te pasa algo?, le preguntaron. = Und wenn dir etwas passiert?, fragten sie sie.
+S Si me quedara{quedarse} en casa, no me pasaría nada, contestó ella. Ese es el problema. = Wenn ich zu Hause bliebe, würde mir nichts passieren, antwortete sie. Genau das ist das Problem.
+S Recorrió Portugal, Francia e Italia y aprendió a decir gracias en siete idiomas. = Sie bereiste Portugal, Frankreich und Italien und lernte, in sieben Sprachen Danke zu sagen.
+S En cada lugar cambiaba una receta suya por una historia. = An jedem Ort tauschte sie eines ihrer Rezepte gegen eine Geschichte.
+S Un joven le dijo una vez: Ojalá tuviera su valor. = Ein junger Mann sagte einmal zu ihr: Hätte ich doch nur Ihren Mut.
+S No es valor, dijo Carmen. Es que a mi edad ya no hay tiempo para tener miedo. = Das ist kein Mut, sagte Carmen. In meinem Alter hat man nur keine Zeit mehr für Angst.
+X furgoneta | Lieferwagen; Transporter
+X loca | verrückt (weiblich)
+X Italia | Italien
+X suya | ihrer; von ihr
+Q Was hat Carmen verkauft? | ihre Wohnung | ihr Auto | ihre Rezepte
+Q Was dachten ihre Kinder? | Sie sei verrückt geworden. | Sie sei sehr mutig. | Sie sei krank.
+Q Was tauschte sie gegen Geschichten? | Rezepte | Geld | Fotos

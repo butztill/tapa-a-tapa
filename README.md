@@ -1,9 +1,10 @@
 # Tapa a Tapa – Spanisch lernen, Häppchen für Häppchen
 
-Eine Lern-App für Deutschsprachige, komplett auf Deutsch erklärt und **offline** nutzbar. Gelernt wird Spanisch, wie man es in Spanien spricht. Bisher ist es eine Probeversion für Android mit den ersten drei Einheiten (A1, 75 Wörter): begrüßen, sich vorstellen, essen und trinken.
+Eine Lern-App für Deutschsprachige, komplett auf Deutsch erklärt und **offline** nutzbar. Gelernt wird Spanisch, wie man es in Spanien spricht. Der Kurs führt in 48 Einheiten und vier Stufen (A1, A1+, A2, B1) bis B1, mit rund 1250 Wörtern, 1450 Sätzen und 140 Grammatikthemen. Die App gibt es vorerst nur für Android.
 
-* **Lernpfad** aus Lektionen, Grammatik, Dialog, Rollen-Mission, Blitzrunde und Test
-* **el oder la** und **Verbformen** in der Gegenwart als eigene Übungen
+* **Lernpfad** aus Lektionen, Grammatik, Dialog, Rollen-Mission, Blitzrunde und Test, am Ende jeder Stufe eine Abschlussprüfung
+* **20 Lesegeschichten** und **16 Missionen**, in denen du selbst antwortest
+* **el oder la** und **Verbformen** als eigene Übungen: Gegenwart, Perfekt, Indefinido, Imperfekt, Futur, Konditional und beide Subjuntivos, jeweils ab der Einheit, die sie erklärt
 * **Wiederholungen** genau dann, wenn du sie brauchst (FSRS über [ts-fsrs](https://github.com/open-spaced-repetition/ts-fsrs))
 * **Vorlesen** mit der spanischen Stimme deines Geräts, dazu Hör-, Sprech- und Schreibübungen
 * **Freund-Duell**: zehn Wörter als Code verschicken, ohne Server und Anmeldung
@@ -26,7 +27,9 @@ npm run build     # Daten erzeugen, Typprüfung, Build nach dist/
 npx cap sync android && (cd android && ./gradlew assembleDebug)   # Android-APK (Android SDK nötig)
 ```
 
-* Kursinhalte: `content/a1.txt` und `content/missions.txt`, das Format steht oben in den Dateien. `scripts/build-data.mjs` baut daraus die Daten und meldet unbekannte Wörter.
+* Kursinhalte: `content/a1.txt`, `a1plus.txt`, `a2.txt`, `b1.txt`, `missions.txt` und `stories.txt`, das Format steht oben in `a1.txt` und den beiden letzten Dateien. `scripts/build-data.mjs` baut daraus die Daten und meldet unbekannte Wörter, `node scripts/build-data.mjs --pruefen` listet zusätzlich Wörter, die vor ihrer Einheit vorkommen, und mehrdeutige Formen.
+* Verbformen berechnet `scripts/conjugate.mjs`.
+* Mehr als 1296 Wörter passen nicht in die Duell-Codes (`src/lib/duel.ts`).
 * Kursbezogene Einstellungen und Texte: `src/course/es.ts`, Farben: `src/course/theme-es.css`
 
 Die App ist aus [Hànzì Weg](https://github.com/butztill/MandarinApp) entstanden. Einige Teile der gemeinsamen Basis für Schriftzeichen und Töne stecken noch im Code, sind hier aber abgeschaltet (`hanzi: false`).

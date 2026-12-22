@@ -80,7 +80,7 @@ export function ReadableList() {
       <div className="list">
         {stories.map(({ s, cov }) => (
           <button key={s.id} className="list-item card" onClick={() => navigate(`/story/${s.id}`)}>
-            <Tile c={STORY_GLYPHS[s.id]} size="s" />
+            <Tile c={COURSE.hanzi ? STORY_GLYPHS[s.id] : s.icon} size="s" />
             <span className="list-text">
               <span className="list-title">{s.title}</span>
               <span className="small muted">{COURSE.level(s.level)} · {cov >= 0.98 ? 'liest sich flüssig' : cov >= 0.9 ? 'fast alles bekannt' : cov >= 0.75 ? 'einige neue Wörter' : 'noch viele neue Wörter'}</span>

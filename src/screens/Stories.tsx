@@ -48,7 +48,7 @@ export function StoryScreen({ id }: { id: string }) {
         }
       />
       <div className="story-hero card">
-        <Tile c={STORY_GLYPHS[st.id]} />
+        <Tile c={COURSE.hanzi ? STORY_GLYPHS[st.id] : st.icon} />
         <div>
           <h1>{st.title}</h1>
           <div className="small muted">

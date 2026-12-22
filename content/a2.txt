@@ -1,0 +1,1024 @@
+// Spanisch (Spanien), Stufe A2. Aufbau wie in a1.txt.
+
+@unit e3u1 | Cuando era niño | Kindheit, Verwandte, Charakter | 🧒 | 🧸
+T imp
+N infancia la | Kindheit
+N edad la | Alter
+N recuerdo el | Erinnerung; Andenken
+N juguete el | Spielzeug
+N cuento el | Geschichte; Märchen
+N carácter el | Charakter | caracteres
+N barba la | Bart
+N nieto el | Enkel
+N nieta la | Enkelin
+N sobrino el | Neffe
+N sobrina la | Nichte
+N suegra la | Schwiegermutter
+V nacer | geboren werden
+V crecer | wachsen; aufwachsen
+V morir | sterben | ue
+V recordar | sich erinnern an | ue
+V parecerse | ähneln; sich ähnlich sehen
+W de_pequeño | als Kind
+A tímido | schüchtern
+A serio | ernst
+A nervioso | nervös
+A trabajador | fleißig | trabajadora trabajadores trabajadoras
+A generoso | großzügig
+A travieso | frech; ungezogen
+A mismo | derselbe; gleich
+S Mi infancia fue muy feliz. = Meine Kindheit war sehr glücklich.
+S A tu edad yo ya trabajaba. = In deinem Alter habe ich schon gearbeitet.
+S Tengo buenos recuerdos de esa casa. = Ich habe gute Erinnerungen an dieses Haus.
+S Mi juguete favorito era un tren. = Mein Lieblingsspielzeug war ein Zug.
+S Mi abuela nos contaba cuentos. = Meine Großmutter erzählte uns Geschichten.
+S Mi hijo tiene un carácter muy fuerte. = Mein Sohn hat einen sehr starken Charakter.
+S Antes mi padre llevaba barba. = Früher trug mein Vater einen Bart.
+S Mis suegros tienen un nieto y dos nietas. = Meine Schwiegereltern haben einen Enkel und zwei Enkelinnen.
+S Mi sobrino es muy travieso. = Mein Neffe ist sehr frech.
+S Mi sobrina vive con sus abuelos. = Meine Nichte lebt bei ihren Großeltern.
+S Mi suegra cocina mejor que yo. = Meine Schwiegermutter kocht besser als ich.
+S Nací en Berlín en 1990. = Ich bin 1990 in Berlin geboren.
+S Ana creció en un pueblo pequeño. = Ana ist in einem kleinen Dorf aufgewachsen.
+S Mi abuelo murió el año pasado. = Mein Großvater ist letztes Jahr gestorben.
+S No recuerdo su nombre. = Ich erinnere mich nicht an seinen Namen.
+S Te pareces mucho a tu madre. = Du siehst deiner Mutter sehr ähnlich.
+S De_pequeño yo era muy tímido. = Als Kind war ich sehr schüchtern.
+S El profesor era serio, pero bueno. = Der Lehrer war ernst, aber gut.
+S Antes de un examen siempre estaba nerviosa. = Vor einer Prüfung war ich immer nervös.
+S Mis padres eran muy trabajadores. = Meine Eltern waren sehr fleißig.
+S Mi tío era generoso con todos. = Mein Onkel war großzügig zu allen.
+S Íbamos a la misma escuela. = Wir gingen auf dieselbe Schule.
+S Cuando era niña, jugaba en la calle. = Als ich ein Kind war, spielte ich auf der Straße.
+S Los domingos comíamos en casa de mis abuelos. = Sonntags aßen wir immer bei meinen Großeltern.
+G Früher war es so: das Imperfekt
+> Gewohnheiten, Zustände und Beschreibungen in der Vergangenheit stehen im **Imperfecto**. Es ist fast immer regelmäßig.
+> | | hablar | comer / vivir |
+> | yo | habl**aba** | com**ía** |
+> | tú | habl**abas** | com**ías** |
+> | él / ella | habl**aba** | com**ía** |
+> | nosotros | habl**ábamos** | com**íamos** |
+> | vosotros | habl**abais** | com**íais** |
+> | ellos / ellas | habl**aban** | com**ían** |
+> ~ Antes vivíamos en el centro. = Früher wohnten wir im Zentrum.
+G Nur drei Ausnahmen: ser, ir, ver
+> | ser | era, eras, era, éramos, erais, eran |
+> | ir | iba, ibas, iba, íbamos, ibais, iban |
+> | ver | veía, veías, veía, veíamos, veíais, veían |
+> ~ Cada verano íbamos a la playa. = Jeden Sommer fuhren wir an den Strand.
+> ~ De_pequeños veíamos mucho la televisión. = Als Kinder haben wir viel ferngesehen.
+G Jemandem ähneln: parecer und parecerse
+> **parecer** heißt scheinen, **parecerse a** ähnlich sehen.
+> ~ Pareces cansada. = Du wirkst müde.
+> ~ Mi hermano y yo no nos parecemos. = Mein Bruder und ich sehen uns nicht ähnlich.
+D Alte Fotos | A=Lucía | B=Abuelo
+A: Abuelo, ¿quién es este niño tan serio? = Opa, wer ist denn dieser ernste Junge?
+B: ¡Soy yo! Tenía seis años. = Das bin ich! Da war ich sechs.
+A: ¿Dónde vivíais? = Wo habt ihr gewohnt?
+B: En un pueblo pequeño. No teníamos televisión, pero jugábamos todo el día en la calle. = In einem kleinen Dorf. Wir hatten keinen Fernseher, aber wir spielten den ganzen Tag draußen.
+A: ¿Y eras travieso? = Und warst du frech?
+B: ¿Yo? ¡Nunca! Tu tío sí era travieso. = Ich? Nie! Dein Onkel, der war frech.
+X de_pequeña | als Kind (über eine Frau)
+X de_pequeños | als Kinder
+X contaba | erzählte
+X fuerte | stark
+X suegros | Schwiegereltern
+
+@unit e3u2 | Mi piso | Wohnung, Möbel, Nachbarn | 🏠 | 🏠
+N piso el | Wohnung; Stockwerk
+N cocina la | Küche
+N salón el | Wohnzimmer
+N dormitorio el | Schlafzimmer
+N ventana la | Fenster
+N puerta la | Tür
+N ascensor el | Aufzug
+N escalera la | Treppe
+N jardín el | Garten
+N mueble el | Möbelstück
+N silla la | Stuhl
+N sofá el | Sofa
+N armario el | Schrank
+N nevera la | Kühlschrank
+N lavadora la | Waschmaschine
+N luz la | Licht; Strom
+N suelo el | Boden
+N pared la | Wand
+N edificio el | Gebäude
+N barrio el | Stadtviertel
+N alquiler el | Miete
+N ruido el | Lärm; Geräusch
+V mudarse | umziehen
+V cerrar | schließen | ie
+W encima_de | auf; über
+W debajo_de | unter
+W fuera | draußen; auswärts
+V poner | stellen; legen
+A limpio | sauber
+A sucio | schmutzig
+S Vivimos en un piso pequeño. = Wir wohnen in einer kleinen Wohnung.
+S La cocina es nueva. = Die Küche ist neu.
+S El salón tiene mucha luz. = Das Wohnzimmer hat viel Licht.
+S El piso tiene dos dormitorios. = Die Wohnung hat zwei Schlafzimmer.
+S ¿Puedes abrir la ventana? = Kannst du das Fenster öffnen?
+S Cierra la puerta, por_favor. = Mach bitte die Tür zu.
+S El ascensor no funciona. = Der Aufzug funktioniert nicht.
+S Tenemos que subir por la escalera. = Wir müssen die Treppe nehmen.
+S Detrás_de la casa hay un jardín. = Hinter dem Haus ist ein Garten.
+S Los muebles son viejos, pero bonitos. = Die Möbel sind alt, aber schön.
+S Falta una silla. = Es fehlt ein Stuhl.
+S El gato está debajo_de la mesa. = Die Katze ist unter dem Tisch.
+S Me gusta leer en el sofá. = Ich lese gern auf dem Sofa.
+S La ropa está en el armario. = Die Kleidung ist im Schrank.
+S No hay nada en la nevera. = Im Kühlschrank ist nichts.
+S La lavadora hace mucho ruido. = Die Waschmaschine macht viel Lärm.
+S El suelo está sucio. = Der Boden ist schmutzig.
+S Hay un cuadro en la pared. = An der Wand hängt ein Bild.
+S Vivo en un edificio de seis plantas. = Ich wohne in einem Gebäude mit sechs Stockwerken.
+S Es un barrio tranquilo. = Es ist ein ruhiges Viertel.
+S El alquiler es demasiado alto. = Die Miete ist zu hoch.
+S Nos mudamos el mes pasado. = Wir sind letzten Monat umgezogen.
+S Las llaves están encima_de la mesa. = Die Schlüssel liegen auf dem Tisch.
+S El perro duerme fuera. = Der Hund schläft draußen.
+S Pongo los platos en la mesa. = Ich stelle die Teller auf den Tisch.
+S El baño está limpio. = Das Bad ist sauber.
+G Wo genau? Ortsangaben mit de
+> Fast alle Ortsangaben brauchen **de** vor dem Nomen. **en** reicht, wenn klar ist, was gemeint ist.
+> | encima de | auf, über |
+> | debajo de | unter |
+> | dentro de | in, innerhalb |
+> | fuera de | außerhalb |
+> | enfrente de | gegenüber |
+> ~ La lámpara está encima_de la mesa. = Die Lampe hängt über dem Tisch.
+G Szene und Ereignis: Imperfekt trifft Indefinido
+> Das **Imperfecto** malt den Hintergrund, das **Indefinido** erzählt, was dann geschah.
+> | Hintergrund | Yo dormía … | Ich schlief gerade … |
+> | Ereignis | … cuando sonó el teléfono. | … als das Telefon klingelte. |
+> ~ Cocinábamos cuando llegó mi suegra. = Wir kochten gerade, als meine Schwiegermutter kam.
+> ~ Llovía y cerré la ventana. = Es regnete und ich machte das Fenster zu.
+G Ein anderer: otro ohne un
+> **otro** heißt ein anderer oder noch einer. Davor steht **nie** un oder una.
+> ~ Buscamos otro piso. = Wir suchen eine andere Wohnung.
+> ~ ¿Me traes otra silla? = Bringst du mir noch einen Stuhl?
+D Wohnungsbesichtigung | A=Casero | B=Jonas
+A: Este es el salón. Como{como} ve, tiene mucha luz. = Das ist das Wohnzimmer. Wie Sie sehen, ist es sehr hell.
+B: Es bonito. ¿Tiene muebles? = Schön. Ist es möbliert?
+A: Sí, el sofá, la mesa y cuatro sillas. = Ja, das Sofa, der Tisch und vier Stühle.
+B: ¿Y el barrio? En mi otro piso había mucho ruido. = Und das Viertel? In meiner anderen Wohnung war es sehr laut.
+A: No, aquí los vecinos son muy tranquilos. = Nein, hier sind die Nachbarn sehr ruhig.
+B: ¿Cuánto es el alquiler? = Wie hoch ist die Miete?
+A: Ochocientos euros al mes. = Achthundert Euro im Monat.
+X funciona | funktioniert
+X cuadro | Bild; Gemälde
+X plantas | Stockwerke; Pflanzen
+X lámpara | Lampe
+X sonó | klingelte
+X ochocientos | achthundert
+X otro | ein anderer; noch einer
+
+@unit e3u3 | En la cocina | Kochen, Rezepte, Lebensmittel | 🍳 | 🍳
+N receta la | Rezept
+N aceite el | Öl
+N cebolla la | Zwiebel
+N ajo el | Knoblauch
+N zanahoria la | Karotte
+N limón el | Zitrone
+N plátano el | Banane
+N mantequilla la | Butter
+N salsa la | Soße
+N cuchara la | Löffel
+N sartén la | Pfanne
+N horno el | Backofen
+N gramo el | Gramm
+N litro el | Liter
+N paquete el | Packung; Paket
+N lata la | Dose
+N oferta la | Angebot
+N cola la | Schlange (von Menschen)
+V cortar | schneiden
+V añadir | hinzufügen
+V mezclar | mischen
+V preparar | vorbereiten; zubereiten
+V gastar | ausgeben (Geld)
+A fresco | frisch; kühl
+A dulce | süß
+A salado | salzig
+A picante | scharf
+A caliente | heiß; warm
+S ¿Me das la receta de la tortilla? = Gibst du mir das Rezept für die Tortilla?
+S El aceite de oliva es muy sano. = Olivenöl ist sehr gesund.
+S Corta la cebolla y el ajo. = Schneide die Zwiebel und den Knoblauch.
+S Necesitamos tres zanahorias. = Wir brauchen drei Karotten.
+S Añade un poco de limón. = Gib etwas Zitrone dazu.
+S Los plátanos están en oferta. = Die Bananen sind im Angebot.
+S Pan con mantequilla, por_favor. = Brot mit Butter, bitte.
+S La salsa es demasiado picante. = Die Soße ist zu scharf.
+S La sopa se come con cuchara. = Suppe isst man mit dem Löffel.
+S Pon{poner} el aceite en la sartén. = Gib das Öl in die Pfanne.
+S El pollo está en el horno. = Das Hähnchen ist im Ofen.
+S Doscientos gramos de queso, por_favor. = Zweihundert Gramm Käse, bitte.
+S Compra dos litros de leche. = Kauf zwei Liter Milch.
+S Hay un paquete de arroz en el armario. = Im Schrank ist eine Packung Reis.
+S Abre una lata de tomates. = Öffne eine Dose Tomaten.
+S Había una cola muy larga. = Es gab eine sehr lange Schlange.
+S Mezcla los huevos con las patatas. = Vermisch die Eier mit den Kartoffeln.
+S Estoy preparando la cena. = Ich bereite gerade das Abendessen zu.
+S Gastamos mucho en comida. = Wir geben viel für Essen aus.
+S El pescado es muy fresco. = Der Fisch ist ganz frisch.
+S Este postre es demasiado dulce. = Dieser Nachtisch ist zu süß.
+S El jamón está un poco salado. = Der Schinken ist etwas salzig.
+S Cuidado, el plato está caliente. = Vorsicht, der Teller ist heiß.
+G Man nehme: se + Verb
+> Mit **se** und der dritten Person sagst du, was „man“ tut. Bei einer Mehrzahl steht auch das Verb in der Mehrzahl.
+> | Se corta la cebolla. | Man schneidet die Zwiebel. |
+> | Se cortan los tomates. | Man schneidet die Tomaten. |
+> ~ En España se cena muy tarde. = In Spanien isst man sehr spät zu Abend.
+> ~ Aquí se venden naranjas. = Hier werden Orangen verkauft.
+G Schneid sie klein: Imperativ mit Fürwort
+> Beim Befehl hängen **lo, la, me, le …** hinten am Verb. Ein Akzent hält die Betonung an ihrem Platz.
+> | corta + la | córtala | schneide sie |
+> | añade + lo | añádelo | gib es dazu |
+> | da + me + lo | dámelo | gib es mir |
+> ~ Lava los tomates y córtalos. = Wasch die Tomaten und schneide sie.
+G Mengen mit de
+> Nach Mengen steht immer **de** ohne Artikel.
+> | un kilo de patatas | ein Kilo Kartoffeln |
+> | un litro de leche | ein Liter Milch |
+> | un poco de sal | etwas Salz |
+> ~ Quiero una lata de aceitunas. = Ich möchte eine Dose Oliven.
+D Die erste Tortilla | A=Jonas | B=Carmen
+A: ¿Cómo se hace una buena tortilla? = Wie macht man eine gute Tortilla?
+B: Primero cortas las patatas y la cebolla. = Zuerst schneidest du die Kartoffeln und die Zwiebel.
+A: ¿Muy pequeñas? = Ganz klein?
+B: Sí. Luego las pones en la sartén con mucho aceite. = Ja. Dann gibst du sie mit viel Öl in die Pfanne.
+A: ¿Y los huevos? = Und die Eier?
+B: Mézclalos con las patatas y añade sal. = Vermisch sie mit den Kartoffeln und gib Salz dazu.
+A: Mi madre la hace sin cebolla. = Meine Mutter macht sie ohne Zwiebel.
+B: ¿Sin cebolla? ¡Eso no es una tortilla! = Ohne Zwiebel? Das ist keine Tortilla!
+X oliva | Olive
+X doscientos | zweihundert
+X cuidado | Vorsicht
+X venden | verkaufen
+X eso | das (da)
+
+@unit e3u4 | En camino | Bahnhof, Auto, Pannen | 🚗 | 🚗
+N andén el | Bahnsteig
+N asiento el | Sitzplatz
+N retraso el | Verspätung
+N conductor el | Fahrer
+N accidente el | Unfall
+N gasolina la | Benzin
+N gasolinera la | Tankstelle
+N carretera la | Landstraße
+N autopista la | Autobahn
+N moto la | Motorrad
+N barco el | Schiff
+N puerto el | Hafen
+N paraguas el | Regenschirm | paraguas
+N mochila la | Rucksack
+N guía el | Reiseführer
+N dirección la | Adresse; Richtung
+V perder | verlieren; verpassen | ie
+V perderse | sich verlaufen | ie
+V cambiar | wechseln; ändern; umsteigen
+V recoger | abholen; aufheben
+V acabar | enden; beenden
+W ida_y_vuelta | hin und zurück
+W por_fin | endlich
+A lleno | voll
+A vacío | leer
+A seguro | sicher
+A peligroso | gefährlich
+S El tren sale del andén cuatro. = Der Zug fährt von Bahnsteig vier ab.
+S ¿Está libre este asiento? = Ist dieser Platz frei?
+S El avión tiene dos horas de retraso. = Das Flugzeug hat zwei Stunden Verspätung.
+S El conductor del autobús fue muy amable. = Der Busfahrer war sehr nett.
+S Hubo un accidente en la autopista. = Auf der Autobahn gab es einen Unfall.
+S No tenemos gasolina. = Wir haben kein Benzin.
+S ¿Hay una gasolinera cerca? = Gibt es eine Tankstelle in der Nähe?
+S Esta carretera es peligrosa. = Diese Landstraße ist gefährlich.
+S Mi primo tiene una moto roja. = Mein Cousin hat ein rotes Motorrad.
+S Fuimos{ir} a la isla en barco. = Wir sind mit dem Schiff auf die Insel gefahren.
+S Desde el hotel se ve el puerto. = Vom Hotel aus sieht man den Hafen.
+S Llévate{llevarse} el paraguas. = Nimm den Regenschirm mit.
+S Llevo todo en la mochila. = Ich habe alles im Rucksack.
+S El guía habla cuatro idiomas. = Der Reiseführer spricht vier Sprachen.
+S ¿Cuál es tu dirección? = Wie ist deine Adresse?
+S ¡Vamos a perder el tren! = Wir verpassen noch den Zug!
+S Nos perdimos en el centro. = Wir haben uns im Zentrum verlaufen.
+S Tiene que cambiar de tren en Madrid. = Sie müssen in Madrid umsteigen.
+S Te recojo en la estación. = Ich hole dich am Bahnhof ab.
+S Un billete de ida_y_vuelta, por_favor. = Eine Hin- und Rückfahrkarte, bitte.
+S ¡Por_fin has llegado! = Endlich bist du da!
+S El autobús estaba lleno. = Der Bus war voll.
+S La calle estaba vacía. = Die Straße war leer.
+S Es una ciudad muy segura. = Es ist eine sehr sichere Stadt.
+S El viaje acaba en Bilbao. = Die Reise endet in Bilbao.
+G Gerade eben: acabar de
+> Mit **acabar de** und der Grundform sagst du, was gerade erst passiert ist.
+> ~ Acabo de llegar. = Ich bin gerade angekommen.
+> ~ El tren acaba de salir. = Der Zug ist gerade abgefahren.
+G Welche Vergangenheit? Beschreiben oder erzählen
+> Frag dich: Was **war** gerade los? Dann Imperfecto. Was **passierte** dann? Dann Indefinido. Signalwörter helfen.
+> | siempre, cada día, mientras | Imperfecto |
+> | ayer, de repente, una vez | Indefinido |
+> ~ El tren estaba lleno, pero encontré un asiento. = Der Zug war voll, aber ich fand einen Platz.
+> ~ Esperábamos en el andén y de_repente empezó a llover. = Wir warteten am Bahnsteig und plötzlich fing es an zu regnen.
+G Mitnehmen und mitbringen: llevar und traer
+> Es kommt darauf an, wo du gerade bist. **traer** geht zum Sprecher **hin**, **llevar** vom Sprecher **weg**.
+> ~ ¿Me traes un café? = Bringst du mir einen Kaffee?
+> ~ Llevo a los niños a la escuela. = Ich bringe die Kinder zur Schule.
+D Anschluss verpasst | A=Ana | B=Empleado
+A: Perdone, acabo de perder el tren a Bilbao. = Entschuldigung, ich habe gerade den Zug nach Bilbao verpasst.
+B: ¿Qué ha pasado? = Was ist passiert?
+A: Mi tren llegó con una hora de retraso. = Mein Zug kam mit einer Stunde Verspätung an.
+B: No se preocupe. El siguiente sale a las siete, del andén dos. = Keine Sorge. Der nächste fährt um sieben, von Bahnsteig zwei.
+A: ¿Tengo que comprar otro billete? = Muss ich eine neue Fahrkarte kaufen?
+B: No, puede usar este. Le cambio el asiento. = Nein, Sie können diese benutzen. Ich ändere Ihnen den Sitzplatz.
+X Bilbao | Bilbao
+X preocupe | (no se preocupe) machen Sie sich Sorgen
+X usar | benutzen
+
+@unit e3u5 | Aprender mejor | Schulfächer, Fehler, Fortschritte | ✏️ | ✏️
+N curso el | Kurs; Schuljahr
+N nivel el | Niveau; Stufe
+N asignatura la | Schulfach
+N matemáticas las | Mathematik | matemáticas
+N historia la | Geschichte
+N deberes los | Hausaufgaben | deberes
+N nota la | Note; Notiz
+N error el | Fehler
+N diccionario el | Wörterbuch
+N cuaderno el | Heft
+N bolígrafo el | Kugelschreiber
+N lápiz el | Bleistift
+N memoria la | Gedächtnis
+N silencio el | Stille; Ruhe
+N acento el | Akzent
+N frase la | Satz
+V aprobar | bestehen (Prüfung) | ue
+V suspender | durchfallen
+V practicar | üben
+V mejorar | verbessern; besser werden
+V corregir | korrigieren | i
+V traducir | übersetzen
+V significar | bedeuten | 3
+V pronunciar | aussprechen
+V ayudar | helfen
+W despacio | langsam
+W poco_a_poco | nach und nach
+A correcto | richtig
+S Hago un curso de español. = Ich mache einen Spanischkurs.
+S ¿Qué nivel tienes? = Welches Niveau hast du?
+S Mi asignatura favorita es la historia. = Mein Lieblingsfach ist Geschichte.
+S Las matemáticas son difíciles para mí. = Mathematik ist schwer für mich.
+S Todavía no he hecho los deberes. = Ich habe die Hausaufgaben noch nicht gemacht.
+S Sacó una nota muy buena. = Sie hat eine sehr gute Note bekommen.
+S Se aprende de los errores. = Aus Fehlern lernt man.
+S Busca la palabra en el diccionario. = Such das Wort im Wörterbuch.
+S He olvidado mi cuaderno en casa. = Ich habe mein Heft zu Hause vergessen.
+S ¿Me das un bolígrafo o un lápiz? = Gibst du mir einen Kugelschreiber oder einen Bleistift?
+S Tienes muy buena memoria. = Du hast ein sehr gutes Gedächtnis.
+S ¡Silencio, por_favor! = Ruhe, bitte!
+S Habla español sin acento. = Er spricht Spanisch ohne Akzent.
+S Traduce estas frases al alemán. = Übersetz diese Sätze ins Deutsche.
+S ¡He aprobado el examen! = Ich habe die Prüfung bestanden!
+S Mi hermano suspendió dos asignaturas. = Mein Bruder ist in zwei Fächern durchgefallen.
+S Practico un poco cada día. = Ich übe jeden Tag ein bisschen.
+S Tu español ha mejorado mucho. = Dein Spanisch ist viel besser geworden.
+S La profesora corrige los ejercicios. = Die Lehrerin korrigiert die Übungen.
+S ¿Qué significa esta frase? = Was bedeutet dieser Satz?
+S ¿Cómo se pronuncia esta palabra? = Wie spricht man dieses Wort aus?
+S ¿Me ayudas con los deberes? = Hilfst du mir bei den Hausaufgaben?
+S Más despacio, por_favor. = Langsamer, bitte.
+S Poco_a_poco entiendo más. = Nach und nach verstehe ich mehr.
+S La respuesta es correcta. = Die Antwort ist richtig.
+G Weitermachen und noch einmal: seguir, volver a
+> | seguir + gerundio | etwas weiterhin tun | Sigo estudiando. |
+> | volver a + Grundform | etwas noch einmal tun | Vuelvo a leerlo. |
+> | dejar de + Grundform | mit etwas aufhören | Dejo de fumar. |
+> ~ Sigo aprendiendo español. = Ich lerne immer noch Spanisch.
+> ~ ¿Puedes volver a explicarlo? = Kannst du es noch einmal erklären?
+G Wie macht man es? Adverbien auf -mente
+> Aus der weiblichen Form des Adjektivs und **-mente** wird ein Adverb.
+> | lento | lentamente | langsam |
+> | fácil | fácilmente | leicht |
+> | tranquilo | tranquilamente | in Ruhe |
+> ~ He aprobado fácilmente. = Ich habe leicht bestanden.
+G Das, was: lo que
+> **lo que** heißt „das, was“ und fasst eine ganze Sache zusammen.
+> ~ No entiendo lo que dices. = Ich verstehe nicht, was du sagst.
+> ~ Lo que más me gusta es hablar. = Was mir am meisten gefällt, ist das Sprechen.
+D Lerntipps | A=Jonas | B=Profesora
+A: No recuerdo las palabras nuevas. ¿Qué puedo hacer? = Ich kann mir die neuen Wörter nicht merken. Was kann ich tun?
+B: ¿Cuánto tiempo practicas? = Wie lange übst du?
+A: Dos horas, los domingos. = Zwei Stunden, sonntags.
+B: Es mejor practicar diez minutos cada día. = Besser ist es, jeden Tag zehn Minuten zu üben.
+A: ¿Y los errores? Hago muchos. = Und die Fehler? Ich mache viele.
+B: Son buenos. El que habla y se equivoca aprende más. = Die sind gut. Wer spricht und sich irrt, lernt mehr.
+X sacó | bekam (Note)
+X dejar | lassen; aufhören
+X dejo | ich höre auf; ich lasse
+X fácilmente | leicht (Adverb)
+X equivoca | (se equivoca) irrt sich
+
+@unit e3u6 | En la oficina | Arbeit, Termine, Aufgaben | 💼 | 💼
+N empresa la | Firma
+N jefe el | Chef
+N jefa la | Chefin
+N compañero el | Kollege; Mitschüler
+N reunión la | Besprechung | reuniones
+N correo el | E-Mail; Post
+N ordenador el | Computer
+N documento el | Dokument
+N sueldo el | Gehalt
+N contrato el | Vertrag
+N cliente el | Kunde
+N proyecto el | Projekt
+N tarea la | Aufgabe
+N horario el | Zeitplan; Öffnungszeiten
+N mensaje el | Nachricht
+N ayuda la | Hilfe
+N cita la | Termin; Verabredung
+V enviar | schicken | í
+V contestar | antworten
+V ganar | verdienen; gewinnen
+V firmar | unterschreiben
+V organizar | organisieren
+V funcionar | funktionieren
+V usar | benutzen
+W a_tiempo | pünktlich; rechtzeitig
+W en_seguida | sofort
+A ocupado | beschäftigt; besetzt
+A listo | fertig; schlau
+S Trabajo en una empresa alemana. = Ich arbeite in einer deutschen Firma.
+S Mi jefe está de vacaciones. = Mein Chef ist im Urlaub.
+S La jefa quiere hablar contigo. = Die Chefin möchte mit dir sprechen.
+S Mis compañeros son muy simpáticos. = Meine Kollegen sind sehr nett.
+S La reunión empieza a las diez. = Die Besprechung beginnt um zehn.
+S Te envío un correo ahora. = Ich schicke dir jetzt eine E-Mail.
+S Mi ordenador no funciona. = Mein Computer funktioniert nicht.
+S ¿Has leído el documento? = Hast du das Dokument gelesen?
+S El sueldo no es muy alto. = Das Gehalt ist nicht sehr hoch.
+S Ayer firmé el contrato. = Gestern habe ich den Vertrag unterschrieben.
+S Los clientes están contentos. = Die Kunden sind zufrieden.
+S Es un proyecto muy importante. = Das ist ein sehr wichtiges Projekt.
+S Todavía tengo muchas tareas. = Ich habe noch viele Aufgaben.
+S ¿Qué horario tenéis? = Welche Arbeitszeiten habt ihr?
+S He recibido tu mensaje. = Ich habe deine Nachricht bekommen.
+S Necesito tu ayuda{ayuda}. = Ich brauche deine Hilfe.
+S Tengo una cita a las once. = Ich habe um elf einen Termin.
+S No me ha contestado todavía. = Er hat mir noch nicht geantwortet.
+S Ana gana más que yo. = Ana verdient mehr als ich.
+S ¿Quién organiza la reunión? = Wer organisiert die Besprechung?
+S ¿Puedo usar tu ordenador? = Kann ich deinen Computer benutzen?
+S Terminamos el proyecto a_tiempo. = Wir sind rechtzeitig mit dem Projekt fertig geworden.
+S Vuelvo en_seguida. = Ich bin sofort zurück.
+S Ahora estoy ocupada. = Ich bin gerade beschäftigt.
+S El documento ya está listo. = Das Dokument ist schon fertig.
+G Es ihm geben: aus le lo wird se lo
+> Stehen zwei Fürwörter zusammen, kommt erst die Person, dann die Sache: **me lo, te la, nos los**. Aus **le** oder **les** wird vor lo, la, los, las immer **se**.
+> | Te envío el correo. | Te lo envío. |
+> | Le doy la llave. | Se la doy. |
+> | Les explico las tareas. | Se las explico. |
+> ~ ¿El documento? Se lo envié ayer. = Das Dokument? Das habe ich ihr gestern geschickt.
+> ~ ¿Me lo puedes explicar? = Kannst du es mir erklären?
+G ser listo, estar listo
+> Auch hier ändert das Verb den Sinn: **ser listo** heißt schlau sein, **estar listo** fertig oder bereit sein.
+> ~ Mi jefa es muy lista. = Meine Chefin ist sehr schlau.
+> ~ ¿Estás listo? = Bist du fertig?
+G Zeitpunkte: antes de, después de, durante
+> Nach **antes de** und **después de** steht ein Nomen oder die Grundform. **durante** heißt während.
+> ~ Después de la reunión comemos juntos. = Nach der Besprechung essen wir zusammen.
+> ~ Llámame antes de salir. = Ruf mich an, bevor du gehst.
+D Stress vor der Besprechung | A=Jefa | B=Pablo
+A: Pablo, ¿has terminado el documento? = Pablo, hast du das Dokument fertig?
+B: Sí, se lo envié a los clientes ayer. = Ja, ich habe es den Kunden gestern geschickt.
+A: ¿Y han contestado? = Und haben sie geantwortet?
+B: Todavía no. Voy a llamarlos en_seguida. = Noch nicht. Ich rufe sie sofort an.
+A: Bien. La reunión empieza en diez minutos. = Gut. Die Besprechung beginnt in zehn Minuten.
+B: Hay un problema: el ordenador no funciona. = Es gibt ein Problem: Der Computer funktioniert nicht.
+A: Usa el mío. Está en mi mesa. = Nimm meinen. Er steht auf meinem Tisch.
+X mío | meiner; meins
+X durante | während
+
+@unit e3u7 | ¿Qué te pasa? | Beschwerden, Gefühle, Trost | 🤒 | 🤒
+N dolor el | Schmerz
+N resfriado el | Erkältung
+N tos la | Husten
+N alergia la | Allergie
+N herida la | Wunde
+N sangre la | Blut
+N enfermera la | Krankenschwester
+N paciente el | Patient
+N dieta la | Diät; Ernährung
+N peso el | Gewicht
+N estrés el | Stress
+N miedo el | Angst
+N alegría la | Freude
+N suerte la | Glück
+V pasar | passieren; vergehen; vorbeikommen
+V caerse | hinfallen
+V romper | kaputt machen; brechen
+V preocuparse | sich Sorgen machen
+V enfadarse | sich ärgern; wütend werden
+V relajarse | sich entspannen
+V llorar | weinen
+V reír | lachen
+W por_suerte | zum Glück
+W de_repente | plötzlich
+A preocupado | besorgt
+A enfadado | wütend; verärgert
+A grave | schlimm; ernst
+S Tengo dolor de estómago. = Ich habe Bauchschmerzen.
+S Tengo un resfriado muy fuerte. = Ich habe eine starke Erkältung.
+S Tiene tos desde el lunes. = Er hat seit Montag Husten.
+S Tengo alergia a los gatos. = Ich habe eine Katzenallergie.
+S La herida no es grave. = Die Wunde ist nicht schlimm.
+S No puedo ver sangre. = Ich kann kein Blut sehen.
+S La enfermera me dio una pastilla. = Die Krankenschwester gab mir eine Tablette.
+S El médico habla con los pacientes. = Der Arzt spricht mit den Patienten.
+S Mi padre está a dieta. = Mein Vater macht Diät.
+S He perdido peso. = Ich habe abgenommen.
+S El trabajo me da mucho estrés. = Die Arbeit macht mir viel Stress.
+S Mi hija tiene miedo de los perros. = Meine Tochter hat Angst vor Hunden.
+S ¡Qué alegría verte! = Was für eine Freude, dich zu sehen!
+S ¡Buena suerte! = Viel Glück!
+S ¿Qué te pasa? = Was ist mit dir los?
+S Me caí en la escalera. = Ich bin auf der Treppe hingefallen.
+S Se rompió el brazo. = Er hat sich den Arm gebrochen.
+S No te preocupes, no es nada. = Mach dir keine Sorgen, es ist nichts.
+S Mi jefe se enfadó conmigo. = Mein Chef hat sich über mich geärgert.
+S Necesito relajarme un poco. = Ich muss mich ein bisschen entspannen.
+S ¿Por_qué lloras? = Warum weinst du?
+S Siempre nos reímos con él. = Mit ihm lachen wir immer.
+S Por_suerte no pasó nada. = Zum Glück ist nichts passiert.
+S De_repente me sentí mal. = Plötzlich fühlte ich mich schlecht.
+S Estoy preocupada por mi abuelo. = Ich mache mir Sorgen um meinen Großvater.
+S ¿Estás enfadado? = Bist du sauer?
+G Tu das nicht! Der verneinte Imperativ
+> Für Verbote tauschen die Endungen den Vokal: -ar bekommt **-es**, -er und -ir bekommen **-as**. Fürwörter stehen davor.
+> | habla | no hables |
+> | come | no comas |
+> | ven | no vengas |
+> | haz | no hagas |
+> | preocúpate | no te preocupes |
+> ~ No llores, todo está bien. = Wein nicht, alles ist gut.
+> ~ No comas tanto. = Iss nicht so viel.
+G Werden: ponerse mit Gefühlen
+> Ändert sich eine Stimmung plötzlich, nimmt man **ponerse** und ein Adjektiv.
+> | ponerse nervioso | nervös werden |
+> | ponerse triste | traurig werden |
+> | ponerse enfermo | krank werden |
+> ~ Me pongo nervioso antes de un examen. = Vor einer Prüfung werde ich nervös.
+G Was mir Angst macht: dar
+> Mit **me da / me dan** beschreibst du, was ein Gefühl auslöst.
+> | me da miedo | es macht mir Angst |
+> | me da pena | es tut mir leid |
+> | me da igual | es ist mir egal |
+> ~ Me dan miedo los aviones. = Flugzeuge machen mir Angst.
+D Der Fahrradsturz | A=Lucía | B=Pablo
+A: ¿Qué te ha pasado en el brazo? = Was ist mit deinem Arm passiert?
+B: Ayer me caí de la bicicleta. = Ich bin gestern vom Fahrrad gefallen.
+A: ¡Pobre! ¿Fuiste{ir} al hospital? = Du Armer! Warst du im Krankenhaus?
+B: Sí. Por_suerte no está roto. = Ja. Zum Glück ist er nicht gebrochen.
+A: ¿Cómo pasó? = Wie ist es passiert?
+B: Iba al trabajo y de_repente cruzó un gato. = Ich fuhr zur Arbeit und plötzlich lief eine Katze über die Straße.
+A: No vayas en bicicleta esta semana. = Fahr diese Woche nicht Fahrrad.
+X pastilla | Tablette
+X conmigo | mit mir
+X tanto | so viel
+X pobre | arm
+X pena | Leid; Kummer
+X igual | gleich; egal
+
+@unit e3u8 | Tiempo libre | Hobbys, Natur, Tiere | 🎸 | 🎸
+N afición la | Hobby
+N cuadro el | Bild; Gemälde
+N cámara la | Kamera
+N guitarra la | Gitarre
+N piano el | Klavier
+N equipo el | Mannschaft; Team
+N partido el | Spiel; Partei
+N naturaleza la | Natur
+N campo el | Land; Feld
+N bosque el | Wald
+N río el | Fluss
+N lago el | See
+N árbol el | Baum
+N flor la | Blume
+N planta la | Pflanze; Stockwerk
+N animal el | Tier
+N pájaro el | Vogel
+N caballo el | Pferd
+N vaca la | Kuh
+N excursión la | Ausflug
+V pintar | malen; streichen
+V dibujar | zeichnen
+V tocar | spielen (Instrument); berühren
+V pasear | spazieren gehen
+V montar | reiten; fahren (Rad)
+V sacar | herausnehmen; machen (Fotos)
+W al_aire_libre | im Freien
+S Mi afición favorita es leer. = Mein liebstes Hobby ist Lesen.
+S Este cuadro es de Picasso. = Dieses Bild ist von Picasso.
+S He comprado una cámara nueva. = Ich habe eine neue Kamera gekauft.
+S Mi primo toca la guitarra. = Mein Cousin spielt Gitarre.
+S De_pequeña tocaba el piano. = Als Kind habe ich Klavier gespielt.
+S Nuestro equipo ha ganado. = Unsere Mannschaft hat gewonnen.
+S ¿Viste el partido ayer? = Hast du gestern das Spiel gesehen?
+S Necesito estar en la naturaleza. = Ich muss in der Natur sein.
+S Mis tíos viven en el campo. = Mein Onkel und meine Tante leben auf dem Land.
+S Paseamos por el bosque. = Wir gehen im Wald spazieren.
+S El río pasa por la ciudad. = Der Fluss fließt durch die Stadt.
+S Nadamos en el lago. = Wir sind im See geschwommen.
+S Hay un pájaro en el árbol. = Auf dem Baum sitzt ein Vogel.
+S Le regaló flores a su novia. = Er schenkte seiner Freundin Blumen.
+S Las plantas necesitan agua. = Die Pflanzen brauchen Wasser.
+S ¿Cuál es tu animal favorito? = Was ist dein Lieblingstier?
+S Aprendí a montar a caballo. = Ich habe reiten gelernt.
+S Las vacas comen hierba. = Kühe fressen Gras.
+S Mañana hacemos una excursión. = Morgen machen wir einen Ausflug.
+S Mi hija pinta muy bien. = Meine Tochter malt sehr gut.
+S Me gusta dibujar animales. = Ich zeichne gern Tiere.
+S ¿Puedes sacar una foto? = Kannst du ein Foto machen?
+S Comemos al_aire_libre. = Wir essen im Freien.
+G Spielen ist nicht gleich spielen: jugar und tocar
+> | jugar a | Sport und Spiele | Juego al tenis. |
+> | tocar | Instrumente | Toco el piano. |
+> ~ Por la tarde juega al fútbol y por la noche toca la guitarra. = Nachmittags spielt er Fußball und abends Gitarre.
+G Seit wann? llevar + gerundio
+> Wie lange du etwas schon tust, sagst du mit **llevar**, der Zeit und dem Gerundio. Auch **desde hace** ist möglich.
+> | Llevo dos años aprendiendo español. | Ich lerne seit zwei Jahren Spanisch. |
+> | Aprendo español desde hace dos años. | Ich lerne seit zwei Jahren Spanisch. |
+> ~ Llevamos una hora esperando. = Wir warten schon seit einer Stunde.
+G por oder para? Teil 1
+> **para** zeigt nach vorn auf Ziel, Zweck oder Empfänger. **por** nennt Grund, Weg oder Dauer.
+> | para | Es para ti. | Das ist für dich. |
+> | para | Estudio para aprender. | Ich lerne, um etwas zu können. |
+> | por | Paseamos por el parque. | Wir spazieren durch den Park. |
+> | por | Gracias por la ayuda. | Danke für die Hilfe. |
+> ~ Voy al campo para descansar. = Ich fahre aufs Land, um mich auszuruhen.
+D Ausflug ins Grüne | A=Ana | B=Jonas
+A: ¿Qué haces el domingo? = Was machst du am Sonntag?
+B: Nada especial. ¿Por_qué? = Nichts Besonderes. Warum?
+A: Vamos de excursión al lago. ¿Te apuntas? = Wir machen einen Ausflug zum See. Bist du dabei?
+B: ¡Claro! ¿Llevo la guitarra? = Klar! Soll ich die Gitarre mitbringen?
+A: ¡Buena idea! ¿Llevas mucho tiempo tocando? = Gute Idee! Spielst du schon lange?
+B: Llevo diez años, pero todavía hago ruido. = Seit zehn Jahren, aber ich mache immer noch Lärm.
+X Picasso | Picasso
+X hierba | Gras
+X tenis | Tennis
+X especial | besonders
+X apuntas | (te apuntas) machst mit
+
+@unit e3u9 | El tiempo pasa | Wetterbericht, Zeitangaben, Zukunft | 🌦️ | 🌦️
+T fut
+N clima el | Klima
+N temperatura la | Temperatur
+N tormenta la | Gewitter; Sturm
+N niebla la | Nebel
+N hielo el | Eis (gefrorenes Wasser)
+N cielo el | Himmel
+N estrella la | Stern
+N luna la | Mond
+N siglo el | Jahrhundert
+N momento el | Moment
+N futuro el | Zukunft
+N cambio el | Veränderung; Wechselgeld
+V durar | dauern
+V nevar | schneien | ie 3
+V mejorarse | gesund werden
+W mientras | während; solange
+W durante | während (vor Nomen)
+W dentro_de | in (Zeit); innerhalb von
+W al_principio | am Anfang
+W al_final | am Ende
+W pasado_mañana | übermorgen
+W todavía_no | noch nicht
+W si | wenn; falls; ob
+A húmedo | feucht
+A seco | trocken
+A nublado | bewölkt
+A próximo | nächster
+A último | letzter
+S El clima aquí es muy seco. = Das Klima ist hier sehr trocken.
+S La temperatura bajará a cinco grados. = Die Temperatur wird auf fünf Grad sinken.
+S Esta noche habrá una tormenta. = Heute Nacht wird es ein Gewitter geben.
+S Con niebla conduzco despacio. = Bei Nebel fahre ich langsam.
+S Un vaso de agua con hielo, por_favor. = Ein Glas Wasser mit Eis, bitte.
+S Mañana el cielo estará nublado. = Morgen wird der Himmel bewölkt sein.
+S En el campo se ven las estrellas. = Auf dem Land sieht man die Sterne.
+S Hoy hay luna llena. = Heute ist Vollmond.
+S La iglesia es del siglo doce. = Die Kirche ist aus dem zwölften Jahrhundert.
+S Espera un momento, por_favor. = Warte bitte einen Moment.
+S ¿Qué pasará en el futuro? = Was wird in der Zukunft passieren?
+S Es un cambio muy grande. = Das ist eine sehr große Veränderung.
+S ¿Cuánto dura la película? = Wie lange dauert der Film?
+S En enero nevó mucho. = Im Januar hat es viel geschneit.
+S ¡Que te mejores! = Gute Besserung!
+S Leo mientras espero. = Ich lese, während ich warte.
+S Durante el verano no hay clases. = Während des Sommers ist kein Unterricht.
+S Llegaremos dentro_de una hora. = Wir kommen in einer Stunde an.
+S Al_principio no entendía nada. = Am Anfang verstand ich nichts.
+S Al_final todo salió bien. = Am Ende ging alles gut.
+S Pasado_mañana hará sol. = Übermorgen wird die Sonne scheinen.
+S ¿Has terminado? – Todavía_no. = Bist du fertig? – Noch nicht.
+S Si llueve, nos quedamos en casa. = Wenn es regnet, bleiben wir zu Hause.
+S El aire es muy húmedo. = Die Luft ist sehr feucht.
+S El próximo año viviré en Madrid. = Nächstes Jahr werde ich in Madrid wohnen.
+S Es el último tren. = Das ist der letzte Zug.
+G Was wird sein? Das Futur
+> Beim **Futuro** hängt die Endung an der ganzen Grundform. Sie ist für alle Verben gleich.
+> | yo | hablar**é** | nosotros | hablar**emos** |
+> | tú | hablar**ás** | vosotros | hablar**éis** |
+> | él / ella | hablar**á** | ellos / ellas | hablar**án** |
+> Für feste Pläne sagt man im Alltag weiter **ir a**. Das Futur klingt nach Vorhersage oder Versprechen.
+> ~ Mañana lloverá en el norte. = Morgen wird es im Norden regnen.
+> ~ Te llamaré esta noche. = Ich rufe dich heute Abend an.
+G Verkürzte Stämme im Futur
+> | tener | tendré | hacer | haré |
+> | poder | podré | decir | diré |
+> | venir | vendré | querer | querré |
+> | poner | pondré | saber | sabré |
+> | salir | saldré | hay | habrá |
+> ~ No podré venir el viernes. = Ich werde am Freitag nicht kommen können.
+G Wenn es regnet: si mit Gegenwart
+> Nach **si** steht **nie** das Futur, sondern die Gegenwart. Das Futur darf nur im anderen Satzteil stehen.
+> ~ Si tengo tiempo, te ayudaré. = Wenn ich Zeit habe, helfe ich dir.
+G Vor, seit, in: hace, desde, dentro de
+> | hace dos años | vor zwei Jahren |
+> | desde hace dos años | seit zwei Jahren |
+> | desde 2020 | seit 2020 |
+> | dentro de dos años | in zwei Jahren |
+> ~ Llegué a España hace tres meses. = Ich bin vor drei Monaten nach Spanien gekommen.
+D Wetter für den Ausflug | A=Pablo | B=Lucía
+A: ¿Has visto el tiempo para el sábado? = Hast du das Wetter für Samstag gesehen?
+B: Sí, por la mañana estará nublado, pero no lloverá. = Ja, morgens wird es bewölkt sein, aber nicht regnen.
+A: ¿Y por la tarde? = Und nachmittags?
+B: Habrá una tormenta y bajarán las temperaturas. = Es wird ein Gewitter geben und die Temperaturen werden sinken.
+A: Entonces saldremos temprano. = Dann fahren wir früh los.
+B: Sí. Si salimos a las ocho, volveremos antes de la tormenta. = Ja. Wenn wir um acht losfahren, sind wir vor dem Gewitter zurück.
+X aire | Luft
+X iglesia | Kirche
+
+@unit e3u10 | El mundo | Länder, Kulturen, Himmelsrichtungen | 🌍 | 🌍
+N norte el | Norden
+N sur el | Süden
+N oeste el | Westen
+N capital la | Hauptstadt
+N frontera la | Grenze
+N extranjero el | Ausland; Ausländer
+N cultura la | Kultur
+N costumbre la | Brauch; Gewohnheit
+N habitante el | Einwohner
+N iglesia la | Kirche
+N castillo el | Burg; Schloss
+N guerra la | Krieg
+N paz la | Frieden
+N rey el | König
+N tierra la | Erde; Land
+N costa la | Küste
+W Europa | Europa
+W América | Amerika
+W Francia | Frankreich
+W Inglaterra | England
+A inglés | englisch; Engländer | inglesa ingleses inglesas
+A francés | französisch; Franzose | francesa franceses francesas
+A europeo | europäisch
+A extraño | seltsam; fremd
+A famoso | berühmt
+A antiguo | alt; antik
+A moderno | modern
+A distinto | anders; verschieden
+S Santander está en el norte de España. = Santander liegt im Norden Spaniens.
+S En el sur hace más calor. = Im Süden ist es wärmer.
+S Portugal está al oeste de España. = Portugal liegt westlich von Spanien.
+S Madrid es la capital de España. = Madrid ist die Hauptstadt Spaniens.
+S Cruzamos la frontera en coche. = Wir sind mit dem Auto über die Grenze gefahren.
+S Mi hermana vive en el extranjero. = Meine Schwester lebt im Ausland.
+S Me interesa la cultura española. = Ich interessiere mich für die spanische Kultur.
+S Es una costumbre muy antigua. = Das ist ein sehr alter Brauch.
+S La ciudad tiene un millón de habitantes. = Die Stadt hat eine Million Einwohner.
+S Visitamos una iglesia y un castillo. = Wir haben eine Kirche und eine Burg besichtigt.
+S Mi bisabuelo vivió la guerra. = Mein Urgroßvater hat den Krieg erlebt.
+S Todos queremos vivir en paz. = Wir alle möchten in Frieden leben.
+S El rey vive en Madrid. = Der König lebt in Madrid.
+S La Tierra es redonda. = Die Erde ist rund.
+S Viajamos por la costa. = Wir sind die Küste entlanggereist.
+S Alemania está en el centro de Europa. = Deutschland liegt in der Mitte Europas.
+S En América también se habla español. = Auch in Amerika spricht man Spanisch.
+S Francia es más grande que Inglaterra. = Frankreich ist größer als England.
+S Mi novia es francesa. = Meine Freundin ist Französin.
+S Hablo inglés, pero no muy bien. = Ich spreche Englisch, aber nicht sehr gut.
+S Es una ciudad europea muy moderna. = Es ist eine sehr moderne europäische Stadt.
+S ¡Qué comida más extraña! = Was für ein seltsames Essen!
+S Cervantes es un escritor muy famoso. = Cervantes ist ein sehr berühmter Schriftsteller.
+S Cada país es distinto. = Jedes Land ist anders.
+G Der, die, das: Relativsätze mit que und donde
+> **que** steht für der, die, das, den und die. Es ändert sich nie und braucht kein Komma. Für Orte nimmt man **donde**.
+> ~ La mujer que vive aquí es francesa. = Die Frau, die hier wohnt, ist Französin.
+> ~ Es el pueblo donde nació mi abuela. = Das ist das Dorf, in dem meine Großmutter geboren ist.
+G Sehr, sehr: -ísimo
+> Statt **muy** kannst du **-ísimo** anhängen. Der letzte Vokal fällt weg.
+> | caro | carísimo |
+> | alta | altísima |
+> | rico | riquísimo |
+> ~ El castillo es antiguo y grandísimo. = Die Burg ist alt und riesengroß.
+G Große Zahlen
+> | 200 | doscientos |
+> | 500 | quinientos |
+> | 1000 | mil |
+> | 2000 | dos mil |
+> | 1 000 000 | un millón de |
+> Die Hunderter haben eine weibliche Form: doscient**as** personas. Jahreszahlen liest man als ganze Zahl: 1992 ist mil novecientos noventa y dos.
+> ~ El pueblo tiene dos mil habitantes. = Das Dorf hat zweitausend Einwohner.
+D Woher kommst du wirklich? | A=Lucía | B=Marie
+A: ¿Eres inglesa? = Bist du Engländerin?
+B: No, soy francesa, pero crecí en el extranjero. = Nein, ich bin Französin, aber ich bin im Ausland aufgewachsen.
+A: ¿Dónde? = Wo?
+B: Mis padres trabajaban en distintos países. = Meine Eltern haben in verschiedenen Ländern gearbeitet.
+A: ¡Qué interesante! ¿Qué es lo que más te gusta de España? = Wie interessant! Was gefällt dir an Spanien am besten?
+B: Las costumbres. ¡Y la comida del norte está buenísima! = Die Bräuche. Und das Essen im Norden schmeckt großartig!
+X Santander | Santander
+X Portugal | Portugal
+X interesa | interessiert
+X millón | Million
+X mil | tausend
+X bisabuelo | Urgroßvater
+X redonda | rund
+X Cervantes | Cervantes (Autor des Don Quijote)
+X escritor | Schriftsteller
+X grandísimo | riesengroß
+X buenísima | großartig; köstlich
+X donde | wo; in dem
+
+@unit e3u11 | Amor y amistad | Beziehungen, Streit, Verabredungen | 💞 | 💞
+N amor el | Liebe
+N amistad la | Freundschaft
+N pareja la | Paar; Partner
+N relación la | Beziehung
+N beso el | Kuss
+N abrazo el | Umarmung
+N secreto el | Geheimnis
+N promesa la | Versprechen
+N confianza la | Vertrauen
+N aniversario el | Jahrestag
+V enamorarse | sich verlieben
+V casarse | heiraten
+V separarse | sich trennen
+V besar | küssen
+V abrazar | umarmen
+V amar | lieben
+V discutir | streiten; diskutieren
+V perdonar | verzeihen
+V prometer | versprechen
+V mentir | lügen | ie
+V quedar | sich verabreden; übrig sein
+V llevarse | sich verstehen; mitnehmen
+V saludar | grüßen
+V despedirse | sich verabschieden | i
+A soltero | ledig; Single
+A celoso | eifersüchtig
+S El amor no se compra. = Liebe kann man nicht kaufen.
+S Su amistad es muy importante para mí. = Seine Freundschaft ist mir sehr wichtig.
+S Vivo con mi pareja. = Ich wohne mit meinem Partner zusammen.
+S Tienen una relación muy buena. = Sie haben eine sehr gute Beziehung.
+S Me dio un beso. = Er gab mir einen Kuss.
+S Un abrazo y hasta pronto. = Eine Umarmung und bis bald.
+S ¿Puedes guardar un secreto? = Kannst du ein Geheimnis bewahren?
+S Una promesa es una promesa. = Versprochen ist versprochen.
+S Tengo mucha confianza en ella. = Ich habe großes Vertrauen zu ihr.
+S Hoy es nuestro aniversario. = Heute ist unser Jahrestag.
+S Se enamoró de su vecina. = Er hat sich in seine Nachbarin verliebt.
+S Nos casamos hace diez años. = Wir haben vor zehn Jahren geheiratet.
+S Mis tíos se separaron. = Mein Onkel und meine Tante haben sich getrennt.
+S Se besaron en la playa. = Sie küssten sich am Strand.
+S Abrazó a su hija. = Sie umarmte ihre Tochter.
+S Ana ama su trabajo{trabajo}. = Ana liebt ihre Arbeit.
+S Siempre discuten por dinero. = Sie streiten immer über Geld.
+S Perdóname, no lo sabía. = Verzeih mir, das wusste ich nicht.
+S Me prometió venir. = Er hat mir versprochen zu kommen.
+S No me mientas. = Lüg mich nicht an.
+S ¿Quedamos a las ocho? = Treffen wir uns um acht?
+S Me llevo bien con mis suegros. = Ich verstehe mich gut mit meinen Schwiegereltern.
+S Saluda a tu madre. = Grüß deine Mutter.
+S Se despidió y se fue{irse}. = Er verabschiedete sich und ging.
+S ¿Estás soltera? = Bist du Single?
+S Mi novio es un poco celoso. = Mein Freund ist etwas eifersüchtig.
+V irse | weggehen | me_voy te_vas se_va nos_vamos os_vais se_van
+G Einander: nos, os, se
+> Tun zwei Menschen etwas gegenseitig, nimmst du dieselben Wörtchen wie bei Verben mit sich.
+> | nos queremos | wir lieben uns |
+> | os conocéis | ihr kennt euch |
+> | se ayudan | sie helfen einander |
+> ~ Nos vemos mañana. = Wir sehen uns morgen.
+> ~ Se conocieron en un concierto. = Sie haben sich auf einem Konzert kennengelernt.
+G quedar und quedarse
+> | quedar | sich verabreden | Quedamos a las seis. |
+> | quedarse | bleiben | Me quedo en casa. |
+> | quedar | übrig sein | Queda un poco de vino. |
+> ~ He quedado con Ana en la plaza. = Ich habe mich mit Ana auf dem Platz verabredet.
+> ~ Quedan dos entradas. = Es sind noch zwei Karten übrig.
+G Ich liebe dich: te quiero
+> Familie, Freunde und Partner liebt man mit **querer a**. **amar** klingt sehr feierlich. Für Dinge nimmt man **me encanta**.
+> ~ Te quiero mucho. = Ich hab dich sehr lieb.
+> ~ Me encanta esta canción. = Ich liebe dieses Lied.
+G Mit einer kleinen Silbe: ir und irse
+> **ir** nennt ein Ziel, **irse** betont das Weggehen. Ähnlich **dormir** (schlafen) und **dormirse** (einschlafen).
+> ~ Me voy, es tarde. = Ich gehe, es ist spät.
+D Wie habt ihr euch kennengelernt? | A=Jonas | B=Carmen
+A: ¿Cómo conociste a tu marido? = Wie hast du deinen Mann kennengelernt?
+B: Nos conocimos en una boda. Él cantaba muy mal. = Auf einer Hochzeit. Er sang sehr schlecht.
+A: ¿Y te enamoraste? = Und du hast dich verliebt?
+B: No, al_principio discutíamos mucho. = Nein, am Anfang haben wir viel gestritten.
+A: ¿Y después? = Und dann?
+B: Quedamos para tomar un café y me hizo reír. = Wir haben uns auf einen Kaffee getroffen und er hat mich zum Lachen gebracht.
+A: ¿Cuántos años lleváis casados? = Wie lange seid ihr schon verheiratet?
+B: Cuarenta. ¡Y todavía canta mal! = Vierzig Jahre. Und er singt immer noch schlecht!
+X vecina | Nachbarin
+X encanta | (me encanta) ich liebe es
+
+@unit e3u12 | Todo conectado | Sätze verbinden, jemand und niemand | 🧩 | 🧩
+W cuando | wenn; als
+W aunque | obwohl; auch wenn
+W sin_embargo | jedoch; trotzdem
+W por_eso | deshalb
+W así_que | also; sodass
+W además | außerdem
+W entonces | dann; also
+W así | so
+W tampoco | auch nicht
+W ni | und auch nicht; weder … noch
+W alguien | jemand
+W nadie | niemand
+A alguno | irgendein; einige | algún alguna algunos algunas
+A ninguno | kein | ningún ninguna
+A otro | ein anderer; noch einer
+W sobre | über; auf
+W contra | gegen
+W entre | zwischen; unter
+W hacia | in Richtung; gegen (Uhrzeit)
+W según | laut; nach
+W incluso | sogar
+W sobre_todo | vor allem
+W por_lo_menos | wenigstens; mindestens
+W de_vez_en_cuando | ab und zu
+W en_cambio | dagegen
+W ya_no | nicht mehr
+W tanto | so viel
+S Cuando llegué, no había nadie. = Als ich ankam, war niemand da.
+S Aunque llueve, vamos a salir. = Obwohl es regnet, gehen wir raus.
+S Es caro; sin_embargo, lo compré. = Es ist teuer, trotzdem habe ich es gekauft.
+S Estaba enfermo y por_eso no vine. = Ich war krank, deshalb bin ich nicht gekommen.
+S No había autobús, así_que fuimos{ir} a_pie. = Es gab keinen Bus, also gingen wir zu Fuß.
+S El piso es bonito y además barato. = Die Wohnung ist schön und außerdem günstig.
+S ¿No vienes? Entonces voy solo. = Kommst du nicht? Dann gehe ich allein.
+S Se hace así. = So macht man das.
+S Yo tampoco lo sé. = Ich weiß es auch nicht.
+S No come carne ni pescado. = Sie isst weder Fleisch noch Fisch.
+S ¿Hay alguien en casa? = Ist jemand zu Hause?
+S Nadie me ha llamado. = Niemand hat mich angerufen.
+S ¿Tienes alguna pregunta? = Hast du irgendeine Frage?
+S No tengo ninguna duda. = Ich habe keinen Zweifel.
+S Quiero otra cerveza. = Ich möchte noch ein Bier.
+S Es un libro sobre la guerra. = Das ist ein Buch über den Krieg.
+S Jugamos contra un equipo muy bueno. = Wir spielen gegen eine sehr gute Mannschaft.
+S La farmacia está entre el banco y el cine. = Die Apotheke liegt zwischen der Bank und dem Kino.
+S Llegaré hacia las nueve. = Ich komme gegen neun.
+S Según Ana, el museo está cerrado. = Laut Ana ist das Museum geschlossen.
+S Incluso mi abuelo bailó. = Sogar mein Großvater hat getanzt.
+S Me gusta la fruta, sobre_todo las naranjas. = Ich mag Obst, vor allem Orangen.
+S Duermo por_lo_menos ocho horas. = Ich schlafe mindestens acht Stunden.
+S De_vez_en_cuando comemos fuera. = Ab und zu gehen wir essen.
+S Yo soy tímido; mi hermano, en_cambio, habla con todos. = Ich bin schüchtern, mein Bruder dagegen redet mit allen.
+S Ya_no fumo. = Ich rauche nicht mehr.
+S No trabajes tanto. = Arbeite nicht so viel.
+G Jemand und niemand
+> Stehen **nadie, nada, nunca, ninguno** oder **tampoco** hinter dem Verb, braucht es vorn ein **no**. Stehen sie davor, fällt es weg.
+> | No viene nadie. | Nadie viene. |
+> | No lo sé tampoco. | Tampoco lo sé. |
+> Vor männlichen Nomen heißt es **algún** und **ningún**.
+> ~ No conozco a nadie aquí. = Ich kenne hier niemanden.
+> ~ ¿Hay algún problema? = Gibt es irgendein Problem?
+G Gründe und Folgen verbinden
+> | porque | weil (Grund) |
+> | como | da, weil (am Satzanfang) |
+> | por eso | deshalb (Folge) |
+> | así que | also (Folge) |
+> | aunque | obwohl (Gegensatz) |
+> ~ Como estaba cansada, me acosté temprano. = Da ich müde war, ging ich früh ins Bett.
+G Alle Vergangenheiten im Überblick
+> | Perfekt | hoy, esta semana | He comido paella. |
+> | Indefinido | ayer, una vez | Comí paella. |
+> | Imperfekt | antes, siempre | Comía paella los domingos. |
+> ~ Antes viajaba mucho, el año pasado fui{ir} a Cuba y este año no he salido de casa. = Früher bin ich viel gereist, letztes Jahr war ich in Kuba und dieses Jahr bin ich nicht aus dem Haus gekommen.
+D Das verschwundene Eis | A=Ana | B=Pablo
+A: ¿Alguien ha comido mi helado? = Hat jemand mein Eis gegessen?
+B: Yo no. Además, no me gusta el chocolate. = Ich nicht. Außerdem mag ich keine Schokolade.
+A: Entonces, ¿quién ha sido? No hay nadie más en casa. = Wer war es dann? Sonst ist niemand zu Hause.
+B: Bueno, quizás probé un poco cuando llegué. = Na ja, vielleicht habe ich ein bisschen probiert, als ich kam.
+A: ¿Un poco? ¡No queda nada! = Ein bisschen? Es ist nichts mehr übrig!
+B: Tenía mucha hambre, por_eso compré otro. Está en la nevera. = Ich hatte großen Hunger, deshalb habe ich ein neues gekauft. Es ist im Kühlschrank.
+X duda | Zweifel
+X Cuba | Kuba
+X chocolate | Schokolade

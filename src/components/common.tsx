@@ -1,7 +1,7 @@
 import { COURSE } from '@course';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { speak, onSpeaking, ttsSupported } from '../lib/tts';
-import { lookup, isPunct, wordOf } from '../data';
+import { lookup, isPunct, isFormOf } from '../data';
 import { splitSyllables, toneOf } from '../lib/pinyin';
 import { navigate } from '../lib/router';
 import { useSettings, useAppState, toggleFavorite } from '../lib/store';
@@ -247,7 +247,7 @@ export function ChineseText({
         return (
           <span
             key={i}
-            className={`tok ${punct ? 'punct' : ''} ${interactive && known ? 'tappable' : ''} ${highlight?.includes(wordOf(t)?.id ?? t) ? 'hl' : ''}`}
+            className={`tok ${punct ? 'punct' : ''} ${interactive && known ? 'tappable' : ''} ${highlight?.some((id) => isFormOf(t, id)) ? 'hl' : ''}`}
             onClick={
               interactive && known
                 ? (e) => {

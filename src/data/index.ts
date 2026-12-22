@@ -51,6 +51,8 @@ export interface Level {
   color: string;
   units: string[];
 }
+/** Perfekt, Indefinido, Imperfekt, Futur, Konditional, Subjuntivo, Subjuntivo der Vergangenheit */
+export type Tense = 'perf' | 'ind' | 'imp' | 'fut' | 'cond' | 'sub' | 'pas';
 export interface Word {
   id: string;
   h: string;
@@ -69,6 +71,8 @@ export interface Word {
   art?: 'el' | 'la';
   /** Verbformen im Präsens: yo, tú, él/ella, nosotros, vosotros, ellos/ellas */
   forms?: string[];
+  /** weitere Zeitformen, gleiche Reihenfolge der Personen */
+  tenses?: Record<Tense, string[]>;
 }
 export interface StoryQuestion {
   q: string;
@@ -148,9 +152,11 @@ export interface Example {
   tokens: string[];
   pinyin: string[];
   de: string;
+  /** zugeordnete Lernwörter, bei mehrdeutigen Formen genauer als wordOf */
+  words?: string[];
 }
 
-const course = courseJson as unknown as { levels: Level[]; units: Unit[]; stories: Story[]; missions: Mission[] };
+const course = courseJson as unknown as { levels: Level[]; units: Unit[]; stories: Story[]; missions: Mission[]; tenses?: Partial<Record<Tense, string>> };
 const wdata = wordsJson as unknown as {
   words: Record<string, Word>;
   glossary: Record<string, GlossEntry>;
@@ -158,12 +164,16 @@ const wdata = wordsJson as unknown as {
   examples: Record<string, number[][]>;
   /** gebeugte Formen → Lernwort (Spanisch) */
   tokens?: Record<string, string>;
+  /** weitere Lernwörter mit derselben Form: „fue“ gehört zu ser und ir */
+  also?: Record<string, string[]>;
 };
 
 export const LEVELS: Level[] = course.levels;
 export const UNITS: Unit[] = course.units;
 export const STORIES: Story[] = course.stories;
 export const MISSIONS: Mission[] = course.missions;
+/** Einheit, in der eine Zeitform erklärt wird */
+export const TENSE_UNITS: Partial<Record<Tense, string>> = course.tenses || {};
 export const CHARS: Record<string, CharInfo> = charsJson as Record<string, CharInfo>;
 const bdata = bausteineJson as unknown as { groups: Baustein[][]; teile: Record<string, Teil> };
 /** Zeichen-Bausteine in Lektionsgruppen */
@@ -214,10 +224,19 @@ export function wordOf(token: string): Word | undefined {
   return WORDS[token] || (wdata.tokens && (WORDS[wdata.tokens[token]] || WORDS[wdata.tokens[token.toLowerCase()]] || WORDS[token.toLowerCase()]));
 }
 
+/** Kann das Token eine Form dieses Lernworts sein? */
+export const isFormOf = (token: string, id: string) => (wordOf(token)?.id ?? token) === id || !!wdata.also?.[token.toLowerCase()]?.includes(id);
+
+/** ir und irse, hacer und hacerse: Hier hilft die zweite Bedeutung beim Nachschlagen nicht */
+const samePair = (a: string, b: string) => `${a}se` === b || `${b}se` === a;
+
 /** Bedeutung eines beliebigen Tokens (Lernwort oder Glossar) */
 export function lookup(token: string): { h: string; p: string; g: string; word?: Word } | null {
   const w = wordOf(token);
-  if (w) return { h: w.h, p: w.p, g: w.g, word: w };
+  if (w) {
+    const others = (wdata.also?.[token.toLowerCase()] || []).filter((id) => !samePair(id, w.id)).map((id) => ` · auch ${WORDS[id].h}: ${shortGloss(WORDS[id].g)}`);
+    return { h: w.h, p: w.p, g: w.g + others.join(''), word: w };
+  }
   const g = GLOSSARY[token] || (COURSE.hanzi ? undefined : GLOSSARY[token.toLowerCase()]);
   if (g) return { h: g.h, p: g.p, g: g.g };
   return null;
