@@ -242,7 +242,7 @@ export function lookup(token: string): { h: string; p: string; g: string; word?:
   return null;
 }
 
-export const isPunct = (t: string) => /^[。，、？！：；“”‘’（）《》…—.,?!:;"'()~·¿¡\-]+$/u.test(t);
+export const isPunct = (t: string) => /^[。，、？！：；“”‘’（）《》…—–.,?!:;"'()~·¿¡\-]+$/u.test(t);
 
 /** Satz als zusammenhängender Text, je nach Sprache mit oder ohne Leerzeichen */
 export const sentenceText = (s: { tokens: string[] }) => {

@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { COURSE } from '@course';
-import { EXAMPLES, MISSIONS, STORIES, TENSE_UNITS, UNITS, WORDS, WORD_LIST, isFormOf, lookup, sentenceText, unitSentences, wordOf } from '../src/data';
-import { basicsSession, dialogueSession, examSession, formExercise, grammarSession, lessonSession, practiceSession, reviewSession, unitTestSession, withNewWords, withTips, type Exercise, type PracticeMode } from '../src/lib/exercises';
+import { EXAMPLES, MISSIONS, STORIES, TENSE_UNITS, UNITS, WORDS, WORD_LIST, isFormOf, isPunct, lookup, sentenceText, unitSentences, wordOf } from '../src/data';
+import { basicsSession, buildExercise, dialogueSession, examSession, formExercise, grammarSession, lessonSession, practiceSession, reviewSession, unitTestSession, withNewWords, withTips, type Exercise, type PracticeMode } from '../src/lib/exercises';
 import { checkSpelling } from '../src/lib/spelling';
 import { decodeDuel, duelQuestions, encodeDuel, pickDuelWords } from '../src/lib/duel';
 import { knownTenses } from '../src/lib/tenses';
@@ -28,6 +28,7 @@ function problem(ex: Exercise): string | null {
   }
   if (ex.kind === 'fill' && (!distinct(ex.options, 4) || !ex.options.includes(ex.sentence.tokens[ex.gap]))) return 'Lücke';
   if (ex.kind === 'build' && !ex.answer.every((t) => ex.bank.includes(t))) return 'Satzbau';
+  if (ex.kind === 'build' && ex.bank.some((t) => !/[\p{L}\d]/u.test(t))) return 'Satzzeichen als Baustein';
   return null;
 }
 const problems = (list: Exercise[]) => list.flatMap((ex) => (problem(ex) ? [{ problem: problem(ex), ex }] : []));
@@ -44,6 +45,18 @@ describe('Spanischkurs', () => {
     const all = [...UNITS.flatMap(unitSentences), ...MISSIONS.flatMap((m) => m.turns.flatMap((t) => [t.say, ...t.options.map((o) => o.s)]))];
     for (const s of all) for (const t of s.tokens) expect(/^[^\p{L}]+$/u.test(t) || !!lookup(t), t).toBe(true);
     for (const w of WORD_LIST) expect(EXAMPLES[w.id]?.length, w.id).toBeGreaterThan(0);
+  });
+
+  it('erkennt jedes Satzzeichen im Kurs', () => {
+    const all = [...UNITS.flatMap(unitSentences), ...STORIES.flatMap((s) => s.sentences), ...MISSIONS.flatMap((m) => m.turns.flatMap((t) => [t.say, ...t.options.map((o) => o.s)]))];
+    const marks = new Set(all.flatMap((s) => s.tokens).filter((t) => !/[\p{L}\d]/u.test(t)));
+    expect(marks).toContain('–');
+    expect([...marks].filter((t) => !isPunct(t))).toEqual([]);
+  });
+
+  it('verlangt beim Satzbau keinen Gedankenstrich', () => {
+    const s = UNITS.flatMap(unitSentences).find((x) => sentenceText(x) === 'Gracias, Pablo. – De nada.')!;
+    for (const mode of ['zh', 'listen'] as const) expect(buildExercise(s, mode, [s])).toMatchObject({ answer: ['Gracias', 'Pablo', 'De nada'] });
   });
 
   it('ordnet gebeugte und groß geschriebene Formen zu', () => {

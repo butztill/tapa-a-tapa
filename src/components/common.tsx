@@ -221,10 +221,10 @@ export function ChineseText({
 }) {
   const settings = useSettings();
   const sp = COURSE.hanzi && (showPinyin ?? settings.showPinyin);
-  // Satzzeichen an das vorherige Wort binden, damit sie nicht allein umbrechen
+  // Satzzeichen an das vorherige Wort binden, damit sie nicht allein umbrechen. Der Gedankenstrich „–“ steht frei.
   const groups: number[][] = [];
   tokens.forEach((t, i) => {
-    if (isPunct(t) && groups.length && !/^[“‘（《¿¡]$/.test(t)) groups[groups.length - 1].push(i);
+    if (isPunct(t) && groups.length && !/^[“‘（《¿¡–]$/.test(t)) groups[groups.length - 1].push(i);
     else if (groups.length && /^[“‘（《¿¡]$/.test(tokens[i - 1] || '')) groups[groups.length - 1].push(i);
     else groups.push([i]);
   });
