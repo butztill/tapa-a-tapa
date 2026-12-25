@@ -56,7 +56,5 @@ export function loveDistance(love: number): number {
   return 430 - 180 * (love / STAGES[HOLDING].from);
 }
 
-export const datesDone = (s: AppState) => DATES.filter((d) => s.lessons[dateRecord(d.unit)]?.done).length;
-
 /** Merker, dass eine Stufe schon angesehen wurde */
 export const stageTip = (stage: number) => `romance-${stage}`;

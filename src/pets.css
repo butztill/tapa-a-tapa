@@ -104,9 +104,9 @@
 }
 .booklet-tabs {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 4px;
-  padding: 0 10px;
+  padding: 0 6px;
 }
 .booklet-tabs button {
   display: flex;
@@ -134,6 +134,12 @@
   box-shadow: var(--shadow);
   animation: pop 0.2s;
 }
+.booklet-page h2 {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 1.15rem;
+  text-align: center;
+}
 .pet-card {
   position: relative;
   display: flex;
@@ -146,6 +152,9 @@
   color: var(--ink);
   background: var(--bg);
   box-shadow: inset 0 0 0 1px var(--line-strong);
+  /* 50 Zeichnungen je Seite: nur zeichnen, was zu sehen ist */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 200px;
 }
 .pet-card > .pet-art {
   width: 104px;
@@ -198,6 +207,9 @@
 /* Einzelnes Pet */
 .pet-detail {
   position: relative;
+  max-height: calc(100dvh - 90px);
+  overflow-x: hidden;
+  overflow-y: auto;
   text-align: center;
 }
 .pet-close {
@@ -207,7 +219,21 @@
   z-index: 1;
 }
 .pet-detail p {
-  margin: 10px 0 14px;
+  margin: 10px 0;
+  text-align: left;
+  line-height: 1.45;
+}
+.pet-text-es {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 0 10px 0 12px;
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+.pet-text-es p {
+  flex: 1;
 }
 .pet-pick {
   display: grid;
@@ -250,5 +276,10 @@
   .pet-reveal .pet-stamp,
   .booklet-page {
     animation: none;
+  }
+}
+@media (max-width: 350px) {
+  .pet-detail .pet-stage {
+    width: 160px;
   }
 }

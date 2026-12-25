@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { DRAWN } from '../src/components/PetArt';
 import { UNITS } from '../src/data';
 import { evaluateAchievements } from '../src/lib/achievements';
-import { ODDS, PETS, bestRarity, catchPet, petLevel, petsFound, rollPet, stampsFound } from '../src/lib/pets';
+import { ODDS, PETS, PET_BY_ID, PET_GROUPS, bestRarity, catchPet, petLevel, petsFound, rollPet, stampsFound } from '../src/lib/pets';
 import { exportState, getState, importState, setState, type AppState } from '../src/lib/store';
 import { mergeData, toSyncData } from '../src/lib/sync';
 import { clearState } from './helpers';
@@ -21,6 +21,27 @@ describe('Pets', () => {
   it('jedes Pet hat genau ein Bild und einen eigenen Namen', () => {
     expect([...DRAWN].sort()).toEqual(PETS.map((p) => p.id).sort());
     expect(new Set(PETS.map((p) => p.es)).size).toBe(PETS.length);
+  });
+
+  it('jede Gruppe hat 50 Pets mit Beschreibungen in beiden Sprachen', () => {
+    for (const g of PET_GROUPS) expect(PETS.filter((p) => p.group === g.id)).toHaveLength(50);
+    expect(new Set(PETS.map((p) => p.id)).size).toBe(PETS.length);
+    for (const p of PETS) {
+      for (const text of [p.textDe, p.textEs]) {
+        expect(text.length, p.id).toBeGreaterThan(110);
+        expect(text.length, p.id).toBeLessThan(330);
+        expect(text, p.id).toMatch(/[.!?“»]$/);
+      }
+      expect(p.textEs, p.id).not.toMatch(/[„“ß]/);
+      expect(p.textDe, p.id).not.toMatch(/[«»]/);
+    }
+  });
+
+  it('kennt alle Pets aus Version 1.5 noch, sonst wären gesammelte verloren', () => {
+    const old =
+      'lagartija gaviota cabra cerdo ciguena burro flamenco camaleon oso perro lobo lince tortilla gazpacho churros pan croqueta sangria jamon horchata crema pulpo roscon paella molino alcala casas acueducto giralda hercules mezquita drac oro alhambra teide sagrada abanico castanuelas botijo azulejo guitarra baraja alpargata vestido peineta menina falla quijote';
+    for (const id of old.split(' ')) expect(PET_BY_ID, id).toHaveProperty(id);
+    expect(old.split(' ')).toHaveLength(48);
   });
 
   it('Chancen ergeben 100 %, und Seltenes wird mit jeder Stufe wahrscheinlicher', () => {
@@ -75,5 +96,4 @@ describe('Pets', () => {
     const b = { ...toSyncData(getState()), pets: { oso: { c: 2 } } };
     expect(mergeData(b, b, { ...b, pets: undefined }).pets).toEqual({ oso: { c: 2 } });
   });
-
 });

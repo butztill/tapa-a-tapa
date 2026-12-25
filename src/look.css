@@ -1076,18 +1076,20 @@ input[type='range'] {
   }
 }
 
-/* ---------- Umschalter „Kurs / Minispiele“ ---------- */
+/* ---------- Umschalter oben auf „Lernen“ ---------- */
 .learn-tabs {
   align-self: center;
-  width: min(100%, 320px);
+  width: min(100%, 420px);
 }
 .learn-tabs button {
-  flex: 1;
+  position: relative;
+  flex: 1 1 auto;
   min-height: 40px;
-  font-size: 0.95rem;
+  padding-inline: 4px;
+  font-size: clamp(0.78rem, 3.6vw, 0.95rem);
 }
 .stage .learn-tabs {
-  width: min(calc(100% - 32px), 320px);
+  width: min(calc(100% - 32px), 420px);
   margin-top: 14px;
   flex-shrink: 0;
 }
@@ -1604,4 +1606,85 @@ input[type='range'] {
 .couple-heads .carlos-head + .carlos-head {
   width: 40px;
   margin-left: -6px;
+}
+
+/* ---------- Geschichten ---------- */
+.tab-dot {
+  position: absolute;
+  top: 5px;
+  right: 3px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--bad);
+}
+.story-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.story-card .azulejos {
+  width: min(100%, 300px);
+}
+.story-card-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.15rem;
+}
+.story-card-head > svg {
+  margin-left: auto;
+}
+.prep-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: calc(100% - 28px);
+  min-height: 44px;
+  margin: 0 14px 12px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--surface-2);
+  color: inherit;
+  font: inherit;
+  font-size: 0.92rem;
+  text-align: left;
+  cursor: pointer;
+}
+.prep-row > span {
+  flex: 1;
+}
+.prep-word {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+.prep-word > strong {
+  font-size: 1.7rem;
+}
+.prep-word > hr {
+  width: 60%;
+  margin: 4px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+.story-mission > .list-row {
+  width: 100%;
+}
+.story-card .progress {
+  flex: none;
+  width: 100%;
+}
+.prep-word .zh-text {
+  justify-content: center;
+  text-align: center;
 }

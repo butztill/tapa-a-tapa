@@ -93,8 +93,16 @@ export interface MissionTurn {
   say: Sentence;
   /** Regieanweisung davor */
   scene?: string;
+  /** wer spricht, wenn es nicht `who` der Mission ist */
+  who?: string;
   /** drei Antworten, genau eine passt; leer = Schluss */
   options: { s: Sentence; ok: boolean; hint?: string }[];
+}
+/** Neues Wort für eine Mission, das der Kurs bis dahin nicht erklärt, mit einem Beispiel aus der Mission */
+export interface PrepWord {
+  h: string;
+  g: string;
+  ex: { tokens: string[]; de: string };
 }
 /** Rollen-Mission: ein Gespräch, in dem man selbst antwortet */
 export interface Mission {
@@ -106,6 +114,10 @@ export interface Mission {
   intro: string;
   goals: string[];
   turns: MissionTurn[];
+  /** Vorbereitung: Wörter, die vorher geübt werden können */
+  prep?: PrepWord[];
+  /** Rückblick für die Seite der Geschichte */
+  recap?: string;
 }
 export interface CharInfo {
   /** HSK-Stufe des ersten Vorkommens */
@@ -156,7 +168,7 @@ export interface Example {
   words?: string[];
 }
 
-const course = courseJson as unknown as { levels: Level[]; units: Unit[]; stories: Story[]; missions: Mission[]; dates?: Mission[]; tenses?: Partial<Record<Tense, string>> };
+const course = courseJson as unknown as { levels: Level[]; units: Unit[]; stories: Story[]; missions: Mission[]; dates?: Mission[]; heist?: Mission[]; tenses?: Partial<Record<Tense, string>> };
 const wdata = wordsJson as unknown as {
   words: Record<string, Word>;
   glossary: Record<string, GlossEntry>;
@@ -174,6 +186,8 @@ export const STORIES: Story[] = course.stories;
 export const MISSIONS: Mission[] = course.missions;
 /** Sondermissionen: Carlos und Pedro auf ein Date führen */
 export const DATES: Mission[] = course.dates || [];
+/** „El gran golpe“: der Raubzug der Luchsin Triana */
+export const HEIST: Mission[] = course.heist || [];
 /** Einheit, in der eine Zeitform erklärt wird */
 export const TENSE_UNITS: Partial<Record<Tense, string>> = course.tenses || {};
 export const CHARS: Record<string, CharInfo> = charsJson as Record<string, CharInfo>;
@@ -205,8 +219,6 @@ const unitIndex = new Map(UNITS.map((u, i) => [u.id, i]));
 const lessonIndex = new Map<string, { unit: Unit; index: number }>();
 UNITS.forEach((u) => u.lessons.forEach((l, i) => lessonIndex.set(l.id, { unit: u, index: i })));
 
-const dateByUnit = new Map(DATES.map((m) => [m.unit, m]));
-export const dateOf = (unitId: string) => dateByUnit.get(unitId);
 const missionByUnit = new Map(MISSIONS.map((m) => [m.unit, m]));
 export const missionOf = (unitId: string) => missionByUnit.get(unitId);
 export const getUnit = (id: string) => unitById.get(id);

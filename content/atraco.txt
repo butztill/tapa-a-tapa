@@ -1,0 +1,398 @@
+// „El gran golpe“: Die Luchsin Triana plant einen Raubüberfall. Aufbau wie in missions.txt, dazu:
+// P neues Wort | Bedeutung | weitere Formen   (kommt in die Vorbereitung vor der Mission; ohne Bedeutung = Lernwort aus einer späteren Einheit)
+// W Name   wer ab hier spricht
+// R Rückblick, steht nach der Mission auf der Seite der Geschichte
+// Jede Mission wird mit dem Test ihrer Einheit frei. Wörter aus späteren Einheiten brauchen eine P-Zeile, auch eine frühere Mission zählt.
+
+@raub r1 | e1u5 | Das alte Foto | 📷 | Triana
+I Spätabends in einem Café in Madrid. Eine Luchsin mit Lederjacke setzt sich an deinen Tisch und legt ein altes Foto vor dich hin. Sie sucht Leute für einen großen Coup.
+Z Stell dich vor
+Z Find heraus, wem der Diamant gehört
+Z Sag, ob du dabei bist
+R Triana will den Diamanten ihrer Großmutter Amparo zurück. Der reiche Don Baltasar hat ihn, und du bist jetzt im Team.
+P foto
+P el diamante | der Diamant | diamantes
+P robar | stehlen; ausrauben | robado robo roba
+P vamos_a | wir werden (gleich etwas tun)
+N Buenas_noches. Soy Triana. ¿Y tú? = Guten Abend. Ich bin Triana. Und du?
++ Soy Alex. ¿Qué quieres? = Ich bin Alex. Was willst du?
+- Eres Alex. ¿Qué quieres? = Du bist Alex. Was willst du? | Alex bist du selbst. „Ich bin“ heißt „soy“.
+- Buenos_días, Triana. = Guten Morgen, Triana. | Es ist längst dunkel.
+* Sie schiebt dir das Foto über den Tisch.
+N Aquí tienes una foto. = Hier hast du ein Foto.
++ ¿Quién es la mujer? = Wer ist die Frau?
+- ¿Quién es el mujer? = (falsch) Wer ist der Frau? | „mujer“ ist weiblich, also „la mujer“.
+- ¿Cuántos años tienes? = Wie alt bist du? | Das fragt man eine Luchsin nicht. Schau lieber auf das Foto.
+N Es mi abuela Amparo. El diamante es de mi familia. = Das ist meine Großmutter Amparo. Der Diamant gehört meiner Familie.
++ ¿Y quién tiene el diamante? = Und wer hat den Diamanten?
+- ¿Y quién tienes el diamante? = (falsch) Und wer hast den Diamanten? | Nach „quién“ steht die Form für „er“ oder „sie“: „tiene“.
+- Mi abuela tiene un gato. = Meine Großmutter hat eine Katze. | Nett, aber das hilft Triana nicht weiter.
+N Baltasar, un hombre muy rico. ¡Pero vamos_a robar el diamante! = Baltasar, ein sehr reicher Mann. Aber wir werden den Diamanten stehlen!
++ ¿Y cuántos sois? = Und wie viele seid ihr?
+- ¿Y cuántos son? = Und wie viele sind sie? | Du fragst Triana nach ihrem Team: „ihr seid“ heißt „sois“.
+- No, gracias. No bebo vino. = Nein, danke. Ich trinke keinen Wein. | Sie hat dir etwas ganz anderes angeboten.
+N Tres: Bruno, Pilar y yo. ¿Quieres trabajar con nosotros? = Drei: Bruno, Pilar und ich. Möchtest du mit uns arbeiten?
++ Sí, quiero trabajar con vosotros. = Ja, ich möchte mit euch arbeiten.
+- Sí, quiere trabajar con vosotros. = Ja, er möchte mit euch arbeiten. | „quiere“ passt zu „er“ oder „sie“. Von dir selbst sagst du „quiero“.
+- No, tengo un perro. = Nein, ich habe einen Hund. | Der Hund kommt auch eine Nacht ohne dich aus.
+N ¡Muy bien! Somos cuatro. = Sehr gut! Wir sind zu viert.
+X Triana | Triana (Name)
+X Amparo | Amparo (Name)
+X Baltasar | Balthasar (Name)
+X Bruno | Bruno (Name)
+X Pilar | Pilar (Name)
+
+@raub r2 | e1u8 | Ein ganz normaler Tourist | 🏦 | Ramón
+I Du siehst dir den Banco Dorado an, in dem Don Baltasar den Diamanten versteckt. Da spricht dich der Wachmann an, ein riesiger Mastiff namens Ramón. Verrate nichts!
+Z Bleib unauffällig
+Z Find heraus, wann die Bank geöffnet ist
+Z Such einen zweiten Eingang
+R Du hast den Banco Dorado ausgekundschaftet. Nachts passen dort nur Ramón und sein Kaffee auf, und auf der Rückseite gibt es eine Tür.
+P puerta
+P dorado | golden | dorada
+P quién_más | wer noch
+N ¡Hola! ¿Necesitas algo? = Hallo! Brauchst du etwas?
++ Sí. ¿Este es el Banco Dorado? = Ja. Ist das der Banco Dorado?
+- Sí, necesito el diamante. = Ja, ich brauche den Diamanten. | Psst! Genau das darf Ramón nicht hören.
+- Sí, necesitas algo. = Ja, du brauchst etwas. | Von dir selbst sagst du „necesito“.
+N Sí, pero ahora está cerrado. = Ja, aber jetzt ist er geschlossen.
++ ¿Y mañana? ¿A qué hora está abierto? = Und morgen? Um wie viel Uhr ist er geöffnet?
+- ¿Y mañana? ¿Qué hora es? = Und morgen? Wie spät ist es? | So fragst du, wie spät es gerade ist. „Um wie viel Uhr“ heißt „a qué hora“.
+- ¿Y mañana? ¿A qué hora es abierto? = (falsch) Und morgen? Um wie viel Uhr ist er geöffnet? | „Offen“ ist ein Zustand, also „está abierto“.
+N De nueve a dos. Por la noche estoy yo aquí. = Von neun bis zwei. Nachts bin ich hier.
++ ¿Tú y quién_más? = Du und wer noch?
+- ¿Cuánto dinero hay en el banco? = Wie viel Geld ist in der Bank? | Noch auffälliger geht es kaum.
+- Buenas_noches. = Gute Nacht. | Noch nicht gehen! Find erst heraus, ob er allein ist.
+N Yo y mi café. = Ich und mein Kaffee.
++ ¿Y hay una plaza detrás_del banco? = Und gibt es hinter der Bank einen Platz?
+- ¿Y está una plaza detrás_del banco? = (falsch) Und ist hinter der Bank einen Platz? | Mit „una“ fragst du nach etwas Unbekanntem, also „hay“.
+- ¿Y hay una plaza delante_del banco? = Und gibt es vor der Bank einen Platz? | Da steht ihr gerade. Dich interessiert die Rückseite.
+N No, hay una calle y una puerta. = Nein, da sind eine Straße und eine Tür.
++ Muchas gracias. ¡Hasta_luego! = Vielen Dank. Bis bald!
+- ¿Y la puerta está abierta? = Und ist die Tür offen? | Jetzt wird es verdächtig. Verabschiede dich lieber.
+- De_nada. ¡Hasta_luego! = Gern geschehen. Bis bald! | Hier bedankst du dich: „gracias“.
+N ¡Hasta_luego, amigo! = Bis bald, mein Freund!
+
+@raub r3 | e1u10 | Bruno am falschen Ort | 🏖️ | Bruno
+I Bruno, ein Dachs, fährt den Fluchtwagen. Er sollte längst in Madrid sein. Jetzt ruft er an, und im Hintergrund rauscht das Meer. Um fünf geht ein Zug, der um sieben in Madrid ist.
+Z Find heraus, wo Bruno steckt
+Z Erklär ihm, wie er nach Madrid kommt
+Z Mach einen Treffpunkt aus
+R Bruno lag in Valencia am Strand statt im Auto zu sitzen. Du hast ihm die Fahrkarte bezahlt, und jetzt ist das Team komplett.
+P problema
+P tienes_que | du musst
+P adónde | wohin
+N ¿Alex? Soy Bruno. Tengo un problema. = Alex? Hier ist Bruno. Ich habe ein Problem.
++ ¿Dónde estás? = Wo bist du?
+- ¿Dónde eres? = (falsch) Wo bist du? | Wo jemand ist, fragt man mit „estar“.
+- ¿De_dónde eres? = Woher kommst du? | Du willst wissen, wo er gerade steckt.
+N Estoy en Valencia, en la playa. Hace mucho sol. = Ich bin in Valencia, am Strand. Die Sonne scheint.
++ ¡Pero hoy tienes_que estar en Madrid! = Aber du musst heute in Madrid sein!
+- ¡Qué bien! Yo también voy a la playa. = Wie schön! Ich gehe auch an den Strand. | Und wer fährt dann den Fluchtwagen?
+- ¡Pero hoy tengo_que estar en Madrid! = Aber ich muss heute in Madrid sein! | Du bist schon da. Bruno muss kommen: „tienes que“.
+N Sí, sí. ¿A qué hora sale el tren? = Ja, ja. Um wie viel Uhr fährt der Zug?
++ Sale a las cinco y llega a las siete. = Er fährt um fünf und kommt um sieben an.
+- Salgo a las cinco y llego a las siete. = Ich fahre um fünf und komme um sieben an. | Es geht um den Zug: „sale“ und „llega“.
+- Son las cinco. = Es ist fünf Uhr. | So sagst du, wie spät es ist. Für „um fünf“ brauchst du „a las cinco“.
+N No tengo dinero para el billete. = Ich habe kein Geld für die Fahrkarte.
++ Yo puedo pagar el billete. = Ich kann die Fahrkarte bezahlen.
+- Yo puede pagar el billete. = (falsch) Ich kann die Fahrkarte bezahlen. | Von dir selbst sagst du „puedo“.
+- Puedes robar un tren. = Du kannst einen Zug stehlen. | Ein Raub nach dem anderen!
+N ¡Gracias! ¿Y adónde voy después? = Danke! Und wohin gehe ich danach?
++ Al café, al_lado_de la estación. = Ins Café neben dem Bahnhof.
+- En el café, al_lado_de la estación. = (falsch) Im Café neben dem Bahnhof. | Auf „wohin“ antwortest du mit „a“: „al café“.
+- A la playa. = An den Strand. | Da ist er doch schon, das ist ja das Problem.
+N ¡Perfecto! Cojo la maleta y voy. = Perfekt! Ich nehme den Koffer und komme.
+
+@raub r4 | e2u1 | Zwei Gesichter | 👀 | Triana
+I Du hast die Bank tagelang beobachtet. Ramón, der Wachmann, ist groß, dunkelhaarig und immer müde. Don Baltasar, der Chef, ist ein dürrer Geier mit kleinen Augen und nie zufrieden. Triana will alles wissen.
+Z Beschreib Ramón
+Z Beschreib Don Baltasar
+Z Sag, wen du schon kennst
+R Triana weiß jetzt, mit wem ihr es zu tun habt: Ramón ist nett und müde, Don Baltasar ein übellauniger Geier.
+P el vigilante | der Wachmann | vigilantes
+P jefe
+N ¿Cómo es el vigilante? = Wie ist der Wachmann?
++ Es alto y moreno. = Er ist groß und dunkelhaarig.
+- Está alto y moreno. = (falsch) Er ist groß und dunkelhaarig. | Wie jemand aussieht, sagst du mit „ser“: „es alto“.
+- Es bajo y rubio. = Er ist klein und blond. | Das wäre ein anderer Hund.
+N ¿Y es simpático? = Und ist er nett?
++ Sí, pero siempre está cansado. = Ja, aber er ist immer müde.
+- Sí, pero siempre es cansado. = (falsch) Ja, aber er ist immer müde. | Müde zu sein ist ein Zustand: „está cansado“.
+- Sí, es mi novio. = Ja, er ist mein Freund. | Ganz sicher nicht. Bleib bei den Fakten.
+N Muy bien. ¿Y el jefe? = Sehr gut. Und der Chef?
++ Es muy delgado y tiene los ojos pequeños. = Er ist sehr dünn und hat kleine Augen.
+- Es muy delgado y tiene los ojos pequeñas. = (falsch) Er ist sehr dünn und hat kleine Augen. | „el ojo“ ist männlich, also „pequeños“.
+- Es un chico joven y divertido. = Er ist ein junger, lustiger Kerl. | Don Baltasar hat zuletzt als Küken gelacht.
+N ¿Y está contento con su dinero? = Und ist er mit seinem Geld zufrieden?
++ No, nunca está contento. = Nein, er ist nie zufrieden.
+- No, nunca estoy contento. = Nein, ich bin nie zufrieden. | Es geht um Don Baltasar, nicht um dich: „está“.
+- Sí, es muy feliz. = Ja, er ist sehr glücklich. | Dafür hast du ihn zu lange beobachtet.
+N ¿Conoces a gente en el banco? = Kennst du Leute in der Bank?
++ Sí, conozco a Ramón. = Ja, ich kenne Ramón.
+- Sí, conozco Ramón. = (falsch) Ja, ich kenne Ramón. | Bei Personen steht nach „conocer“ ein „a“.
+- Sí, conoce a Ramón. = Ja, er kennt Ramón. | Von dir selbst sagst du „conozco“.
+N ¡Qué inteligente eres, Alex! = Wie klug du bist, Alex!
+X Ramón | Ramón (Name)
+X quiénes | wer (mehrere Personen)
+
+@raub r5 | e2u4 | Vier Verkleidungen | 🎭 | Pilar
+I Pilar, eine Elster, bekommt jedes Schloss auf. Heute kauft sie mit dir Kleidung für den Coup. Ihr braucht etwas Schwarzes und Unauffälliges, Bruno hat Schuhgröße 46. Leider liebt Pilar alles, was glitzert.
+Z Such unauffällige Kleidung aus
+Z Denk an Brunos Größe
+Z Halt Pilar vom Glitzer ab
+R Schwarze Kleidung, Masken und Handschuhe liegen bereit. Das Diamantenkleid hängt noch im Laden, Pilar trauert.
+P la máscara | die Maske | máscaras
+P el guante | der Handschuh | guantes
+P cuarenta_y_seis | sechsundvierzig
+N ¡Un vestido amarillo para Triana! ¡Qué bonito! = Ein gelbes Kleid für Triana! Wie schön!
++ No, Pilar. Necesitamos ropa negra. = Nein, Pilar. Wir brauchen schwarze Kleidung.
+- No, Pilar. Necesitamos ropa negro. = (falsch) Nein, Pilar. Wir brauchen schwarze Kleidung. | „la ropa“ ist weiblich, also „negra“.
+- ¡Sí! Lo compramos. = Ja! Wir kaufen es. | Damit sieht man Triana noch vom Mond aus.
+N Bueno. ¿Y estos zapatos rojos? Son muy altos. = Na gut. Und diese roten Schuhe? Sie sind sehr hoch.
++ Son bonitos, pero Triana necesita zapatos bajos. = Sie sind schön, aber Triana braucht flache Schuhe.
+- Son bonitas, pero Triana necesita zapatos bajos. = (falsch) Sie sind schön, aber Triana braucht flache Schuhe. | „los zapatos“ sind männlich, also „bonitos“.
+- Sí, Triana puede llevar los zapatos rojos. = Ja, Triana kann die roten Schuhe tragen. | Auf der Flucht bricht sie sich damit das Bein.
+N ¿Y qué talla tiene Bruno? = Und welche Größe hat Bruno?
++ Tiene la cuarenta_y_seis. = Er hat Größe 46.
+- Tiene cuarenta_y_seis años. = Er ist 46 Jahre alt. | Gefragt ist die Größe, nicht das Alter.
+- Tengo la cuarenta_y_seis. = Ich habe Größe 46. | Es geht um Bruno, also „tiene“.
+N Aquí hay máscaras negras. ¿Las compramos? = Hier gibt es schwarze Masken. Kaufen wir sie?
++ Sí, las compramos. Y los guantes también. = Ja, wir kaufen sie. Und die Handschuhe auch.
+- Sí, los compramos. Y los guantes también. = (falsch) Ja, wir kaufen sie. Und die Handschuhe auch. | „las máscaras“ werden durch „las“ ersetzt.
+- No, tengo unas gafas. = Nein, ich habe eine Brille. | Eine Brille allein macht noch keine Verkleidung.
+N ¡Mira! ¡Un vestido con diamantes! Me lo llevo. = Schau! Ein Kleid mit Diamanten! Das nehme ich.
++ No, Pilar. Es muy caro. = Nein, Pilar. Es ist sehr teuer.
+- No, Pilar. Es muy cara. = (falsch) Nein, Pilar. Es ist sehr teuer. | „el vestido“ ist männlich, also „caro“.
+- Sí, lo llevas en el banco. = Ja, das trägst du in der Bank. | Dann braucht Ramón nicht einmal eine Lampe.
+N ¡Qué triste estoy! ¿Y esas gafas rojas? = Bin ich traurig! Und die rote Brille da?
+
+@raub r6 | e2u8 | Zimmer mit Aussicht | 🏨 | Rezeption
+I Vom Hotel gegenüber sieht man direkt in die Bank. Du brauchst für drei Nächte ein Zimmer zur Straße. Offiziell machst du Urlaub und bist gestern aus Deutschland angekommen.
+Z Nimm ein Zimmer zur Straße
+Z Bleib bei deiner Geschichte
+Z Find heraus, wie schnell die Polizei kommt
+R Im Hotel hast du erfahren, was passiert, wenn der Alarm der Bank losgeht: Die Polizei braucht eine halbe Stunde.
+P la alarma | der Alarm | alarmas
+P sonar | klingeln; ertönen | suena sonó soné
+P la policía | die Polizei
+N Buenas_tardes. ¿Tiene una reserva? = Guten Tag. Haben Sie eine Reservierung?
++ No, pero quiero una habitación con vistas a la calle. = Nein, aber ich möchte ein Zimmer zur Straße.
+- No, pero ayer reservé una habitación. = Nein, aber ich habe gestern ein Zimmer reserviert. | Dann hättest du ja eine Reservierung.
+- No, pero quiero ver el banco por la noche. = Nein, aber ich möchte nachts die Bank sehen. | Das merkt sich die Rezeption, bis die Polizei fragt.
+N ¿Está de vacaciones? = Sind Sie im Urlaub?
++ Sí, llegué ayer de Alemania. = Ja, ich bin gestern aus Deutschland angekommen.
+- Sí, llego ayer de Alemania. = (falsch) Ja, ich komme gestern aus Deutschland an. | Gestern ist vorbei: „llegué“.
+- No, trabajo por la noche. = Nein, ich arbeite nachts. | Stimmt genau genommen. Bleib trotzdem beim Urlaub.
+N Tengo una habitación, pero ayer sonó la alarma del banco. = Ich habe ein Zimmer, aber gestern ging der Alarm der Bank los.
++ ¿A qué hora sonó? = Um wie viel Uhr ging er los?
+- ¿A qué hora suena mañana? = Um wie viel Uhr geht er morgen los? | Das wisst hoffentlich nur ihr.
+- ¿A qué hora soné? = Um wie viel Uhr habe ich geklingelt? | „soné“ ist die Form für „ich“. Beim Alarm heißt es „sonó“.
+N A las tres de la noche. ¡Pero solo fue{ser} un gato! = Um drei Uhr nachts. Aber es war nur eine Katze!
++ ¿Y llegó la policía? = Und ist die Polizei gekommen?
+- ¿Y llegué la policía? = (falsch) Und bin die Polizei gekommen? | „La policía“ ist „sie“, also „llegó“.
+- ¿Y el gato reservó una habitación? = Und hat die Katze ein Zimmer reserviert? | Wäre möglich. Wichtiger ist die Polizei.
+N Sí, después de media hora. La habitación cuesta cien euros. = Ja, nach einer halben Stunde. Das Zimmer kostet hundert Euro.
++ Muy bien. Me quedo tres noches. = Sehr gut. Ich bleibe drei Nächte.
+- Muy bien. Me quedé tres noches. = Sehr gut. Ich bin drei Nächte geblieben. | Du bleibst erst noch: „me quedo“.
+- Entonces no la quiero. = Dann möchte ich es nicht. | Die beste Aussicht der Stadt! Triana wäre entsetzt.
+N Aquí tiene la llave. ¡Felices vacaciones! = Hier ist der Schlüssel. Schönen Urlaub!
+P solo
+
+@raub r7 | e3u2 | Der alte Plan | 🗺️ | Triana
+I Triana breitet einen vergilbten Plan aus. Wo heute der Banco Dorado steht, wohnte früher ihre Großmutter. Und Amparo kannte einen Weg in den Keller, den sonst niemand kennt.
+Z Lies den Plan
+Z Find den Weg zum Tresor
+Z Überleg dir, was ihr mit Ramón macht
+R Hinter dem alten Schrank führt eine geheime Treppe in den Keller, genau zum Tresor. Einzige Bedingung: kein Lärm.
+P la caja_fuerte | der Tresor | cajas_fuertes
+P el sótano | der Keller | sótanos
+P eso_es | genau; so ist es
+N Antes, el banco era la casa de mi abuela. = Früher war die Bank das Haus meiner Großmutter.
++ ¿Y dónde estaba la cocina? = Und wo war die Küche?
+- ¿Y dónde estabas la cocina? = (falsch) Und wo warst du die Küche? | Die Küche ist „sie“, also „estaba“.
+- ¿Y quién limpiaba las ventanas? = Und wer hat die Fenster geputzt? | Auch spannend, aber ihr braucht den Weg zum Tresor.
+N Al_lado_del salón. Ahora la caja_fuerte está debajo_de la cocina, en el sótano. = Neben dem Wohnzimmer. Jetzt steht der Tresor unter der Küche, im Keller.
++ ¿Y hay una escalera? = Und gibt es eine Treppe?
+- ¿Y está una escalera? = (falsch) Und ist eine Treppe? | Mit „una“ fragst du nach etwas Unbekanntem, also „hay“.
+- ¿Y subimos al sótano en ascensor? = Und fahren wir mit dem Aufzug hoch in den Keller? | In den Keller geht es hinunter: „bajar“.
+N Sí, detrás_del armario. Don Baltasar no la conoce. = Ja, hinter dem Schrank. Don Baltasar kennt sie nicht.
++ ¡Muy bien! ¿Y qué hacemos con Ramón? = Sehr gut! Und was machen wir mit Ramón?
+- ¡Muy bien! Entonces está encima_del armario. = Sehr gut! Dann ist sie auf dem Schrank. | Dahinter: „detrás del armario“.
+- ¡Muy bien! Compramos un armario nuevo. = Sehr gut! Wir kaufen einen neuen Schrank. | Ihr wollt einbrechen, nicht einziehen.
+N Por la noche siempre duerme en el sofá. = Nachts schläft er immer auf dem Sofa.
++ Entonces no podemos hacer ruido. = Dann dürfen wir keinen Lärm machen.
+- Entonces ponemos la lavadora. = Dann machen wir die Waschmaschine an. | Beim Schleudern wacht sogar Ramón auf.
+- Entonces duermo en el suelo. = Dann schlafe ich auf dem Boden. | Du hast in dieser Nacht andere Pläne.
+N Eso_es: sin luz y sin zapatos. = Genau: ohne Licht und ohne Schuhe.
+X don | Herr (vor dem Vornamen)
+
+@raub r8 | e3u6 | Der erste Arbeitstag | 💼 | Don Baltasar
+I Du hast dich als neue Aushilfe in die Bank geschmuggelt. Ausgerechnet Don Baltasar empfängt dich persönlich. Du bist zu spät, weil du den Bus verpasst hast. In deinem Lebenslauf stehen zwei Jahre in einer Bank in Toledo.
+Z Entschuldige dich
+Z Bleib bei deinem Lebenslauf
+Z Find heraus, wann er zum Tresor geht
+R Einen Tag lang warst du Don Baltasars Aushilfe. Jeden Tag um elf geht er allein zum Tresor, nachts nie.
+P revisar | überprüfen | reviso revisa
+P el código | der Code | códigos
+P tiene_que | Sie müssen; er, sie muss
+P llegar_lejos | es weit bringen
+N Llega usted tarde. = Sie kommen zu spät.
++ Perdone, he perdido el autobús. = Entschuldigen Sie, ich habe den Bus verpasst.
+- Perdone, ha perdido el autobús. = Entschuldigen Sie, Sie haben den Bus verpasst. | Du selbst hast ihn verpasst: „he perdido“.
+- Perdone, estaba en el sótano. = Entschuldigen Sie, ich war im Keller. | Da hast du offiziell nichts zu suchen.
+N ¿Ha trabajado ya en un banco? = Haben Sie schon einmal in einer Bank gearbeitet?
++ Sí, trabajé dos años en un banco de Toledo. = Ja, ich habe zwei Jahre in einer Bank in Toledo gearbeitet.
+- Sí, he trabajo en un banco de Toledo. = (falsch) Ja, ich habe in einer Bank in Toledo gearbeitet. | Nach „he“ steht das Partizip: „trabajado“.
+- No, pero he robado uno. = Nein, aber ich habe eine ausgeraubt. | Ehrlichkeit ist nicht immer die beste Idee.
+N Bien. Tiene_que enviar estos correos y organizar mi horario. = Gut. Sie müssen diese Mails verschicken und meinen Zeitplan organisieren.
++ En_seguida. ¿Qué citas tiene hoy? = Sofort. Welche Termine haben Sie heute?
+- Ahora no, tengo una reunión. = Jetzt nicht, ich habe eine Besprechung. | An deinem ersten Tag? Mit wem denn?
+- En_seguida. ¿Cuál es el código? = Sofort. Wie lautet der Code? | Viel zu schnell! Taste dich langsam heran.
+N A las once reviso la caja_fuerte. Siempre voy solo. = Um elf überprüfe ich den Tresor. Ich gehe immer allein.
++ ¿Todos los días a la misma hora? = Jeden Tag um dieselbe Zeit?
+- ¿Todos los días al mismo hora? = (falsch) Jeden Tag um dieselbe Zeit? | „la hora“ ist weiblich, also „a la misma hora“.
+- ¿Puedo ir con usted? = Kann ich mitkommen? | Er geht immer allein, und jetzt mustert er dich misstrauisch.
+N Sí, todos los días. ¿Por_qué lo pregunta? = Ja, jeden Tag. Warum fragen Sie das?
++ Porque quiero organizar bien su horario. = Weil ich Ihren Zeitplan gut organisieren möchte.
+- Porque quiere organizar bien su horario. = Weil er seinen Zeitplan gut organisieren möchte. | Von dir selbst sagst du „quiero“.
+- Porque mis amigos quieren saberlo. = Weil meine Freunde es wissen wollen. | Welche Freunde? Fast hättest du alle verraten.
+N Muy bien. Usted va a llegar_lejos. = Sehr gut. Sie werden es weit bringen.
+X Toledo | Toledo (Stadt bei Madrid)
+X tengo que | (tener que) ich muss
+
+@raub r9 | e3u12 | Ein Verräter im Team? | 🤫 | Bruno
+I Auf dem Tisch in eurem Versteck liegt ein Zettel: „Ich weiß alles.“ Bruno ist außer sich. Hat jemand geredet?
+Z Beruhig Bruno
+Z Find heraus, wer den Zettel geschrieben hat
+Z Entscheide, wie es weitergeht
+R Der Zettel „Ich weiß alles“ kam nicht von einem Verräter, sondern von Oma Amparo. Dazu gab es eine warme Tortilla.
+P el traidor | der Verräter | traidores
+P la letra | die Handschrift; der Buchstabe | letras
+P aquí_detrás | hier hinten
+N Alguien ha hablado. ¡Hay un traidor! = Jemand hat geredet. Es gibt einen Verräter!
++ Tranquilo. ¿Has visto a alguien aquí? = Ganz ruhig. Hast du hier jemanden gesehen?
+- Tranquilo. ¿Has visto a ninguno aquí? = (falsch) Ganz ruhig. Hast du hier keinen gesehen? | „Jemanden“ heißt „a alguien“.
+- Sí, el traidor eres tú. = Ja, der Verräter bist du. | Ohne Beweise? So zerbricht das Team.
+N No, no he visto a nadie. Pero la puerta estaba abierta. = Nein, ich habe niemanden gesehen. Aber die Tür war offen.
++ ¿Y había algo_más en la mesa? = Und lag noch etwas auf dem Tisch?
+- ¿Y habían algo_más en la mesa? = (falsch) Und lag noch etwas auf dem Tisch? | „Es gab“ ist immer Einzahl: „había“.
+- Entonces cierra la puerta. = Dann mach die Tür zu. | Gute Idee, erklärt aber den Zettel nicht.
+N Sí, una tortilla. Todavía está caliente. = Ja, eine Tortilla. Sie ist noch warm.
++ Un traidor no cocina para nosotros. = Ein Verräter kocht nicht für uns.
+- Entonces la tortilla es el traidor. = Dann ist die Tortilla der Verräter. | Sie schweigt verdächtig, aber nein.
+- Un traidor no cocinan para nosotros. = (falsch) Ein Verräter kochen nicht für uns. | „un traidor“ ist einer, also „cocina“.
+N Es verdad. Además, la letra es muy antigua. = Stimmt. Außerdem ist die Handschrift sehr altmodisch.
++ Creo que la nota es de la abuela Amparo. = Ich glaube, der Zettel ist von Oma Amparo.
+- Creo que nadie ha escrito la nota. = Ich glaube, niemand hat den Zettel geschrieben. | Von allein schreibt sich kein Zettel.
+- Creo que la nota es de Don Baltasar. = Ich glaube, der Zettel ist von Don Baltasar. | Der bringt niemandem Tortilla.
+N ¿La abuela? ¿Y qué hacemos ahora? = Die Oma? Und was machen wir jetzt?
++ Primero comeremos y después hablaremos con ella. = Zuerst essen wir, und danach reden wir mit ihr.
+- Primero comimos y después hablamos con ella. = Zuerst haben wir gegessen, und danach haben wir mit ihr geredet. | Das kommt erst noch: „comeremos“ und „hablaremos“.
+- No hablaremos con nadie nunca. = Wir werden nie mit jemandem reden. | Dann erfahrt ihr nie, was sie weiß.
+N ¡Mira! Aquí_detrás dice: ¡Comed, que estáis muy delgados! = Schau! Hinten steht: Esst, ihr seid viel zu dünn!
+
+@raub r10 | e4u6 | Alarm im Keller | 🔧 | Ramón
+I Morgen Nacht ist es so weit. In Arbeitskleidung stehst du vor der Bank, angeblich ist die Alarmanlage kaputt. In Wahrheit sollst du sie abschalten, und Ramón darf dir dabei nicht zusehen.
+Z Überzeug Ramón, dass du ins Haus musst
+Z Schick ihn aus dem Keller
+Z Schalt den Alarm ab
+R Die Alarmanlage ist aus. Ramón hat dir sogar das Licht im Keller angemacht und danach auf dem Sofa gewartet.
+P raro
+P el cable | das Kabel | cables
+P el atraco | der Überfall | atracos
+P peligro
+N Un momento. ¿Quién es usted? = Einen Moment. Wer sind Sie?
++ Vengo de la empresa. La alarma se ha estropeado. = Ich komme von der Firma. Die Alarmanlage ist kaputtgegangen.
+- Vengo a preparar un atraco. = Ich komme, um einen Überfall vorzubereiten. | Das glaubt er dir womöglich sogar.
+- Vengo de la empresa. La alarma ha estropeado. = (falsch) Ich komme von der Firma. Die Alarmanlage hat kaputtgemacht. | „Kaputtgehen“ heißt „estropearse“, also „se ha estropeado“.
+N Qué raro. Nadie me ha dicho nada. = Seltsam. Mir hat niemand etwas gesagt.
++ Quizás el jefe lo ha olvidado. = Vielleicht hat der Chef es vergessen.
+- Quizás el jefe lo ha olvidada. = (falsch) Vielleicht hat der Chef es vergessen. | Nach „haber“ bleibt das Partizip immer gleich: „olvidado“.
+- Es que es un secreto. = Das ist eben ein Geheimnis. | Jetzt wird er erst recht neugierig.
+N Siempre olvida lo más importante. ¿Qué necesita? = Er vergisst immer das Wichtigste. Was brauchen Sie?
++ Necesito que encienda la luz del sótano. = Sie müssten bitte das Licht im Keller einschalten.
+- Necesito que enciende la luz del sótano. = (falsch) Sie müssten bitte das Licht im Keller einschalten. | Nach „necesito que“ steht der Subjuntivo: „encienda“.
+- Necesito que me dé el diamante. = Sie müssten mir bitte den Diamanten geben. | Einen Versuch war es wert. Aber nein.
+* Im Keller hängen Dutzende Kabel. Ramón schaut dir über die Schulter.
+N ¡Cuántos cables! ¿Puedo quedarme aquí? = So viele Kabel! Kann ich hierbleiben?
++ Es mejor que espere fuera. Hay peligro. = Es ist besser, wenn Sie draußen warten. Es ist gefährlich.
+- Es mejor que espera fuera. Hay peligro. = (falsch) Es ist besser, wenn Sie draußen warten. Es ist gefährlich. | Nach „es mejor que“ steht der Subjuntivo: „espere“.
+- Claro, quédese{quedarse} conmigo. = Klar, bleiben Sie bei mir. | Dann sieht er, wie du alles abschaltest.
+N ¡Qué miedo! Si me necesita, estaré en el sofá. = Unheimlich! Wenn Sie mich brauchen, bin ich auf dem Sofa.
++ Muy bien. Terminaré en cinco minutos. = Sehr gut. Ich bin in fünf Minuten fertig.
+- Muy bien. Terminé en cinco minutos. = Sehr gut. Ich war in fünf Minuten fertig. | Du fängst gerade erst an: „terminaré“.
+- Muy bien. Mañana venimos todos. = Sehr gut. Morgen kommen wir alle. | Verrat ihm doch gleich die Uhrzeit!
+* Klick. Alle Lämpchen gehen aus.
+N ¡Qué silencio! Así duermo mejor. = Wie still es ist! So schlafe ich besser.
+
+@raub r11 | e4u13 | Der große Coup | 💎 | Triana
+I Drei Uhr nachts. Masken auf, Schuhe aus. Triana, Pilar und du steht im Keller vor dem Tresor, Bruno wartet im Auto. Alles läuft nach Plan. Noch.
+Z Bleib ruhig
+Z Zieh Ramón auf eure Seite
+Z Entscheide, was ihr mitnehmt
+R Der Überfall! Ramón hat die Seiten gewechselt. Der Diamant im Tresor war aus Glas, aber daneben lagen die Papiere aller Häuser aus Trianas Dorf.
+P manos_arriba | Hände hoch!
+P me_debe | er, sie schuldet mir
+P pues | dann; na ja
+N La alarma está apagada. ¿Cuál es el siguiente paso? = Der Alarm ist aus. Was ist der nächste Schritt?
++ Quiero que Pilar abra la caja_fuerte. = Ich möchte, dass Pilar den Tresor öffnet.
+- Quiero que Pilar abre la caja_fuerte. = (falsch) Ich möchte, dass Pilar den Tresor öffnet. | Nach „quiero que“ steht der Subjuntivo: „abra“.
+- Quiero que Pilar llame a la policía. = Ich möchte, dass Pilar die Polizei ruft. | Das wäre der kürzeste Raub aller Zeiten.
+* Plötzlich geht das Licht an. Ramón steht in Pantoffeln vor euch.
+W Ramón
+N ¿Qué pasa aquí? ¿Quiénes sois? = Was ist hier los? Wer seid ihr?
++ ¡Manos_arriba! ¡Esto es un atraco! = Hände hoch! Das ist ein Überfall!
+- ¡Manos_arriba! ¡Esta es un atraco! = (falsch) Hände hoch! Diese ist ein Überfall! | „el atraco“ ist männlich, und „das hier“ heißt „esto“.
+- ¡Felicidades! ¡Esto es una fiesta! = Herzlichen Glückwunsch! Das ist eine Party! | Mit Masken vor dem Tresor? Nicht einmal Ramón fällt darauf herein.
+N ¡Tranquilos! Yo solo trabajo aquí. = Ganz ruhig! Ich arbeite hier nur.
++ No queremos que tengas miedo. El diamante es de la abuela de Triana. = Wir möchten nicht, dass du Angst hast. Der Diamant gehört Trianas Großmutter.
+- No queremos que tienes miedo. El diamante es de la abuela de Triana. = (falsch) Wir möchten nicht, dass du Angst hast. Der Diamant gehört Trianas Großmutter. | Nach „no queremos que“ steht der Subjuntivo: „tengas“.
+- Pues busca otro trabajo. = Dann such dir eine andere Arbeit. | Hat er vor, aber so gewinnst du ihn nicht für euch.
+N ¿De verdad? A mí Don Baltasar me_debe seis meses de sueldo. = Wirklich? Mir schuldet Don Baltasar sechs Monatsgehälter.
++ Si nos ayudas, conseguirás tu dinero. = Wenn du uns hilfst, bekommst du dein Geld.
+- Si nos ayudarás, conseguirás tu dinero. = (falsch) Wenn du uns hilfst, bekommst du dein Geld. | Nach „si“ steht nie das Futur: „si nos ayudas“.
+- Seis meses no son nada. = Sechs Monate sind doch gar nichts. | Er hat einen Schlüsselbund und schlechte Laune. Vorsicht!
+* Ramón flüstert Pilar den Code zu. Klack!
+W Triana
+N ¡Por_fin! Pero este diamante es de vidrio. ¡Es falso! = Endlich! Aber dieser Diamant ist aus Glas. Er ist falsch!
++ ¡Mira estos documentos! Don Baltasar ha robado las casas de tu pueblo. = Schau dir diese Dokumente an! Don Baltasar hat die Häuser deines Dorfes gestohlen.
+- ¡Mira este documentos! Don Baltasar ha robado las casas de tu pueblo. = (falsch) Schau dir dieser Dokumente an! Don Baltasar hat die Häuser deines Dorfes gestohlen. | „documentos“ ist Mehrzahl, also „estos“.
+- No importa, el vidrio también es bonito. = Macht nichts, Glas ist auch schön. | Dafür seid ihr nicht barfuß durch den Keller geschlichen.
+N ¡Nos lo llevamos todo! ¡Corred! = Wir nehmen alles mit! Lauft!
+
+@raub r12 | e4u16 | Das Auge des Luchses | 🫒 | Abuela Amparo
+I Das Dorf feiert: Die Häuser gehören wieder allen, Ramón hat sein Gehalt, und Don Baltasar sitzt vor dem Richter. Nur der echte Diamant fehlt. Oma Amparo hat gekocht und lächelt verdächtig.
+Z Erzähl vom Coup
+Z Find den echten Diamanten
+Z Entscheide, was mit ihm passiert
+R Der echte Diamant lag die ganze Zeit bei Oma Amparo im Olivenglas. Jetzt funkelt er im Dorfmuseum, und Triana hat schon den nächsten Plan.
+P verdadero | echt; wahr | verdadera
+P con_cuidado | vorsichtig
+P ilusionado | voller Vorfreude | ilusionados
+P tuyo | deins; dir gehörend
+P por_cierto | übrigens
+N Quiero saberlo todo. ¿Qué pasó en el banco? = Ich will alles wissen. Was ist in der Bank passiert?
++ Abrimos la caja_fuerte, pero el diamante era falso. = Wir haben den Tresor geöffnet, aber der Diamant war falsch.
+- Abríamos la caja_fuerte, pero el diamante fue{ser} falso. = (falsch) Wir öffneten immer den Tresor, aber der Diamant war falsch. | Das Öffnen war einmalig („abrimos“), das Falschsein ein Zustand („era“).
+- No pasó nada. Dormimos muy bien. = Nichts ist passiert. Wir haben sehr gut geschlafen. | Oma Amparo weiß alles. Versuch es gar nicht erst.
+N ¡Claro que era falso! Lo cambié hace cincuenta años. = Natürlich war er falsch! Ich habe ihn vor fünfzig Jahren ausgetauscht.
++ ¿Y por_qué no nos lo dijiste antes? = Und warum hast du uns das nicht früher gesagt?
+- ¿Y por_qué no nos lo digas antes? = (falsch) Und warum hast du uns das nicht früher gesagt? | Es ist vorbei und eine Tatsache: „dijiste“.
+- Hace cincuenta años yo era muy joven. = Vor fünfzig Jahren war ich sehr jung. | So alt bist du gar nicht. Frag lieber, warum sie geschwiegen hat.
+N Porque estabais muy ilusionados. Y el pueblo necesitaba esos documentos. = Weil ihr so voller Vorfreude wart. Und das Dorf brauchte diese Dokumente.
++ ¿Y dónde está el diamante verdadero? = Und wo ist der echte Diamant?
+- ¿Y dónde es el diamante verdadero? = (falsch) Und wo ist der echte Diamant? | Wo etwas ist, fragst du mit „estar“.
+- Entonces ya no necesitamos el diamante. = Dann brauchen wir den Diamanten nicht mehr. | Triana fällt gleich vom Stuhl. Frag weiter!
+* Amparo stellt ein Glas Oliven auf den Tisch. Etwas darin funkelt.
+N Prueba una aceituna. Pero con_cuidado. = Probier eine Olive. Aber vorsichtig.
++ ¡Increíble! ¡Estaba entre las aceitunas! = Unglaublich! Er war zwischen den Oliven!
+- ¡Increíble! ¡Eran entre las aceitunas! = (falsch) Unglaublich! Er war zwischen den Oliven! | Ein Diamant, ein Ort: „estaba“.
+- No, gracias. Ojalá haya tarta. = Nein, danke. Hoffentlich gibt es Torte. | Schau genauer in das Glas!
+N Ahora también es tuyo. ¿Qué harías con él? = Jetzt gehört er auch dir. Was würdest du damit machen?
++ Lo pondría en el museo del pueblo, para_que todos lo vean. = Ich würde ihn ins Dorfmuseum bringen, damit ihn alle sehen.
+- Lo pondría en el museo del pueblo, para_que todos lo ven. = (falsch) Ich würde ihn ins Dorfmuseum bringen, damit ihn alle sehen. | Nach „para que“ steht der Subjuntivo: „vean“.
+- Lo guardaría en el Banco Dorado. = Ich würde ihn im Banco Dorado aufbewahren. | Da kommt man inzwischen viel zu leicht hinein.
+* Alle klatschen. Nur Triana rollt schon wieder einen Plan aus.
+W Triana
+N ¡Me encanta! Por_cierto, tengo una idea nueva. ¿Estás libre el viernes? = Großartig! Übrigens, ich habe eine neue Idee. Hast du am Freitag Zeit?

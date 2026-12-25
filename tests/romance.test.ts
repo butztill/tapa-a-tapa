@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { DATES, UNITS, getUnitIndex, type Unit } from '../src/data';
-import { itemUnlocked, nextItem, unitItems } from '../src/lib/progress';
+import { unitItems } from '../src/lib/progress';
 import { COUPLE, ENGAGED, MARRIED, STAGES, WEDDING, dateRecord, loveDistance, loveProgress, loveStage } from '../src/lib/romance';
 import { getState, type AppState } from '../src/lib/store';
 
 const done = { done: true, best: 3, count: 1, last: 1 };
 const after = (units: Unit[], extra: string[] = []): AppState => ({
   ...getState(),
-  lessons: Object.fromEntries([...units.flatMap((u) => unitItems(u).filter((it) => !['date', 'exam'].includes(it.kind)).map((it) => it.id)), ...extra].map((id) => [id, done])),
+  lessons: Object.fromEntries([...units.flatMap((u) => unitItems(u).filter((it) => it.kind !== 'exam').map((it) => it.id)), ...extra].map((id) => [id, done])),
 });
 
 describe('Carlos und Pedro', () => {
@@ -48,17 +48,5 @@ describe('Carlos und Pedro', () => {
     const nr = DATES.map((d) => getUnitIndex(d.unit) + 1);
     expect(nr).toEqual([...nr].sort((a, b) => a - b));
     for (const from of STAGES.map((s) => s.from).filter((f) => f > 2 && f <= UNITS.length + 1)) expect(nr).toContain(from - 1);
-  });
-
-  it('schlagen ein Date nach dem Einheitentest vor, sperren aber nichts', () => {
-    const at = getUnitIndex(DATES[0].unit);
-    const unit = UNITS[at];
-    const date = unitItems(unit).find((it) => it.kind === 'date')!;
-    expect(itemUnlocked(after(UNITS.slice(0, at)), unit, date)).toBe(false);
-    const s = after(UNITS.slice(0, at + 1));
-    expect(itemUnlocked(s, unit, date)).toBe(true);
-    expect(nextItem(s)?.item.id).toBe(date.id);
-    expect(nextItem(after(UNITS.slice(0, at + 1), [date.id]))?.unit.id).toBe(UNITS[at + 1].id);
-    expect(itemUnlocked(s, UNITS[at + 1], unitItems(UNITS[at + 1])[0])).toBe(true);
   });
 });
