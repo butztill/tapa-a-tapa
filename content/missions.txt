@@ -593,3 +593,33 @@ N ¡Sí! ¡Claro que quiero! = Ja! Natürlich will ich!
 - Ojalá somos siempre muy felices. = (falsch) Hoffentlich sind wir immer sehr glücklich. | Nach „ojalá“ steht der Subjuntivo: „seamos“.
 - Ojalá llueva mañana. = Hoffentlich regnet es morgen. | Das wünscht sich gerade wirklich niemand.
 N Te quiero, Carlos. ¡Camarero, un vino para los dos! = Ich liebe dich, Carlos. Kellner, einen Wein für uns beide!
+
+@date d9 | e4u16 | Die Hochzeit | 🎂 | Pedro
+I Heute heiraten Carlos und Pedro, natürlich in der Bar, in der alles begann. Alle Freunde sind da. Nur Carlos’ Stimme zittert ein bisschen. Flüster ihm noch einmal zu, was er sagen soll.
+Z Beruhige Pedro
+Z Gib Pedro das Jawort
+Z Bedank dich bei den Gästen
+N ¿Estás listo? Yo estoy muy nervioso. = Bist du bereit? Ich bin sehr nervös.
++ Tranquilo, estoy contigo. = Ganz ruhig, ich bin bei dir.
+- Tranquilo, soy contigo. = (falsch) Ganz ruhig, ich bin bei dir. | Wo oder bei wem man ist, sagt man mit „estar“.
+- Yo no conozco a nadie aquí. = Ich kenne hier niemanden. | Das sind doch eure Freunde und Familien!
+* Die Gitarren setzen ein, und alle stehen auf.
+N Carlos, desde que te conozco, soy más feliz. = Carlos, seit ich dich kenne, bin ich glücklicher.
++ Te prometo que siempre estaré contigo. = Ich verspreche dir, dass ich immer bei dir sein werde.
+- Te prometo que siempre estuve contigo. = Ich verspreche dir, dass ich immer bei dir war. | Ein Eheversprechen gilt für die Zukunft: „estaré“.
+- Te prometo que siempre estaré cansado. = Ich verspreche dir, dass ich immer müde sein werde. | Vielleicht ehrlich, aber kein schönes Eheversprechen.
+N Y ahora dime: ¿quieres ser mi marido? = Und jetzt sag mir: Willst du mein Mann sein?
++ Sí, quiero. = Ja, ich will.
+- Sí, quieres. = Ja, du willst. | Es geht um Carlos’ eigenes Jawort: „quiero“.
+- No lo sé todavía. = Ich weiß es noch nicht. | Nach dem ganzen Kurs? Natürlich weiß er es!
+* Pedro steckt Carlos den Ring an. Sie küssen sich, und die ganze Bar jubelt.
+N ¡Por_fin estamos casados! = Endlich sind wir verheiratet!
++ Ojalá este día no termine nunca. = Hoffentlich endet dieser Tag nie.
+- Ojalá este día no termina nunca. = (falsch) Hoffentlich endet dieser Tag nie. | Nach „ojalá“ steht der Subjuntivo: „termine“.
+- Por_fin ha terminado. = Endlich ist es vorbei. | Das Fest fängt doch gerade erst an!
+N Los invitados quieren que digas algo. = Die Gäste möchten, dass du etwas sagst.
++ Gracias a todos por estar aquí con nosotros. = Danke euch allen, dass ihr hier bei uns seid.
+- Gracias a todos para estar aquí con nosotros. = (falsch) Danke euch allen, dass ihr hier bei uns seid. | „Danke für“ heißt „gracias por“.
+- Ya podéis volver a casa. = Ihr könnt jetzt nach Hause gehen. | Und wer isst dann die ganzen Tapas?
+* Alle rufen: „¡Vivan los novios!“
+N Te quiero, marido mío. ¿Bailamos? = Ich liebe dich, mein Mann. Tanzen wir?

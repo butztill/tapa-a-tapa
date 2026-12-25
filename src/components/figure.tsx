@@ -66,3 +66,26 @@ export function Arm({ coat, s, e, h, turn, hand = 'back', flex = false }: { coat
     </g>
   );
 }
+
+/** Fliege für die Hochzeit */
+export function BowTie({ x, y, color, dark }: { x: number; y: number; color: string; dark: string }) {
+  return (
+    <g transform={`translate(${x} ${y})`} fill={color} stroke={dark} strokeWidth="2.5" strokeLinejoin="round">
+      <path d="M0 0 L-31 -15 Q-37 0 -31 15Z M0 0 L31 -15 Q37 0 31 15Z" />
+      <rect x="-8" y="-9" width="16" height="18" rx="6" />
+    </g>
+  );
+}
+
+/** Blume am Revers */
+export function Boutonniere({ x, y, color }: { x: number; y: number; color: string }) {
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <path d="M0 4 Q-4 16 -2 26 M0 8 Q12 8 14 18 Q4 20 0 8Z" fill="#5f8f39" stroke="#5f8f39" strokeWidth="3" strokeLinecap="round" />
+      {[0, 72, 144, 216, 288].map((a) => (
+        <circle key={a} transform={`rotate(${a})`} cy="-7" r="6.5" fill={color} stroke="rgba(40,25,5,.2)" strokeWidth="1" />
+      ))}
+      <circle r="4.5" fill="#e8a317" />
+    </g>
+  );
+}

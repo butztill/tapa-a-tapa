@@ -1,4 +1,4 @@
-import { COUPLE, ENGAGED, HOLDING, MET, loveDistance, loveStage } from '../lib/romance';
+import { COUPLE, ENGAGED, HOLDING, MARRIED, MET, loveDistance, loveStage } from '../lib/romance';
 import { CarlosFigure } from './Carlos';
 import { CoupleFigure, Heart, PedroFigure } from './Pedro';
 
@@ -13,6 +13,36 @@ function Tile({ x, y, turn }: { x: number; y: number; turn: number }) {
       <path d="M120 120V84C112 88 108 94 106 106C94 108 88 112 84 120Z" fill="var(--az-sun)" />
       <circle cx="104" cy="22" r="7" fill="var(--az-terra)" />
       <circle cx="22" cy="104" r="7" fill="var(--az-terra)" />
+    </g>
+  );
+}
+
+/** Blumenbogen über den Kacheln, dazu Konfetti */
+function FlowerArch() {
+  const n = 17;
+  return (
+    <g>
+      <path d="M44 290 V120 C44 -26 328 -26 328 120 V290" fill="none" stroke="#5f8f39" strokeWidth="9" strokeLinecap="round" />
+      {Array.from({ length: n }, (_, i) => {
+        // gleichmäßig über linken Pfosten, Bogen und rechten Pfosten verteilt
+        const t = i / (n - 1);
+        const [x, y] = t < 0.25 ? [44, 280 - t * 640] : t > 0.75 ? [328, 280 - (1 - t) * 640] : [186 - 142 * Math.cos((t - 0.25) * 2 * Math.PI), 120 - 110 * Math.sin((t - 0.25) * 2 * Math.PI)];
+        const color = ['#c8321f', '#fffdf8', '#e8a317'][i % 3];
+        return (
+          <g key={i} transform={`translate(${x} ${y}) rotate(${i * 40})`}>
+            <path d="M0 0 Q14 -14 24 0 Q14 10 0 0Z M0 0 Q-14 14 -24 0 Q-14 -10 0 0Z" fill="#6fa344" />
+            {[0, 72, 144, 216, 288].map((a) => (
+              <circle key={a} transform={`rotate(${a})`} cy="-7" r="6" fill={color} stroke="rgba(40,25,5,.16)" strokeWidth="1" />
+            ))}
+            <circle r="4" fill={i % 3 === 2 ? '#c8321f' : '#e8a317'} />
+          </g>
+        );
+      })}
+      {[
+        [84, 66], [118, 38], [150, 72], [224, 46], [258, 64], [292, 90], [74, 118], [300, 134], [186, 32], [104, 92], [270, 106], [204, 78],
+      ].map(([x, y], i) => (
+        <rect key={x} transform={`translate(${x} ${y}) rotate(${i * 50})`} width="9" height="5" rx="1.5" fill={['#1d4e89', '#c8321f', '#e8a317', '#5f8f39'][i % 4]} />
+      ))}
     </g>
   );
 }
@@ -37,9 +67,10 @@ export function LoveScene({ love }: { love: number }) {
         <Tile x={0} y={122} turn={90} />
         <Tile x={122} y={122} turn={0} />
       </g>
+      {stage >= MARRIED && <FlowerArch />}
       <g transform={`translate(${(WIDTH - (gap + 320) * scale) / 2} ${FLOOR - 440 * scale}) scale(${scale})`}>
         {stage >= COUPLE ? (
-          <CoupleFigure engaged={stage >= ENGAGED} />
+          <CoupleFigure engaged={stage >= ENGAGED} married={stage >= MARRIED} />
         ) : (
           <>
             <g transform={`translate(${gap} -8)`}>

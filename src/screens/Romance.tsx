@@ -3,7 +3,7 @@ import { LoveScene } from '../components/LoveScene';
 import { Header, Icon } from '../components/common';
 import { DATES, getUnit } from '../data';
 import { itemUnlocked, unitItems } from '../lib/progress';
-import { COUPLE, STAGES, dateRecord, loveProgress, loveStage, stageTip } from '../lib/romance';
+import { COUPLE, ENGAGED, STAGES, WEDDING, dateRecord, loveProgress, loveStage, stageTip } from '../lib/romance';
 import { navigate } from '../lib/router';
 import { markTipSeen, useAppState } from '../lib/store';
 import { GameRow } from './Games';
@@ -17,6 +17,11 @@ export function RomanceScreen() {
     if (stage) markTipSeen(stageTip(stage));
   }, [stage]);
   const next = STAGES[stage + 1];
+  const story = !next
+    ? 'Und wenn sie nicht gestorben sind, essen sie noch heute Tapas.'
+    : stage === ENGAGED
+      ? 'Jetzt fehlt nur noch die Hochzeit.'
+      : '';
   const missing = next ? Math.max(1, Math.ceil(next.from - love - 1e-6)) : 0;
   return (
     <div className="screen">
@@ -26,9 +31,15 @@ export function RomanceScreen() {
         <h1>{STAGES[stage].title}</h1>
         <p>{STAGES[stage].text}</p>
         <p className="small muted">
-          {next ? `${stage < COUPLE ? 'Mit jeder Station im Kurs rücken die beiden ein Stück näher zusammen. ' : ''}${missing === 1 ? 'In dieser Einheit' : `Noch etwa ${missing} Einheiten, dann`} passiert wieder etwas.` : 'Und wenn sie nicht gestorben sind, essen sie noch heute Tapas.'}
+          {story || `${stage < COUPLE ? 'Mit jeder Station im Kurs rücken die beiden ein Stück näher zusammen. ' : ''}${missing === 1 ? 'In dieser Einheit' : `Noch etwa ${missing} Einheiten, dann`} passiert wieder etwas.`}
         </p>
       </div>
+
+      {stage === ENGAGED && (
+        <button className="btn btn-primary btn-block" onClick={() => navigate(`/learn/date/${WEDDING.unit}/spiele`)}>
+          Zur Hochzeit
+        </button>
+      )}
 
       <h3 className="section-title">Date-Missionen</h3>
       <p className="small muted games-note">Carlos ist schüchtern. Du flüsterst ihm auf Spanisch zu, was er sagen soll.</p>
@@ -57,7 +68,7 @@ export function RomanceScreen() {
             <span className="love-dot">{i <= stage ? '♥' : <Icon name="lock" size={12} />}</span>
             <span>
               <strong>{i <= stage ? st.title : '???'}</strong>
-              <span className="small muted block">{i <= stage ? st.text : `Nach ${st.from} Einheiten`}</span>
+              <span className="small muted block">{i <= stage ? st.text : st.need || `Nach ${st.from} Einheiten`}</span>
             </span>
           </li>
         ))}

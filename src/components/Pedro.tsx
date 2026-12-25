@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { CarlosFigure, CarlosHead, type Look } from './Carlos';
-import { Arm, Paw, SHADE, SHIRT } from './figure';
+import { Arm, BowTie, Boutonniere, Paw, SHADE, SHIRT } from './figure';
 
 /** wave = winkt, cheer = lässt die Muskeln spielen, couple = der linke Arm liegt um Carlos, rechts die Rose,
  * beside = der linke Arm hängt, hold = er reicht zu Carlos’ Hand */
@@ -13,6 +13,8 @@ interface Mood {
   blush?: boolean;
   /** hält eine Rose statt der Hand in der Hüfte (nur beside und hold) */
   rose?: boolean;
+  /** festlich: weiße Weste, Fliege und Blume */
+  wedding?: boolean;
 }
 
 const COAT = { fur: '#c9ced8', dark: '#7d8696', light: '#eef1f6', palm: '#e9c3bd', hoof: '#3a404d' };
@@ -125,7 +127,7 @@ const ARMS: Record<PedroPose, ReactNode> = {
 };
 
 /** Pedro, das andalusische Pferd: Carlos’ Freund. Selbst gezeichnet, mit Weste und Sombrero cordobés. */
-export function PedroFigure({ pose, look, blush, rose = false }: Mood) {
+export function PedroFigure({ pose, look, blush, rose = false, wedding = false }: Mood) {
   const besides = pose === 'beside' || pose === 'hold';
   const hip = pose === 'wave' || (besides && !rose);
   return (
@@ -155,9 +157,15 @@ export function PedroFigure({ pose, look, blush, rose = false }: Mood) {
       {/* Kragen */}
       <path d="M118 166 L102 186 L130 206 L134 182Z M202 166 L218 186 L190 206 L186 182Z" fill={SHIRT} stroke={SHADE} strokeWidth="2" strokeLinejoin="round" />
       {/* Weste mit goldener Borte */}
-      <path d="M103 192 L128 208 Q130 262 150 306 L114 318 C107 284 88 252 90 212Z M217 192 L192 208 Q190 262 170 306 L206 318 C213 284 232 252 230 212Z" fill={BLACK} />
+      <path d="M103 192 L128 208 Q130 262 150 306 L114 318 C107 284 88 252 90 212Z M217 192 L192 208 Q190 262 170 306 L206 318 C213 284 232 252 230 212Z" fill={wedding ? '#f3e6cd' : BLACK} />
       <path d="M128 210 Q130 262 149 303 M192 210 Q190 262 171 303" stroke={GOLD} strokeWidth="4" strokeDasharray="1 7" strokeLinecap="round" fill="none" />
-      <path d="M100 236 Q110 246 122 242 M220 236 Q210 246 198 242" stroke={BLACK_LIGHT} strokeWidth="4" strokeLinecap="round" fill="none" />
+      <path d="M100 236 Q110 246 122 242 M220 236 Q210 246 198 242" stroke={wedding ? SHADE : BLACK_LIGHT} strokeWidth="4" strokeLinecap="round" fill="none" />
+      {wedding && (
+        <>
+          <Boutonniere x={208} y={226} color="#c8321f" />
+          <BowTie x={160} y={198} color={BLUE} dark={BLUE_DARK} />
+        </>
+      )}
       {/* Schärpe */}
       <path d="M112 300 Q160 316 208 300 L209 324 Q160 339 111 324Z" fill={BLUE} />
       <path d="M112 312 Q160 328 208 312" stroke={BLUE_DARK} strokeWidth="2.5" fill="none" />
@@ -187,14 +195,16 @@ export function Heart({ x, y, k }: { x: number; y: number; k: number }) {
   return <path transform={`translate(${x} ${y}) scale(${k})`} d={HEART} fill="#c8321f" />;
 }
 
-/** Carlos und Pedro Arm in Arm, verlobt mit Ring und noch mehr Herzen */
-export function CoupleFigure({ engaged = false }: { engaged?: boolean }) {
+/** Carlos und Pedro Arm in Arm, verlobt mit Ring und mehr Herzen, verheiratet im Festanzug */
+export function CoupleFigure({ engaged = false, married = false }: { engaged?: boolean; married?: boolean }) {
   return (
     <g>
       <g transform="translate(200 -8)">
-        <PedroFigure pose="couple" />
+        <PedroFigure pose="couple" wedding={married} />
       </g>
-      <CarlosFigure pose="couple" />
+      <CarlosFigure pose="couple" wedding={married} />
+      {/* Carlos’ Ring */}
+      {married && <path d="M345 270 L347 282" stroke={GOLD} strokeWidth="5" strokeLinecap="round" />}
       {/* Pedros Hand auf Carlos’ Schulter, Carlos’ Hand an Pedros Taille */}
       <g transform="translate(238 214) rotate(-70)">
         <Paw coat={COAT} />
@@ -212,10 +222,10 @@ export function CoupleFigure({ engaged = false }: { engaged?: boolean }) {
   );
 }
 
-export function Couple({ className = '' }: { className?: string }) {
+export function Couple({ className = '', married = false }: { className?: string; married?: boolean }) {
   return (
     <svg className={`carlos couple ${className}`} viewBox="-30 -20 560 466" aria-hidden>
-      <CoupleFigure />
+      <CoupleFigure engaged={married} married={married} />
     </svg>
   );
 }

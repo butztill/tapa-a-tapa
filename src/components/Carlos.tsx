@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Arm, Paw, SHADE, SHIRT } from './figure';
+import { Arm, BowTie, Boutonniere, Paw, SHADE, SHIRT } from './figure';
 
 /** serve = mit Oliventeller, wave = winkt, cheer = lässt die Muskeln spielen, sad = tröstet, couple = Teller links, rechts der Arm um Pedro,
  * beside = Teller links, der andere Arm hängt, hold = der andere Arm reicht zu Pedros Hand */
@@ -15,6 +15,7 @@ const HORN = '#f7ead0';
 const RED = '#c8321f';
 const RED_DARK = '#962213';
 const HOOF = '#2f1e17';
+const GOLD = '#e8a317';
 const COAT = { fur: FUR, dark: FUR_DARK, light: FUR_LIGHT, palm: CREAM, hoof: HOOF };
 
 function Plate() {
@@ -45,6 +46,8 @@ interface Mood {
   pose: Pose;
   look?: Look;
   blush?: boolean;
+  /** festlich: Weste, Fliege und Blume; auf dem Teller steht die Torte (nur mit couple) */
+  wedding?: boolean;
 }
 
 function Face({ pose, look = 0, blush }: Mood) {
@@ -126,14 +129,36 @@ function Head({ pose, look, blush }: Mood) {
 }
 
 const HIP_ARM = <Arm coat={COAT} s={[91, 212]} e={[40, 254]} h={[86, 290]} turn={104} />;
-const PLATE_ARM = (
+/** Hochzeitstorte mit zwei Herzen obenauf */
+function Cake() {
+  return (
+    <g strokeLinejoin="round">
+      <ellipse cy="6" rx="49" ry="9" fill="#d9cdb8" />
+      <ellipse rx="50" ry="10" fill="#fffdf8" stroke="#1d4e89" strokeWidth="2.5" />
+      {[
+        [38, 0, 26],
+        [27, -26, 24],
+        [16, -50, 20],
+      ].map(([w, y, h]) => (
+        <g key={w}>
+          <path d={`M${-w} ${y - h} V${y - 3} Q0 ${y + 7} ${w} ${y - 3} V${y - h}Z`} fill="#fff6e6" stroke={SHADE} strokeWidth="2" />
+          <path d={`M${-w} ${y - h} Q0 ${y - h + 10} ${w} ${y - h} V${y - h + 7} Q${w * 0.5} ${y - h + 18} 0 ${y - h + 11} Q${-w * 0.5} ${y - h + 18} ${-w} ${y - h + 7}Z`} fill="#e8837a" />
+          <ellipse cy={y - h} rx={w} ry="5" fill="#fffdf8" />
+        </g>
+      ))}
+      <path d="M-6 -72 C-15 -79 -13 -87 -8.500 -87 C-7 -87 -6 -86 -6 -84 C-6 -86 -5 -87 -3.500 -87 C1 -87 3 -79 -6 -72Z M7 -71 C-2 -78 0 -86 4.500 -86 C6 -86 7 -85 7 -83 C7 -85 8 -86 9.500 -86 C14 -86 16 -78 7 -71Z" fill={RED} />
+    </g>
+  );
+}
+
+const plateArm = (plate: ReactNode) => (
   <>
     <Arm coat={COAT} s={[91, 212]} e={[38, 238]} h={[24, 176]} turn={-4} hand="open" />
-    <g transform="translate(28 144) scale(-1 1)">
-      <Plate />
-    </g>
+    <g transform="translate(28 144) scale(-1 1)">{plate}</g>
   </>
 );
+const PLATE_ARM = plateArm(<Plate />);
+const HUG_ARM = <Arm coat={COAT} s={[229, 214]} e={[284, 256]} h={[330, 272]} turn={90} />;
 const ARMS: Record<Pose, ReactNode> = {
   serve: (
     <>
@@ -159,7 +184,7 @@ const ARMS: Record<Pose, ReactNode> = {
   couple: (
     <>
       {PLATE_ARM}
-      <Arm coat={COAT} s={[229, 214]} e={[284, 256]} h={[330, 272]} turn={90} />
+      {HUG_ARM}
     </>
   ),
   beside: (
@@ -183,7 +208,7 @@ const ARMS: Record<Pose, ReactNode> = {
 };
 
 /** Carlos, der Stier: Maskottchen der App. Selbst gezeichnet, in der weiß-roten Kleidung von San Fermín. */
-export function CarlosFigure({ pose, look, blush }: Mood) {
+export function CarlosFigure({ pose, look, blush, wedding }: Mood) {
   return (
     <g>
       <ellipse cx="160" cy="433" rx="100" ry="10" fill="var(--az-shadow)" />
@@ -201,7 +226,14 @@ export function CarlosFigure({ pose, look, blush }: Mood) {
       ))}
       {/* Stiernacken */}
       <path d="M112 150 H208 L232 192 H88Z" fill={FUR_DARK} />
-      {ARMS[pose]}
+      {wedding ? (
+        <>
+          {plateArm(<Cake />)}
+          {HUG_ARM}
+        </>
+      ) : (
+        ARMS[pose]
+      )}
       {/* breiter Rücken, schmale Taille */}
       <path d="M160 176 C196 176 232 180 243 206 C246 246 220 284 212 320 H108 C100 284 74 246 77 206 C88 180 124 176 160 176Z" fill={SHIRT} stroke={SHADE} strokeWidth="2" />
       {/* offenes Hemd: Brustmuskeln und Bauch */}
@@ -220,9 +252,22 @@ export function CarlosFigure({ pose, look, blush }: Mood) {
           <Paw coat={COAT} />
         </g>
       )}
+      {wedding && (
+        <g>
+          <path d="M100 192 L127 208 Q129 262 150 306 L109 318 C102 284 86 252 88 212Z M220 192 L193 208 Q191 262 170 306 L211 318 C218 284 234 252 232 212Z" fill="#7d1a22" />
+          <path d="M127 210 Q129 262 149 303 M193 210 Q191 262 171 303" stroke={GOLD} strokeWidth="4" strokeDasharray="1 7" strokeLinecap="round" fill="none" />
+          <Boutonniere x={210} y={226} color="#fffdf8" />
+        </g>
+      )}
       {/* Halstuch */}
-      <path d="M108 162 Q160 194 212 162 L217 180 Q190 198 176 202 L162 230 L146 202 Q130 198 103 180Z" fill={RED} />
-      <path d="M103 178 Q160 206 217 178" stroke={RED_DARK} strokeWidth="2.5" fill="none" strokeLinecap="round" />
+      {wedding ? (
+        <BowTie x={160} y={196} color={RED} dark={RED_DARK} />
+      ) : (
+        <>
+          <path d="M108 162 Q160 194 212 162 L217 180 Q190 198 176 202 L162 230 L146 202 Q130 198 103 180Z" fill={RED} />
+          <path d="M103 178 Q160 206 217 178" stroke={RED_DARK} strokeWidth="2.5" fill="none" strokeLinecap="round" />
+        </>
+      )}
       <g transform="translate(17.5 14) scale(0.95)">
         <Head pose={pose} look={look} blush={blush} />
       </g>
