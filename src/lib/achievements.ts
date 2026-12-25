@@ -52,6 +52,8 @@ export const ACHIEVEMENTS: Achievement[] = COURSE.achievements([
   { id: 'boda', icon: '囍', title: '¡Vivan los novios!', desc: 'Sei bei der Hochzeit von Carlos und Pedro dabei.', check: (s) => !!WEDDING && !!s.lessons[dateRecord(WEDDING.unit)]?.done },
   { id: 'blitz1', icon: '电', title: 'Blitzsieg', desc: 'Besiege einen Endgegner in der Blitzrunde.', check: (s) => Object.entries(s.lessons).some(([id, l]) => id.endsWith('-blitz') && l.done) || Object.entries(s.games || {}).some(([id, g]) => id.startsWith('gegner-') && g.stars > 0) },
   { id: 'pets12', icon: '🧺', title: 'Tierlieb', desc: 'Finde 12 verschiedene Pets.', check: (s) => petsFound(s) >= 12 },
+  { id: 'pets50', icon: '🎒', title: 'Sammelfieber', desc: 'Finde 50 verschiedene Pets.', check: (s) => petsFound(s) >= 50 },
+  { id: 'pets125', icon: '🔭', title: 'Halbes Heft', desc: 'Finde 125 verschiedene Pets.', check: (s) => petsFound(s) >= 125 },
   { id: 'pets48', icon: '🗃️', title: 'Alle gefunden', desc: `Finde alle ${PETS.length} Pets.`, check: (s) => petsFound(s) >= PETS.length },
   { id: 'petlegend', icon: '🌈', title: 'Legendär', desc: 'Bekomme ein Pet mit legendärem Stempel.', check: (s) => Object.values(s.pets || {}).some((p) => p.l) },
   { id: 'fav10', icon: '星', title: 'Sammler', desc: 'Setze 10 Wörter auf deine Merkliste.', check: (s) => Object.keys(s.favorites || {}).length >= 10 },

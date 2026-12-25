@@ -56,7 +56,11 @@ function PetDetail({ pet, counts, onClose }: { pet: Pet; counts: PetCounts; onCl
           <AudioButton text={pet.es} size="sm" />
         </div>
         <div className="muted">{pet.de}</div>
-        <p>{pet.fact}</p>
+        <p>{pet.textDe}</p>
+        <div className="pet-text-es">
+          <p lang="es">{pet.textEs}</p>
+          <AudioButton text={pet.textEs} size="sm" />
+        </div>
         <div className="pet-pick">
           {RARITIES.map((r) => (
             <button key={r} className={r === shown ? 'on' : ''} aria-pressed={r === shown} disabled={!counts[r]} onClick={() => setShown(r)}>
@@ -108,7 +112,7 @@ export function PetsScreen() {
         <div className="booklet-tabs" role="tablist" aria-label="Seiten im Sammelheft">
           {PET_GROUPS.map((g) => (
             <button key={g.id} role="tab" aria-selected={page === g.id} className={page === g.id ? 'on' : ''} onClick={() => setPage(g.id)}>
-              {g.title}
+              {g.short}
               <span className="tiny">
                 {PETS.filter((p) => p.group === g.id && pets[p.id]).length}/{PETS.filter((p) => p.group === g.id).length}
               </span>
@@ -116,6 +120,7 @@ export function PetsScreen() {
           ))}
         </div>
         <div className="booklet-page" key={page}>
+          <h2>{PET_GROUPS.find((g) => g.id === page)!.title}</h2>
           {PETS.map((p, i) => p.group === page && <PetCard key={p.id} pet={p} counts={pets[p.id]} nr={i + 1} onOpen={() => setOpen(p)} />)}
         </div>
       </div>
