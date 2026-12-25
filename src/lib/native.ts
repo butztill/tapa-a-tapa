@@ -22,7 +22,7 @@ export function setupNative() {
     }
     const hash = window.location.hash.replace(/^#/, '');
     if (!hash || hash === '/') void App.exitApp();
-    else if (/^\/(practice|read|dict|profile|spiele)$/.test(hash)) window.location.hash = '/';
+    else if (/^\/(practice|read|dict|profile|spiele|carlos-pedro|sammelheft)$/.test(hash)) window.location.hash = '/';
     else window.history.back();
   });
 }

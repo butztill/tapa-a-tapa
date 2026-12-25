@@ -1,47 +1,57 @@
 import { Coin } from '../components/Tokens';
 import { UNIT_GLYPHS } from '../lib/unitGlyphs';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { missionOf, sentenceText, type Mission } from '../data';
+import { dateOf, missionOf, sentenceText, type Mission } from '../data';
 import { addXp, getState, markLesson, markTipSeen } from '../lib/store';
 import { evaluateAchievements, type Achievement } from '../lib/achievements';
+import { catchPet, type PetCatch } from '../lib/pets';
 import { navigate } from '../lib/router';
 import { shuffle } from '../lib/exercises';
 import { playSound, vibrate } from '../lib/sound';
 import { speak, stopSpeaking } from '../lib/tts';
 import { AudioButton, ChineseText, Header, ProgressBar } from '../components/common';
 import { StationDone } from '../components/StationDone';
+import { LoveScene } from '../components/LoveScene';
+import { loveProgress } from '../lib/romance';
 
 export const missionStars = (mistakes: number) => (mistakes === 0 ? 3 : mistakes <= 2 ? 2 : 1);
 
-export function MissionScreen({ unitId, flow, free = false }: { unitId: string; flow: boolean; /** aus den Minispielen gestartet, dorthin geht es auch zurück */ free?: boolean }) {
-  const exit = free ? '/spiele' : `/unit/${unitId}`;
-  const mission = missionOf(unitId);
+/** Texte je Art: In den Missionen spricht man selbst, bei den Dates sagt man Carlos vor */
+const TEXT = {
+  mission: { name: 'Rollen-Mission', me: 'Du', ask: 'Was antwortest du?', brief: 'Deine Rolle und Ziele', end: 'Mission abschließen', done: 'Mission geschafft!', from: '/spiele' },
+  date: { name: 'Date-Mission', me: 'Carlos', ask: 'Was flüsterst du Carlos zu?', brief: 'Worum es geht', end: 'Date abschließen', done: 'Das Date war ein Erfolg!', from: '/carlos-pedro' },
+};
+export type MissionKind = keyof typeof TEXT;
+
+export function MissionScreen({ kind, unitId, flow, free = false }: { kind: MissionKind; unitId: string; flow: boolean; /** aus den Minispielen gestartet, dorthin geht es auch zurück */ free?: boolean }) {
+  const exit = free ? TEXT[kind].from : `/unit/${unitId}`;
+  const mission = kind === 'date' ? dateOf(unitId) : missionOf(unitId);
   const [round, setRound] = useState(0);
   if (!mission)
     return (
       <div className="screen">
-        <Header title="Mission" onBack={() => navigate('/', true)} />
+        <Header title={TEXT[kind].name} onBack={() => navigate('/', true)} />
         <p className="muted">Diese Mission gibt es nicht.</p>
       </div>
     );
   return round === 0 ? (
-    <MissionIntro mission={mission} flow={flow} exit={flow ? '/' : exit} free={free} onStart={() => setRound(1)} />
+    <MissionIntro kind={kind} mission={mission} flow={flow} exit={flow ? '/' : exit} free={free} onStart={() => setRound(1)} />
   ) : (
-    <MissionPlay key={round} mission={mission} flow={flow} exit={exit} onRestart={() => setRound((r) => r + 1)} />
+    <MissionPlay key={round} kind={kind} mission={mission} flow={flow} exit={exit} onRestart={() => setRound((r) => r + 1)} />
   );
 }
 
-function MissionIntro({ mission, flow, exit, free, onStart }: { mission: Mission; flow: boolean; exit: string; free: boolean; onStart: () => void }) {
+function MissionIntro({ kind, mission, flow, exit, free, onStart }: { kind: MissionKind; mission: Mission; flow: boolean; exit: string; free: boolean; onStart: () => void }) {
   return (
     <div className="screen">
-      <Header title="Rollen-Mission" onBack={() => navigate(exit, true)} />
+      <Header title={TEXT[kind].name} onBack={() => navigate(exit, true)} />
       <div className="card station-intro">
-        <Coin c={UNIT_GLYPHS[mission.unit]} size="l" />
+        {kind === 'date' ? <LoveScene love={loveProgress(getState())} /> : <Coin c={UNIT_GLYPHS[mission.unit]} size="l" />}
         <h1>{mission.title}</h1>
         <p>{mission.intro}</p>
       </div>
       <div className="card">
-        <h3>Deine Ziele</h3>
+        <h3>{kind === 'date' ? 'Hilf Carlos' : 'Deine Ziele'}</h3>
         <ul className="goal-list">
           {mission.goals.map((g) => (
             <li key={g}>{g}</li>
@@ -51,7 +61,7 @@ function MissionIntro({ mission, flow, exit, free, onStart }: { mission: Mission
       <button className="btn btn-primary btn-block" onClick={onStart}>
         Los geht’s
       </button>
-      {!free && <Later id={`${mission.unit}-mission`} flow={flow} exit={exit} />}
+      {!free && <Later id={`${mission.unit}-${kind}`} flow={flow} exit={exit} />}
     </div>
   );
 }
@@ -71,12 +81,12 @@ export function Later({ id, flow, exit }: { id: string; flow: boolean; exit: str
   );
 }
 
-function MissionPlay({ mission, flow, exit, onRestart }: { mission: Mission; flow: boolean; exit: string; onRestart: () => void }) {
+function MissionPlay({ kind, mission, flow, exit, onRestart }: { kind: MissionKind; mission: Mission; flow: boolean; exit: string; onRestart: () => void }) {
   const [step, setStep] = useState(0);
   const [wrong, setWrong] = useState<number[]>([]);
   const [answered, setAnswered] = useState(false);
   const [showDe, setShowDe] = useState<Record<number, boolean>>({});
-  const [done, setDone] = useState<{ stars: number; xp: number; achievements: Achievement[] } | null>(null);
+  const [done, setDone] = useState<{ stars: number; xp: number; pet: PetCatch; achievements: Achievement[] } | null>(null);
   const mistakes = useRef(0);
   const start = useRef(Date.now());
   const end = useRef<HTMLDivElement>(null);
@@ -119,17 +129,18 @@ function MissionPlay({ mission, flow, exit, onRestart }: { mission: Mission; flo
     const steps = mission.turns.length - 1;
     const stars = missionStars(mistakes.current);
     const xp = 5 + stars * 5;
-    markLesson(`${mission.unit}-mission`, stars);
+    markLesson(`${mission.unit}-${kind}`, stars);
     addXp(xp, Math.round((Date.now() - start.current) / 1000), steps + mistakes.current, steps);
     playSound('complete');
-    setDone({ stars, xp, achievements: evaluateAchievements() });
+    setDone({ stars, xp, pet: catchPet(), achievements: evaluateAchievements() });
   };
 
   if (done)
     return (
       <StationDone
         glyph={UNIT_GLYPHS[mission.unit]}
-        title="Mission geschafft!"
+        title={TEXT[kind].done}
+        figure={kind === 'date' ? <LoveScene love={loveProgress(getState())} /> : undefined}
         text={mission.title}
         stars={done.stars}
         stats={[
@@ -138,6 +149,7 @@ function MissionPlay({ mission, flow, exit, onRestart }: { mission: Mission; flo
           { cls: 'time', label: 'Fehlgriffe', value: mistakes.current },
         ]}
         achievements={done.achievements}
+        pet={done.pet}
         flow={flow}
         exit={exit}
         onRestart={onRestart}
@@ -149,7 +161,7 @@ function MissionPlay({ mission, flow, exit, onRestart }: { mission: Mission; flo
       <Header title={mission.title} onBack={() => navigate(flow ? '/' : exit, true)} />
       <ProgressBar value={step / (mission.turns.length - 1)} />
       <details className="mission-brief small">
-        <summary>Deine Rolle und Ziele</summary>
+        <summary>{TEXT[kind].brief}</summary>
         <p>{mission.intro}</p>
         <ul className="goal-list">
           {mission.goals.map((g) => (
@@ -178,7 +190,7 @@ function MissionPlay({ mission, flow, exit, onRestart }: { mission: Mission; flo
               </div>
               {mine && (
                 <div className="dl-line b">
-                  <div className="dl-who">Du</div>
+                  <div className="dl-who">{TEXT[kind].me}</div>
                   <div className="dl-bubble">
                     <ChineseText tokens={mine.s.tokens} pinyin={mine.s.pinyin} />
                     <div className="small muted">{mine.s.de}</div>
@@ -191,12 +203,12 @@ function MissionPlay({ mission, flow, exit, onRestart }: { mission: Mission; flo
       </div>
       {last ? (
         <button className="btn btn-primary btn-block" onClick={finish} autoFocus>
-          Mission abschließen
+          {TEXT[kind].end}
         </button>
       ) : (
         !answered && (
           <div className="mission-answers">
-            <div className="small muted">Was antwortest du?</div>
+            <div className="small muted">{TEXT[kind].ask}</div>
             <div className="options options-text">
               {orders[step].map((i, n) => {
                 const o = turn.options[i];

@@ -4,6 +4,7 @@ import { WORDS, getUnit, shortGloss } from '../data';
 import { addXp, getState, markLesson, markTried } from '../lib/store';
 import { needsPinyin } from '../lib/srs';
 import { evaluateAchievements, type Achievement } from '../lib/achievements';
+import { catchPet, type PetCatch } from '../lib/pets';
 import { navigate } from '../lib/router';
 import { playSound, vibrate } from '../lib/sound';
 import { useClock } from '../lib/clock';
@@ -96,6 +97,7 @@ interface End {
   stars: number;
   xp: number;
   secs: number;
+  pet?: PetCatch;
   achievements: Achievement[];
 }
 
@@ -140,7 +142,7 @@ export function BlitzPlay({
       onResult(won, stars, secs);
       addXp(xp, secs, total, right);
       playSound(won ? 'complete' : 'wrong');
-      setEnd({ won, stars, xp, secs, achievements: evaluateAchievements() });
+      setEnd({ won, stars, xp, secs, pet: won ? catchPet() : undefined, achievements: evaluateAchievements() });
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [],
@@ -209,6 +211,7 @@ export function BlitzPlay({
           { cls: 'time', label: 'Zeit', value: `${end.secs} s` },
         ]}
         achievements={end.achievements}
+        pet={end.pet}
         flow={flow}
         exit={exit}
         onRestart={onRestart}

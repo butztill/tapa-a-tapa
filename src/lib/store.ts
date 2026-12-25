@@ -94,6 +94,9 @@ export interface GameRecord {
   points?: number;
 }
 
+/** Wie oft du ein Pet in welcher Seltenheit hast */
+export type PetCounts = Partial<Record<'c' | 'u' | 'r' | 'e' | 'l', number>>;
+
 export interface AppState {
   version: number;
   createdAt: number;
@@ -132,6 +135,8 @@ export interface AppState {
   duels?: Record<string, import('./duel').DuelRecord>;
   /** Bestwerte der Minispiele; die Stationen im Lernpfad stehen in `lessons` */
   games?: Record<string, GameRecord>;
+  /** Pet-Sammlung, siehe lib/pets.ts */
+  pets?: Record<string, PetCounts>;
   /** Bewertungsverlauf: [Zeit, Wort, Note 0–3, Antwortzeit ms (−1 = unbekannt), Übungsart] */
   revlog?: RevEntry[];
   /** letzte Antwortzeiten richtiger Antworten je Übungsart (ms), für die stille Bewertung */

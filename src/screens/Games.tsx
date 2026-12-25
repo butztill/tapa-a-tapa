@@ -1,7 +1,8 @@
 import { COURSE } from '@course';
 import { useCallback, useEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from 'react';
-import { MISSIONS, WORDS, getUnit } from '../data';
+import { DATES, MISSIONS, WORDS, getUnit } from '../data';
 import { evaluateAchievements, type Achievement } from '../lib/achievements';
+import { catchPet, type PetCatch } from '../lib/pets';
 import { PENALTY_MS, freeBlitzQuestions } from '../lib/blitz';
 import { useClock } from '../lib/clock';
 import {
@@ -26,6 +27,8 @@ import { learnedWords } from '../lib/srs';
 import { addXp, getState, markGame, useAppState, type AppState } from '../lib/store';
 import { UNIT_GLYPHS } from '../lib/unitGlyphs';
 import { CarlosHead } from '../components/Carlos';
+import { CoupleHeads } from '../components/Pedro';
+import { STAGES, currentStage, datesDone } from '../lib/romance';
 import { Header, Icon, ProgressBar } from '../components/common';
 import { StationDone } from '../components/StationDone';
 import { Tile } from '../components/Tokens';
@@ -50,7 +53,7 @@ function Stars({ n }: { n: number }) {
   );
 }
 
-function GameRow({ icon, title, desc, need, stars, to }: { icon: string; title: string; desc: string; /** Bedingung, solange das Spiel gesperrt ist */ need?: string | false; stars?: number; to: string }) {
+export function GameRow({ icon, title, desc, need, stars, to }: { icon: string; title: string; desc: string; /** Bedingung, solange das Spiel gesperrt ist */ need?: string | false; stars?: number; to: string }) {
   return (
     <button className="list-row" disabled={!!need} onClick={() => navigate(to)}>
       <Tile c={icon} size="s" />
@@ -133,6 +136,18 @@ export function GamesScreen() {
         ))}
       </div>
 
+      <h3 className="section-title">Carlos y Pedro</h3>
+      <button className="banner card banner-alt" onClick={() => navigate('/carlos-pedro')}>
+        <CoupleHeads />
+        <span>
+          <strong>Date-Missionen</strong>
+          <span className="small muted block">
+            {STAGES[currentStage()].title} · {datesDone(state)} von {DATES.length} Dates geschafft
+          </span>
+        </span>
+        <Icon name="chev" size={18} />
+      </button>
+
       <h3 className="section-title">Rollen-Missionen</h3>
       {missions.length > 0 && (
         <div className="list-group card">
@@ -206,6 +221,8 @@ interface End extends GameResult {
   stars: number;
   xp: number;
   record: boolean;
+  /** gibt es ab einem Stern */
+  pet?: PetCatch;
   achievements: Achievement[];
 }
 
@@ -230,7 +247,7 @@ function ArcadeGame({ id }: { id: GameId }) {
     markGame(id, { stars, ...(game.goal === 'points' ? { points: r.right } : r.lost ? {} : { secs: r.secs }) });
     addXp(xp, r.secs, r.total, r.right);
     if (!r.lost) playSound('complete');
-    setEnd({ ...r, stars, xp, record, achievements: evaluateAchievements() });
+    setEnd({ ...r, stars, xp, record, pet: stars ? catchPet() : undefined, achievements: evaluateAchievements() });
   };
 
   if (end) {
@@ -247,6 +264,7 @@ function ArcadeGame({ id }: { id: GameId }) {
           { cls: 'time', label: 'Zeit', value: `${end.secs} s` },
         ]}
         achievements={end.achievements}
+        pet={end.pet}
         flow={false}
         exit={HOME}
         onRestart={start}

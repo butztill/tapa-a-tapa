@@ -70,6 +70,8 @@ export function Icon({ name, size = 22 }: { name: string; size?: number }) {
       return (<svg {...p}><path d="M10 3h4v3a2 2 0 1 0 4 0V3h3v7h-3a2 2 0 1 0 0 4h3v7h-7v-3a2 2 0 1 0-4 0v3H3v-7h3a2 2 0 1 0 0-4H3V3z" /></svg>);
     case 'target':
       return (<svg {...p}><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="5" /><circle cx="12" cy="12" r="1" fill="currentColor" /></svg>);
+    case 'heart':
+      return (<svg {...p}><path d="M12 20C5 15 3 11.5 3 8.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 9 1.5c0 3-2 6.5-9 11.5z" /></svg>);
     case 'mask':
       return (<svg {...p}><path d="M4 5c5 2 11 2 16 0v7c0 5-4 8-8 9-4-1-8-4-8-9z" /><path d="M8 10.5h2M14 10.5h2M8.5 15c2 1.7 5 1.7 7 0" /></svg>);
     case 'cap':

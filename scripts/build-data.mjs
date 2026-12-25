@@ -21,6 +21,8 @@ const PUNCT = /^[.,?!:;"'()…–—¿¡]+$/u;
 const errors = [];
 const units = [];
 const missions = [];
+/** Sondermissionen mit Carlos und Pedro */
+const dates = [];
 const stories = [];
 /** Zeitform → Einheit, in der sie erklärt wird */
 const tenses = {};
@@ -184,11 +186,12 @@ for (const level of LEVELS) {
   let m = null;
   let scene = '';
   read('missions.txt', (line, where) => {
-    if (line.startsWith('@mission ')) {
-      const [id, unit, title, icon, who] = fields(line.slice(9));
+    const head = line.match(/^@(mission|date) (.+)/);
+    if (head) {
+      const [id, unit, title, icon, who] = fields(head[2]);
       if (!units.some((u) => u.id === unit)) errors.push(`${where}: unbekannte Einheit ${unit}`);
       m = { id, unit, title, icon, who, intro: '', goals: [], turns: [] };
-      missions.push(m);
+      (head[1] === 'date' ? dates : missions).push(m);
       return;
     }
     const tag = line[0];
@@ -208,7 +211,7 @@ for (const level of LEVELS) {
       if (s) m.turns.at(-1).options.push({ s, ok: tag === '+', ...(hint ? { hint } : {}) });
     } else errors.push(`${where}: unbekannte Zeile: ${line}`);
   });
-  for (const x of missions)
+  for (const x of [...missions, ...dates])
     x.turns.forEach((t, i) => {
       const last = i === x.turns.length - 1;
       if (last ? t.options.length : t.options.length !== 3 || t.options.filter((o) => o.ok).length !== 1) errors.push(`Mission ${x.id}, Schritt ${i + 1}: drei Antworten, davon eine richtige, und am Ende keine`);
@@ -326,7 +329,7 @@ for (const u of units) {
   }
   u.sentences.forEach((s, i) => u.lessons[Math.max(0, ...s.words.map((w) => lessonOf.get(w) ?? 0))].sentences.push(i));
 }
-for (const m of missions)
+for (const m of [...missions, ...dates])
   for (const t of m.turns) {
     enrich(t.say);
     t.options.forEach((o) => enrich(o.s));
@@ -363,7 +366,7 @@ if (errors.length) {
 const write = (name, data) => fs.writeFileSync(path.join(OUT, name), JSON.stringify(data));
 fs.mkdirSync(OUT, { recursive: true });
 const levels = LEVELS.map(({ file, ...l }) => ({ ...l, units: units.filter((u) => u.level === l.level).map((u) => u.id) }));
-write('course.json', { levels, units, stories, missions, tenses });
+write('course.json', { levels, units, stories, missions, dates, tenses });
 write('words.json', { words: Object.fromEntries(words), glossary: Object.fromEntries(glossary), examples, tokens, also });
 // Nur für Chinesisch gebraucht, die App erwartet die Dateien aber
 write('chars.json', {});
@@ -372,4 +375,4 @@ write('syllables.json', {});
 write('bausteine.json', { groups: [], teile: {} });
 
 const sents = units.reduce((n, u) => n + u.sentences.length + u.dialogues.reduce((k, d) => k + d.lines.length, 0), 0);
-console.log(`✔ Spanisch: ${units.length} Einheiten, ${words.size} Wörter, ${sents} Sätze, ${missions.length} Missionen, ${stories.length} Geschichten, ${units.reduce((n, u) => n + u.grammar.length, 0)} Grammatikthemen, ${units.reduce((n, u) => n + u.lessons.length, 0)} Lektionen`);
+console.log(`✔ Spanisch: ${units.length} Einheiten, ${words.size} Wörter, ${sents} Sätze, ${missions.length} Missionen, ${dates.length} Dates, ${stories.length} Geschichten, ${units.reduce((n, u) => n + u.grammar.length, 0)} Grammatikthemen, ${units.reduce((n, u) => n + u.lessons.length, 0)} Lektionen`);

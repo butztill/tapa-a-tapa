@@ -156,7 +156,7 @@ export interface Example {
   words?: string[];
 }
 
-const course = courseJson as unknown as { levels: Level[]; units: Unit[]; stories: Story[]; missions: Mission[]; tenses?: Partial<Record<Tense, string>> };
+const course = courseJson as unknown as { levels: Level[]; units: Unit[]; stories: Story[]; missions: Mission[]; dates?: Mission[]; tenses?: Partial<Record<Tense, string>> };
 const wdata = wordsJson as unknown as {
   words: Record<string, Word>;
   glossary: Record<string, GlossEntry>;
@@ -172,6 +172,8 @@ export const LEVELS: Level[] = course.levels;
 export const UNITS: Unit[] = course.units;
 export const STORIES: Story[] = course.stories;
 export const MISSIONS: Mission[] = course.missions;
+/** Sondermissionen: Carlos und Pedro auf ein Date führen */
+export const DATES: Mission[] = course.dates || [];
 /** Einheit, in der eine Zeitform erklärt wird */
 export const TENSE_UNITS: Partial<Record<Tense, string>> = course.tenses || {};
 export const CHARS: Record<string, CharInfo> = charsJson as Record<string, CharInfo>;
@@ -203,6 +205,8 @@ const unitIndex = new Map(UNITS.map((u, i) => [u.id, i]));
 const lessonIndex = new Map<string, { unit: Unit; index: number }>();
 UNITS.forEach((u) => u.lessons.forEach((l, i) => lessonIndex.set(l.id, { unit: u, index: i })));
 
+const dateByUnit = new Map(DATES.map((m) => [m.unit, m]));
+export const dateOf = (unitId: string) => dateByUnit.get(unitId);
 const missionByUnit = new Map(MISSIONS.map((m) => [m.unit, m]));
 export const missionOf = (unitId: string) => missionByUnit.get(unitId);
 export const getUnit = (id: string) => unitById.get(id);
