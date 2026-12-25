@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { dateOf, missionOf, sentenceText, type Mission } from '../data';
 import { addXp, getState, markLesson, markTipSeen } from '../lib/store';
 import { evaluateAchievements, type Achievement } from '../lib/achievements';
+import { catchPet, type PetCatch } from '../lib/pets';
 import { navigate } from '../lib/router';
 import { shuffle } from '../lib/exercises';
 import { playSound, vibrate } from '../lib/sound';
@@ -85,7 +86,7 @@ function MissionPlay({ kind, mission, flow, exit, onRestart }: { kind: MissionKi
   const [wrong, setWrong] = useState<number[]>([]);
   const [answered, setAnswered] = useState(false);
   const [showDe, setShowDe] = useState<Record<number, boolean>>({});
-  const [done, setDone] = useState<{ stars: number; xp: number; achievements: Achievement[] } | null>(null);
+  const [done, setDone] = useState<{ stars: number; xp: number; pet: PetCatch; achievements: Achievement[] } | null>(null);
   const mistakes = useRef(0);
   const start = useRef(Date.now());
   const end = useRef<HTMLDivElement>(null);
@@ -131,7 +132,7 @@ function MissionPlay({ kind, mission, flow, exit, onRestart }: { kind: MissionKi
     markLesson(`${mission.unit}-${kind}`, stars);
     addXp(xp, Math.round((Date.now() - start.current) / 1000), steps + mistakes.current, steps);
     playSound('complete');
-    setDone({ stars, xp, achievements: evaluateAchievements() });
+    setDone({ stars, xp, pet: catchPet(), achievements: evaluateAchievements() });
   };
 
   if (done)
@@ -148,6 +149,7 @@ function MissionPlay({ kind, mission, flow, exit, onRestart }: { kind: MissionKi
           { cls: 'time', label: 'Fehlgriffe', value: mistakes.current },
         ]}
         achievements={done.achievements}
+        pet={done.pet}
         flow={flow}
         exit={exit}
         onRestart={onRestart}

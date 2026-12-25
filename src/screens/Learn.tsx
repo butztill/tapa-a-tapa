@@ -48,8 +48,8 @@ function Station({ unit, item, color, state }: { unit: Unit; item: UnitItem; col
   );
 }
 
-/** Umschalter oben auf „Lernen“: der Kurs oder die Minispiele */
-export function LearnTabs({ on }: { on: 'course' | 'games' }) {
+/** Umschalter oben auf „Lernen“: der Kurs, die Minispiele oder das Sammelheft */
+export function LearnTabs({ on }: { on: 'course' | 'games' | 'pets' }) {
   return (
     <nav className="seg learn-tabs" aria-label="Lernen">
       <button className={on === 'course' ? 'on' : ''} aria-current={on === 'course' ? 'page' : undefined} onClick={() => navigate('/')}>
@@ -57,6 +57,9 @@ export function LearnTabs({ on }: { on: 'course' | 'games' }) {
       </button>
       <button className={on === 'games' ? 'on' : ''} aria-current={on === 'games' ? 'page' : undefined} onClick={() => navigate('/spiele')}>
         Minispiele
+      </button>
+      <button className={on === 'pets' ? 'on' : ''} aria-current={on === 'pets' ? 'page' : undefined} onClick={() => navigate('/sammelheft')}>
+        Sammelheft
       </button>
     </nav>
   );

@@ -6,6 +6,7 @@ import { MissionScreen } from './screens/Mission';
 import { BlitzScreen } from './screens/Blitz';
 import { GameScreen, GamesScreen } from './screens/Games';
 import { RomanceScreen } from './screens/Romance';
+import { PetsScreen } from './screens/Pets';
 import { LevelExamScreen } from './screens/LevelExam';
 import { useSettings, checkStreak } from './lib/store';
 import { Icon, WordPopover } from './components/common';
@@ -46,7 +47,7 @@ import { UNITS, WORD_LIST, WORDS, getLessonInfo } from './data';
 import { getState } from './lib/store';
 
 const TABS = [
-  { path: '/', match: ['', 'unit', 'sky', 'exam', 'spiele', 'carlos-pedro'], icon: 'home', label: 'Lernen' },
+  { path: '/', match: ['', 'unit', 'sky', 'exam', 'spiele', 'carlos-pedro', 'sammelheft'], icon: 'home', label: 'Lernen' },
   { path: '/practice', match: ['practice', 'flashcards', 'strokes', 'bausteine', 'duel'], icon: 'dumbbell', label: 'Üben' },
   { path: '/read', match: ['read', 'grammar', 'story', 'lens'], icon: 'book', label: 'Lesen' },
   { path: '/dict', match: ['dict', 'word', 'char'], icon: 'search', label: 'Wörter' },
@@ -208,6 +209,9 @@ export default function App() {
       break;
     case 'carlos-pedro':
       screen = <RomanceScreen />;
+      break;
+    case 'sammelheft':
+      screen = <PetsScreen />;
       break;
     case 'practice':
       screen = <PracticeScreen />;

@@ -5,6 +5,8 @@ import { Couple, Pedro } from './Pedro';
 import { COUPLE, MET, currentStage } from '../lib/romance';
 import { navigate } from '../lib/router';
 import { Icon } from './common';
+import type { PetCatch } from '../lib/pets';
+import { PetReveal } from './PetReveal';
 import type { Achievement } from '../lib/achievements';
 
 /** Ergebnisseite oben anfangen: Der Knopf bekommt den Fokus, ohne dass die Seite zu ihm hinunterspringt */
@@ -43,6 +45,7 @@ export function StationDone({
   stars,
   stats,
   achievements,
+  pet,
   flow,
   exit,
   onRestart,
@@ -57,6 +60,8 @@ export function StationDone({
   stars: number;
   stats: { cls: 'xp' | 'acc' | 'time'; label: string; value: ReactNode }[];
   achievements: Achievement[];
+  /** Belohnung für eine geschaffte Runde */
+  pet?: PetCatch;
   flow: boolean;
   exit: string;
   onRestart: () => void;
@@ -87,6 +92,7 @@ export function StationDone({
           </div>
         ))}
       </div>
+      {pet && <PetReveal got={pet} />}
       {children}
       {achievements.length > 0 && (
         <div className="done-ach">

@@ -1,6 +1,7 @@
 import { COURSE } from '@course';
 import { DATES, MISSIONS, UNITS } from '../data';
 import { getState, setState, type AppState } from './store';
+import { PETS, petsFound } from './pets';
 import { levelComplete, unitComplete } from './progress';
 
 export interface Achievement {
@@ -48,6 +49,9 @@ export const ACHIEVEMENTS: Achievement[] = COURSE.achievements([
   { id: 'date1', icon: '恋', title: 'Amor', desc: 'Führ Carlos und Pedro auf ein Date.', check: (s) => DATES.some((d) => s.lessons[`${d.unit}-date`]?.done) },
   { id: 'dates', icon: '婚', title: 'Verkuppelt', desc: 'Schließe alle Date-Missionen ab.', check: (s) => DATES.length > 0 && DATES.every((d) => s.lessons[`${d.unit}-date`]?.done) },
   { id: 'blitz1', icon: '电', title: 'Blitzsieg', desc: 'Besiege einen Endgegner in der Blitzrunde.', check: (s) => Object.entries(s.lessons).some(([id, l]) => id.endsWith('-blitz') && l.done) || Object.entries(s.games || {}).some(([id, g]) => id.startsWith('gegner-') && g.stars > 0) },
+  { id: 'pets12', icon: '🧺', title: 'Tierlieb', desc: 'Finde 12 verschiedene Pets.', check: (s) => petsFound(s) >= 12 },
+  { id: 'pets48', icon: '🗃️', title: 'Alle gefunden', desc: `Finde alle ${PETS.length} Pets.`, check: (s) => petsFound(s) >= PETS.length },
+  { id: 'petlegend', icon: '🌈', title: 'Legendär', desc: 'Bekomme ein Pet mit legendärem Stempel.', check: (s) => Object.values(s.pets || {}).some((p) => p.l) },
   { id: 'fav10', icon: '星', title: 'Sammler', desc: 'Setze 10 Wörter auf deine Merkliste.', check: (s) => Object.keys(s.favorites || {}).length >= 10 },
   { id: 'answers1000', icon: '答', title: '1000 Antworten', desc: 'Beantworte 1000 Aufgaben.', check: (s) => s.stats.answers >= 1000 },
 ]);

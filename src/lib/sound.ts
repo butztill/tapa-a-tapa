@@ -28,7 +28,7 @@ function tone(freq: number, start: number, dur: number, type: OscillatorType = '
   o.stop(t + dur + 0.05);
 }
 
-export function playSound(kind: 'correct' | 'wrong' | 'complete' | 'tap' | 'match') {
+export function playSound(kind: 'correct' | 'wrong' | 'complete' | 'tap' | 'match' | 'rare') {
   if (!getState().settings.sounds) return;
   try {
     switch (kind) {
@@ -42,6 +42,9 @@ export function playSound(kind: 'correct' | 'wrong' | 'complete' | 'tap' | 'matc
         break;
       case 'complete':
         [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.11, 0.3, 'triangle', 0.13));
+        break;
+      case 'rare':
+        [784, 988, 1175, 1568, 1976].forEach((f, i) => tone(f, i * 0.08, 0.4, 'sine', 0.1));
         break;
       case 'match':
         tone(880, 0, 0.1, 'sine', 0.1);

@@ -20,6 +20,8 @@ import { addXp, markLesson, setState, useSettings, getState, addMistake, resolve
 import { applyPlacement } from '../lib/progress';
 import { navigate } from '../lib/router';
 import { evaluateAchievements, type Achievement } from '../lib/achievements';
+import { catchPet, type PetCatch } from '../lib/pets';
+import { PetReveal } from '../components/PetReveal';
 import { checkPinyin, TONE_NAMES, stripTones, toneOf, applyTone, splitSyllables, numericToMarks, TONE_COLORS } from '../lib/pinyin';
 
 export interface Result {
@@ -68,6 +70,7 @@ interface DoneInfo {
   seconds: number;
   stars: number;
   passed: boolean;
+  pet?: PetCatch;
   achievements: Achievement[];
   sections?: Record<string, { total: number; correct: number }>;
   wrong?: ReactNode[];
@@ -103,6 +106,8 @@ function prepareQueue(spec: SessionSpec): SectionedExercise[] {
 /** Aufgaben mit einer einzigen Auswahl: Antippen genügt */
 const QUICK_KINDS = new Set(['mc', 'question', 'measure', 'bquiz', 'fill', 'article', 'conj']);
 const AUTO_NEXT_MS = 1300;
+/** Stationen des Kurses, die ein Pet bringen; Wiederholen und freies Üben nicht */
+const PET_KINDS = new Set<SessionSpec['kind']>(['basics', 'lesson', 'grammar', 'dialogue', 'test', 'exam']);
 
 export function Session({ spec, onExit, onRestart }: { spec: SessionSpec; onExit: () => void; onRestart?: () => void }) {
   const [queue, setQueue] = useState<QueueItem[]>(() =>
@@ -188,9 +193,11 @@ export function Session({ spec, onExit, onRestart }: { spec: SessionSpec; onExit
       });
     }
     addXp(xp, seconds, st.answers, st.correct);
+    // vor den Erfolgen, denn auch für Pets gibt es welche
+    const pet = passed && PET_KINDS.has(spec.kind) ? catchPet() : undefined;
     const ach = evaluateAchievements();
     playSound('complete');
-    setDone({ xp, acc, seconds, stars, passed, achievements: ach, sections: spec.kind === 'exam' ? sections.current : undefined, wrong: spec.kind === 'exam' ? wrongList.current : undefined });
+    setDone({ xp, acc, seconds, stars, passed, pet, achievements: ach, sections: spec.kind === 'exam' ? sections.current : undefined, wrong: spec.kind === 'exam' ? wrongList.current : undefined });
   }, [spec]);
 
   const next = useCallback(() => {
@@ -448,6 +455,7 @@ function SessionDone({ spec, done, onExit, onRestart }: { spec: SessionSpec; don
           <div className="stat-value">{fmtTime(done.seconds)}</div>
         </div>
       </div>
+      {done.pet && <PetReveal got={done.pet} />}
       {done.sections && (
         <div className="card exam-result">
           <h3>Ergebnis nach Prüfungsteil</h3>

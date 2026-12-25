@@ -218,6 +218,22 @@ export function mergeData(base: SyncData | null, a: SyncData, b: SyncData): Sync
     for (const d of new Set([...Object.keys(a[key] || {}), ...Object.keys(b[key] || {})])) out[d] = mergeCount(bs ? bs[key]?.[d] ?? 0 : undefined, a[key]?.[d] || 0, b[key]?.[d] || 0);
     return out;
   };
+  // Ältere App-Versionen kennen die Pets nicht und laden den Stand ohne sie hoch: Fehlt ein Pet auf einer Seite, bleibt es
+  const mergePets = () => {
+    const out: NonNullable<SyncData['pets']> = {};
+    for (const id of new Set([...Object.keys(a.pets || {}), ...Object.keys(b.pets || {})])) {
+      const x = a.pets?.[id];
+      const y = b.pets?.[id];
+      if (!x || !y) {
+        out[id] = (x || y)!;
+        continue;
+      }
+      const old = bs?.pets?.[id];
+      out[id] = { ...x };
+      for (const r of Object.keys({ ...x, ...y }) as (keyof typeof x)[]) out[id][r] = mergeCount(bs ? old?.[r] ?? 0 : undefined, x[r] || 0, y[r] || 0);
+    }
+    return out;
+  };
   const statKeys = ['answers', 'correct', 'seconds', 'sessions'] as const;
   const stats = { ...a.stats };
   for (const k of statKeys) stats[k] = mergeCount(bs ? bs.stats?.[k] ?? 0 : undefined, a.stats?.[k] || 0, b.stats?.[k] || 0);
@@ -258,6 +274,7 @@ export function mergeData(base: SyncData | null, a: SyncData, b: SyncData): Sync
     lensTexts: mergeMap(bs?.lensTexts, a.lensTexts, b.lensTexts, newerAt),
     duels: mergeMap(bs?.duels, a.duels, b.duels, (x, y) => ({ ...x, ...y, me: x.me || y.me, them: newerAt(x, y).them || x.them || y.them, at: Math.max(x.at, y.at) })),
     games: mergeMap(bs?.games, a.games, b.games, bestGame),
+    pets: mergePets(),
     revlog: mergeLog(a.revlog, b.revlog),
     confusions: mergeMap(undefined, a.confusions, b.confusions, (x, y) => mergeMap(undefined, x, y, maxNum)),
     notes: mergeMap(bs?.notes, a.notes, b.notes, (x, y) => (y.length > x.length ? y : x)),

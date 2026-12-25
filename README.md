@@ -7,6 +7,7 @@ Eine Lern-App für Deutschsprachige, komplett auf Deutsch erklärt und **offline
 * **Carlos und Pedro**: Anfangs kennen sich der Stier und das andalusische Pferd nicht, mit jeder gelernten Station rücken sie näher zusammen (`src/lib/romance.ts`). In acht **Date-Missionen** flüsterst du Carlos zu, was er sagen soll
 * **el oder la** und **Verbformen** als eigene Übungen: Gegenwart, Perfekt, Indefinido, Imperfekt, Futur, Konditional und beide Subjuntivos, jeweils ab der Einheit, die sie erklärt
 * **Minispiele** als eigener Tab unter „Lernen“: Tapas-Regen, Piñata, Sopa de letras, Memory, ¿Verdad o mentira?, Hör-Bingo, acht Endgegner und Rennen gegen die Uhr
+* **Sammelheft** mit 48 selbst gezeichneten Pets aus Spanien: Jede geschaffte Lektion, jedes Date und jedes gewonnene Minispiel bringt eins, mit einem von fünf Seltenheits-Stempeln (`src/lib/pets.ts`)
 * Beide Maskottchen sind selbst gezeichnet (`src/components/Carlos.tsx`, `Pedro.tsx`)
 * **Wiederholungen** genau dann, wenn du sie brauchst (FSRS über [ts-fsrs](https://github.com/open-spaced-repetition/ts-fsrs))
 * **Vorlesen** mit der spanischen Stimme deines Geräts, dazu Hör-, Sprech- und Schreibübungen

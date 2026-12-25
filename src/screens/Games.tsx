@@ -2,6 +2,7 @@ import { COURSE } from '@course';
 import { useCallback, useEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from 'react';
 import { DATES, MISSIONS, WORDS, getUnit } from '../data';
 import { evaluateAchievements, type Achievement } from '../lib/achievements';
+import { catchPet, type PetCatch } from '../lib/pets';
 import { PENALTY_MS, freeBlitzQuestions } from '../lib/blitz';
 import { useClock } from '../lib/clock';
 import {
@@ -220,6 +221,8 @@ interface End extends GameResult {
   stars: number;
   xp: number;
   record: boolean;
+  /** gibt es ab einem Stern */
+  pet?: PetCatch;
   achievements: Achievement[];
 }
 
@@ -244,7 +247,7 @@ function ArcadeGame({ id }: { id: GameId }) {
     markGame(id, { stars, ...(game.goal === 'points' ? { points: r.right } : r.lost ? {} : { secs: r.secs }) });
     addXp(xp, r.secs, r.total, r.right);
     if (!r.lost) playSound('complete');
-    setEnd({ ...r, stars, xp, record, achievements: evaluateAchievements() });
+    setEnd({ ...r, stars, xp, record, pet: stars ? catchPet() : undefined, achievements: evaluateAchievements() });
   };
 
   if (end) {
@@ -261,6 +264,7 @@ function ArcadeGame({ id }: { id: GameId }) {
           { cls: 'time', label: 'Zeit', value: `${end.secs} s` },
         ]}
         achievements={end.achievements}
+        pet={end.pet}
         flow={false}
         exit={HOME}
         onRestart={start}

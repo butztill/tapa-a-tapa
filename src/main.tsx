@@ -4,6 +4,7 @@ import { registerSW } from 'virtual:pwa-register';
 import App from './App';
 import './styles.css';
 import './look.css';
+import './pets.css';
 import './course/theme-es.css';
 import { isNativeApp, setupNative } from './lib/native';
 import { initSync } from './lib/sync';
