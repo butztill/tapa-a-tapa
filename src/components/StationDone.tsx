@@ -2,7 +2,7 @@ import { Coin } from './Tokens';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Carlos } from './Carlos';
 import { Couple, Pedro } from './Pedro';
-import { COUPLE, MET, currentStage } from '../lib/romance';
+import { COUPLE, MARRIED, MET, currentStage } from '../lib/romance';
 import { navigate } from '../lib/router';
 import { Icon } from './common';
 import type { PetCatch } from '../lib/pets';
@@ -22,7 +22,7 @@ export function useFocusFromTop() {
 /** Wer mitjubelt: anfangs nur Carlos, später abwechselnd auch Pedro und am Ende beide zusammen */
 function pickFan() {
   const stage = currentStage();
-  const fans = [<Carlos pose="cheer" />, ...(stage >= MET ? [<Pedro pose="cheer" />] : []), ...(stage >= COUPLE ? [<Couple />] : [])];
+  const fans = [<Carlos pose="cheer" />, ...(stage >= MET ? [<Pedro pose="cheer" />] : []), ...(stage >= COUPLE ? [<Couple married={stage >= MARRIED} />] : [])];
   return fans[Math.floor(Math.random() * fans.length)];
 }
 

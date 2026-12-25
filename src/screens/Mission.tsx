@@ -12,7 +12,7 @@ import { speak, stopSpeaking } from '../lib/tts';
 import { AudioButton, ChineseText, Header, ProgressBar } from '../components/common';
 import { StationDone } from '../components/StationDone';
 import { LoveScene } from '../components/LoveScene';
-import { loveProgress } from '../lib/romance';
+import { MARRIED, STAGES, WEDDING, loveProgress } from '../lib/romance';
 
 export const missionStars = (mistakes: number) => (mistakes === 0 ? 3 : mistakes <= 2 ? 2 : 1);
 
@@ -94,6 +94,7 @@ function MissionPlay({ kind, mission, flow, exit, onRestart }: { kind: MissionKi
   const orders = useMemo(() => mission.turns.map((t) => shuffle(t.options.map((_, i) => i))), [mission]);
   const turn = mission.turns[step];
   const last = !turn.options.length;
+  const wedding = mission === WEDDING;
 
   useEffect(() => {
     if (getState().settings.autoplay) void speak(sentenceText(turn.say));
@@ -139,8 +140,8 @@ function MissionPlay({ kind, mission, flow, exit, onRestart }: { kind: MissionKi
     return (
       <StationDone
         glyph={UNIT_GLYPHS[mission.unit]}
-        title={TEXT[kind].done}
-        figure={kind === 'date' ? <LoveScene love={loveProgress(getState())} /> : undefined}
+        title={wedding ? '¡Vivan los novios!' : TEXT[kind].done}
+        figure={kind === 'date' ? <LoveScene love={wedding ? STAGES[MARRIED].from : loveProgress(getState())} /> : undefined}
         text={mission.title}
         stars={done.stars}
         stats={[
@@ -203,7 +204,7 @@ function MissionPlay({ kind, mission, flow, exit, onRestart }: { kind: MissionKi
       </div>
       {last ? (
         <button className="btn btn-primary btn-block" onClick={finish} autoFocus>
-          {TEXT[kind].end}
+          {wedding ? 'Hochzeit feiern' : TEXT[kind].end}
         </button>
       ) : (
         !answered && (

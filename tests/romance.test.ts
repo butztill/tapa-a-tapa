@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { DATES, UNITS, getUnitIndex, type Unit } from '../src/data';
 import { itemUnlocked, nextItem, unitItems } from '../src/lib/progress';
-import { COUPLE, STAGES, loveDistance, loveProgress, loveStage } from '../src/lib/romance';
+import { COUPLE, ENGAGED, MARRIED, STAGES, WEDDING, dateRecord, loveDistance, loveProgress, loveStage } from '../src/lib/romance';
 import { getState, type AppState } from '../src/lib/store';
 
 const done = { done: true, best: 3, count: 1, last: 1 };
@@ -11,10 +11,16 @@ const after = (units: Unit[], extra: string[] = []): AppState => ({
 });
 
 describe('Carlos und Pedro', () => {
-  it('kennen sich anfangs nicht und sind am Ende des Kurses verlobt', () => {
+  it('kennen sich anfangs nicht, sind am Ende des Kurses verlobt und nach der letzten Mission verheiratet', () => {
     expect(loveStage(loveProgress(after([])))).toBe(0);
     expect(loveProgress(after(UNITS))).toBe(UNITS.length);
-    expect(loveStage(UNITS.length)).toBe(STAGES.length - 1);
+    expect(loveStage(UNITS.length)).toBe(ENGAGED);
+    const wedding = dateRecord(WEDDING.unit);
+    expect(WEDDING.unit).toBe(UNITS.at(-1)!.id);
+    expect(loveStage(loveProgress(after(UNITS, [wedding])))).toBe(MARRIED);
+    expect(MARRIED).toBe(STAGES.length - 1);
+    // ohne den ganzen Kurs zählt die Hochzeit nicht
+    expect(loveStage(loveProgress(after(UNITS.slice(0, 5), [wedding])))).toBe(2);
   });
 
   it('rücken mit jeder Lektion näher zusammen', () => {
@@ -29,8 +35,8 @@ describe('Carlos und Pedro', () => {
     }
   });
 
-  it('haben acht spielbare Dates, jedes kurz vor der Stufe, zu der es führt', () => {
-    expect(DATES).toHaveLength(8);
+  it('haben neun spielbare Dates, jedes kurz vor der Stufe, zu der es führt', () => {
+    expect(DATES).toHaveLength(9);
     for (const d of DATES) {
       expect(d.goals.length, d.id).toBeGreaterThanOrEqual(3);
       expect(d.turns.at(-1)!.options).toHaveLength(0);
@@ -41,7 +47,7 @@ describe('Carlos und Pedro', () => {
     }
     const nr = DATES.map((d) => getUnitIndex(d.unit) + 1);
     expect(nr).toEqual([...nr].sort((a, b) => a - b));
-    for (const from of STAGES.map((s) => s.from).filter((f) => f > 2 && f < 48)) expect(nr).toContain(from - 1);
+    for (const from of STAGES.map((s) => s.from).filter((f) => f > 2 && f <= UNITS.length + 1)) expect(nr).toContain(from - 1);
   });
 
   it('schlagen ein Date nach dem Einheitentest vor, sperren aber nichts', () => {
