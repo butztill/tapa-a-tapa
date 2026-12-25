@@ -23,6 +23,8 @@ const units = [];
 const missions = [];
 /** Sondermissionen mit Carlos und Pedro */
 const dates = [];
+/** „El gran golpe“ mit der Luchsin Triana */
+const heist = [];
 const stories = [];
 /** Zeitform → Einheit, in der sie erklärt wird */
 const tenses = {};
@@ -131,6 +133,21 @@ function vocabulary(tag, rest, where, unit) {
   unit.words.push(id);
 }
 
+/** Wort für die Vorbereitung einer Mission: Ohne Bedeutung ist es ein Lernwort, sonst kommt es mit seinen Formen ins Glossar */
+function preparation(rest, where) {
+  const [head, g, extra] = fields(rest);
+  const name = text(head);
+  if (!g) {
+    if (!words.has(name)) errors.push(`${where}: „${name}“ ist kein Lernwort und braucht eine Bedeutung`);
+    const w = words.get(name);
+    return { h: w?.h ?? name, g: w?.g ?? '', id: name, forms: [name], where };
+  }
+  const bare = head.includes(' ') ? text(head.slice(head.indexOf(' ') + 1)) : name;
+  const list = [bare, ...(extra || '').split(/\s+/).filter(Boolean).map(text)];
+  for (const f of list) if (!glossary.has(f)) glossary.set(f, { h: name, p: '', g });
+  return { h: name, g, forms: list, where };
+}
+
 function read(file, onLine) {
   fs.readFileSync(path.join(SRC, file), 'utf8')
     .split('\n')
@@ -185,13 +202,16 @@ for (const level of LEVELS) {
 {
   let m = null;
   let scene = '';
-  read('missions.txt', (line, where) => {
-    const head = line.match(/^@(mission|date) (.+)/);
+  let speaker = '';
+  const lists = { mission: missions, date: dates, raub: heist };
+  const onLine = (line, where) => {
+    const head = line.match(/^@(mission|date|raub) (.+)/);
     if (head) {
       const [id, unit, title, icon, who] = fields(head[2]);
       if (!units.some((u) => u.id === unit)) errors.push(`${where}: unbekannte Einheit ${unit}`);
       m = { id, unit, title, icon, who, intro: '', goals: [], turns: [] };
-      (head[1] === 'date' ? dates : missions).push(m);
+      lists[head[1]].push(m);
+      speaker = '';
       return;
     }
     const tag = line[0];
@@ -199,10 +219,13 @@ for (const level of LEVELS) {
     if (tag === 'X') vocabulary('X', rest, where);
     else if (tag === 'I') m.intro = rest;
     else if (tag === 'Z') m.goals.push(rest);
+    else if (tag === 'R') m.recap = rest;
+    else if (tag === 'P') m.prep = [...(m.prep || []), preparation(rest, where)];
+    else if (tag === 'W') speaker = rest;
     else if (tag === '*') scene = rest;
     else if (tag === 'N') {
       const say = sentence(rest, where, m.unit);
-      if (say) m.turns.push({ say, ...(scene ? { scene } : {}), options: [] });
+      if (say) m.turns.push({ say, ...(scene ? { scene } : {}), ...(speaker ? { who: speaker } : {}), options: [] });
       scene = '';
     } else if (tag === '+' || tag === '-') {
       const [t, hint] = rest.split(' | ');
@@ -210,8 +233,10 @@ for (const level of LEVELS) {
       if (tag === '-' && !hint) errors.push(`${where}: Hinweis fehlt`);
       if (s) m.turns.at(-1).options.push({ s, ok: tag === '+', ...(hint ? { hint } : {}) });
     } else errors.push(`${where}: unbekannte Zeile: ${line}`);
-  });
-  for (const x of [...missions, ...dates])
+  };
+  read('missions.txt', onLine);
+  read('atraco.txt', onLine);
+  for (const x of [...missions, ...dates, ...heist])
     x.turns.forEach((t, i) => {
       const last = i === x.turns.length - 1;
       if (last ? t.options.length : t.options.length !== 3 || t.options.filter((o) => o.ok).length !== 1) errors.push(`Mission ${x.id}, Schritt ${i + 1}: drei Antworten, davon eine richtige, und am Ende keine`);
@@ -329,11 +354,34 @@ for (const u of units) {
   }
   u.sentences.forEach((s, i) => u.lessons[Math.max(0, ...s.words.map((w) => lessonOf.get(w) ?? 0))].sentences.push(i));
 }
-for (const m of [...missions, ...dates])
+for (const m of [...missions, ...dates, ...heist])
   for (const t of m.turns) {
     enrich(t.say);
     t.options.forEach((o) => enrich(o.s));
   }
+
+// Vorbereitung: Jedes Wort bekommt einen Beispielsatz aus seiner Mission. Was erst später im Kurs kommt, muss vorbereitet sein.
+for (const line of [dates, heist]) {
+  const prepared = new Set();
+  for (const m of line) {
+    const said = m.turns.flatMap((t) => [t.say, ...t.options.filter((o) => o.ok).map((o) => o.s)]);
+    const all = m.turns.flatMap((t) => [t.say, ...t.options.map((o) => o.s)]);
+    for (const p of m.prep || []) {
+      if (p.id) prepared.add(p.id);
+      const has = (s) => (p.id && s.words.includes(p.id)) || s.tokens.some((t) => p.forms.includes(t.toLowerCase()));
+      const s = said.find(has) || all.find(has);
+      if (s) p.ex = { tokens: s.tokens, de: s.de };
+      else errors.push(`${p.where}: „${p.h}“ kommt in der Mission nicht vor`);
+      delete p.where;
+      delete p.id;
+      delete p.forms;
+    }
+    for (const s of all)
+      for (const id of s.words)
+        if (unitIndex.get(words.get(id).unit) > unitIndex.get(m.unit) && !prepared.has(id) && !s.tokens.some((t) => inGlossary(t) && candidates(t).includes(id)))
+          errors.push(`Mission ${m.id}: „${id}“ kommt erst in ${words.get(id).unit} dran und fehlt in der Vorbereitung (${s.tokens.join(' ')})`);
+  }
+}
 
 for (const st of stories) st.sentences.forEach(enrich);
 for (const f of always) if (!tokens[f] && forms.has(f)) tokens[f] = forms.get(f)[0];
@@ -366,7 +414,7 @@ if (errors.length) {
 const write = (name, data) => fs.writeFileSync(path.join(OUT, name), JSON.stringify(data));
 fs.mkdirSync(OUT, { recursive: true });
 const levels = LEVELS.map(({ file, ...l }) => ({ ...l, units: units.filter((u) => u.level === l.level).map((u) => u.id) }));
-write('course.json', { levels, units, stories, missions, dates, tenses });
+write('course.json', { levels, units, stories, missions, dates, heist, tenses });
 write('words.json', { words: Object.fromEntries(words), glossary: Object.fromEntries(glossary), examples, tokens, also });
 // Nur für Chinesisch gebraucht, die App erwartet die Dateien aber
 write('chars.json', {});
@@ -375,4 +423,4 @@ write('syllables.json', {});
 write('bausteine.json', { groups: [], teile: {} });
 
 const sents = units.reduce((n, u) => n + u.sentences.length + u.dialogues.reduce((k, d) => k + d.lines.length, 0), 0);
-console.log(`✔ Spanisch: ${units.length} Einheiten, ${words.size} Wörter, ${sents} Sätze, ${missions.length} Missionen, ${dates.length} Dates, ${stories.length} Geschichten, ${units.reduce((n, u) => n + u.grammar.length, 0)} Grammatikthemen, ${units.reduce((n, u) => n + u.lessons.length, 0)} Lektionen`);
+console.log(`✔ Spanisch: ${units.length} Einheiten, ${words.size} Wörter, ${sents} Sätze, ${missions.length} Missionen, ${dates.length} Dates, ${heist.length} Raubzug-Missionen, ${stories.length} Geschichten, ${units.reduce((n, u) => n + u.grammar.length, 0)} Grammatikthemen, ${units.reduce((n, u) => n + u.lessons.length, 0)} Lektionen`);

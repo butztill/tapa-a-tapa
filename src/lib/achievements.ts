@@ -1,5 +1,5 @@
 import { COURSE } from '@course';
-import { DATES, MISSIONS, UNITS } from '../data';
+import { DATES, HEIST, MISSIONS, UNITS } from '../data';
 import { getState, setState, type AppState } from './store';
 import { PETS, petsFound } from './pets';
 import { WEDDING, dateRecord } from './romance';
@@ -50,6 +50,8 @@ export const ACHIEVEMENTS: Achievement[] = COURSE.achievements([
   { id: 'date1', icon: '恋', title: 'Amor', desc: 'Führ Carlos und Pedro auf ein Date.', check: (s) => DATES.some((d) => s.lessons[`${d.unit}-date`]?.done) },
   { id: 'dates', icon: '婚', title: 'Verkuppelt', desc: 'Schließe alle Date-Missionen ab.', check: (s) => DATES.length > 0 && DATES.every((d) => s.lessons[`${d.unit}-date`]?.done) },
   { id: 'boda', icon: '囍', title: '¡Vivan los novios!', desc: 'Sei bei der Hochzeit von Carlos und Pedro dabei.', check: (s) => !!WEDDING && !!s.lessons[dateRecord(WEDDING.unit)]?.done },
+  { id: 'golpe1', icon: '猫', title: 'Im Team', desc: 'Schließe deine erste Mission mit der Luchsin Triana ab.', check: (s) => HEIST.some((m) => s.lessons[`${m.unit}-raub`]?.done) },
+  { id: 'golpe', icon: '钻', title: 'El gran golpe', desc: 'Schließe alle Missionen des großen Coups ab.', check: (s) => HEIST.length > 0 && HEIST.every((m) => s.lessons[`${m.unit}-raub`]?.done) },
   { id: 'blitz1', icon: '电', title: 'Blitzsieg', desc: 'Besiege einen Endgegner in der Blitzrunde.', check: (s) => Object.entries(s.lessons).some(([id, l]) => id.endsWith('-blitz') && l.done) || Object.entries(s.games || {}).some(([id, g]) => id.startsWith('gegner-') && g.stars > 0) },
   { id: 'pets12', icon: '🧺', title: 'Tierlieb', desc: 'Finde 12 verschiedene Pets.', check: (s) => petsFound(s) >= 12 },
   { id: 'pets50', icon: '🎒', title: 'Sammelfieber', desc: 'Finde 50 verschiedene Pets.', check: (s) => petsFound(s) >= 50 },

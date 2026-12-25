@@ -49,6 +49,7 @@ export function StationDone({
   flow,
   exit,
   onRestart,
+  next: label = 'Weiter',
   figure,
   children,
 }: {
@@ -65,6 +66,8 @@ export function StationDone({
   flow: boolean;
   exit: string;
   onRestart: () => void;
+  /** Beschriftung des Hauptknopfs */
+  next?: string;
   /** ersetzt die jubelnde Figur */
   figure?: ReactNode;
   children?: ReactNode;
@@ -112,7 +115,7 @@ export function StationDone({
           Nochmal spielen
         </button>
         <button ref={next} className="btn btn-primary btn-block" onClick={() => navigate(flow ? '/learn/today' : exit, true)}>
-          Weiter
+          {label}
         </button>
       </div>
     </div>

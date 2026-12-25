@@ -1,7 +1,7 @@
 import { COURSE } from '@course';
 import { Tile } from '../components/Tokens';
 import { Fragment, useState } from 'react';
-import { LEVELS, UNITS, WORDS, BAUSTEIN_GROUPS, dateOf, getUnit, getUnitIndex, levelOf, missionOf, shortGloss, type Unit } from '../data';
+import { LEVELS, UNITS, WORDS, BAUSTEIN_GROUPS, getUnit, getUnitIndex, levelOf, missionOf, shortGloss, type Unit } from '../data';
 import { useAppState, dayKey, type AppState } from '../lib/store';
 import { isExtra, unitItems, unitUnlocked, itemUnlocked, isDone, unitProgress, nextItem, unitComplete, type UnitItem } from '../lib/progress';
 import { navigate } from '../lib/router';
@@ -10,6 +10,8 @@ import { checkWords } from '../lib/experiment';
 import { dueWords, eveningNow, morningWords } from '../lib/srs';
 import { todayPlan, lessonFits, lessonWordCount, type TodayPlan } from '../lib/today';
 import { STAGES, loveProgress, loveStage, stageTip } from '../lib/romance';
+import { STORYLINES, freshMissions } from '../lib/storylines';
+import { TrianaHead } from '../components/Triana';
 import { LoveScene } from '../components/LoveScene';
 import { CoupleHeads } from '../components/Pedro';
 import { UpdateBanner } from '../components/UpdateCard';
@@ -21,16 +23,15 @@ export function itemRoute(unitId: string, it: UnitItem) {
   return `/learn/${it.kind}/${unitId}`;
 }
 
-const KIND_ICON: Record<string, string> = { basics: 'music', bausteine: 'cards', lesson: 'book', grammar: 'puzzle', dialogue: 'chat', mission: 'mask', test: 'target', blitz: 'bolt', date: 'heart', exam: 'cap' };
+const KIND_ICON: Record<string, string> = { basics: 'music', bausteine: 'cards', lesson: 'book', grammar: 'puzzle', dialogue: 'chat', mission: 'mask', test: 'target', blitz: 'bolt', exam: 'cap' };
 
 const EXTRA_TEXT: Record<string, string> = {
   mission: 'Du spielst selbst mit und wählst deine Antworten',
   blitz: '60 Sekunden gegen einen Endgegner',
-  date: 'Flüster Carlos zu, was er zu Pedro sagen soll',
   exam: 'Bestehe mit 60 % und hol dir deine Urkunde',
 };
 /** Sekunden für die Zeitangabe auf der Startseite */
-const STEP_SECONDS: Record<string, number> = { mission: 120, date: 120, blitz: 90, exam: 720 };
+const STEP_SECONDS: Record<string, number> = { mission: 120, blitz: 90, exam: 720 };
 
 /** Extra-Station im Lernpfad, zwischen den Einheiten */
 function Station({ unit, item, color, state }: { unit: Unit; item: UnitItem; color: string; state: AppState }) {
@@ -48,8 +49,9 @@ function Station({ unit, item, color, state }: { unit: Unit; item: UnitItem; col
   );
 }
 
-/** Umschalter oben auf „Lernen“: der Kurs, die Minispiele oder das Sammelheft */
-export function LearnTabs({ on }: { on: 'course' | 'games' | 'pets' }) {
+/** Umschalter oben auf „Lernen“: der Kurs, die Minispiele, die Geschichten oder das Sammelheft */
+export function LearnTabs({ on }: { on: 'course' | 'games' | 'stories' | 'pets' }) {
+  const fresh = useAppState((s) => STORYLINES.some((l) => freshMissions(s, l).length > 0));
   return (
     <nav className="seg learn-tabs" aria-label="Lernen">
       <button className={on === 'course' ? 'on' : ''} aria-current={on === 'course' ? 'page' : undefined} onClick={() => navigate('/')}>
@@ -57,6 +59,10 @@ export function LearnTabs({ on }: { on: 'course' | 'games' | 'pets' }) {
       </button>
       <button className={on === 'games' ? 'on' : ''} aria-current={on === 'games' ? 'page' : undefined} onClick={() => navigate('/spiele')}>
         Minispiele
+      </button>
+      <button className={on === 'stories' ? 'on' : ''} aria-current={on === 'stories' ? 'page' : undefined} onClick={() => navigate('/geschichten')}>
+        Geschichten
+        {fresh && <span className="tab-dot" role="img" aria-label="neue Missionen" />}
       </button>
       <button className={on === 'pets' ? 'on' : ''} aria-current={on === 'pets' ? 'page' : undefined} onClick={() => navigate('/sammelheft')}>
         Sammelheft
@@ -157,6 +163,21 @@ export function LearnScreen() {
           <Icon name="chev" />
         </button>
       )}
+
+      {STORYLINES.map((line) => {
+        const fresh = freshMissions(state, line);
+        return (
+          fresh.length > 0 && (
+            <button key={line.kind} className="banner card banner-alt" onClick={() => navigate(line.path)}>
+              {line.kind === 'date' ? <CoupleHeads /> : <TrianaHead />}
+              <span>
+                <strong>{fresh.length === 1 ? 'Neue Mission:' : `${fresh.length} neue Missionen:`}</strong> {fresh.length === 1 ? fresh[0].title : line.title}
+              </span>
+              <Icon name="chev" />
+            </button>
+          )
+        );
+      })}
 
       {checks > 0 && (
         <button className="banner card banner-alt" onClick={() => navigate('/learn/check')}>
@@ -362,8 +383,6 @@ export function UnitScreen({ id }: { id: string }) {
                         ? unit.dialogues.map((d) => d.title).join(' · ')
                         : it.kind === 'mission'
                         ? missionOf(unit.id)?.intro
-                        : it.kind === 'date'
-                        ? dateOf(unit.id)?.intro
                         : isExtra(it)
                         ? EXTRA_TEXT[it.kind]
                         : 'Bestehe mit 80 %, um die nächste Einheit freizuschalten'}

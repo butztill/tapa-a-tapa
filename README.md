@@ -5,10 +5,11 @@ Eine Lern-App für Deutschsprachige, komplett auf Deutsch erklärt und **offline
 * **Lernpfad** aus Lektionen, Grammatik, Dialog, Rollen-Mission, Blitzrunde und Test, am Ende jeder Stufe eine Abschlussprüfung
 * **20 Lesegeschichten** und **16 Missionen**, in denen du selbst antwortest
 * **Carlos und Pedro**: Anfangs kennen sich der Stier und das andalusische Pferd nicht, mit jeder gelernten Station rücken sie näher zusammen (`src/lib/romance.ts`). In neun **Date-Missionen** flüsterst du Carlos zu, was er sagen soll, die letzte ist die Hochzeit
+* **El gran golpe**: Die Iberische Luchsin Triana plant einen Raubüberfall. Zwölf Missionen, neue Wörter übst du vorher in einer kleinen Vorbereitung. Beide Geschichten stehen im Tab **Geschichten** unter „Lernen“, werden mit dem Kursfortschritt frei und sind freiwillig (`src/lib/storylines.ts`)
 * **el oder la** und **Verbformen** als eigene Übungen: Gegenwart, Perfekt, Indefinido, Imperfekt, Futur, Konditional und beide Subjuntivos, jeweils ab der Einheit, die sie erklärt
 * **Minispiele** als eigener Tab unter „Lernen“: Tapas-Regen, Piñata, Sopa de letras, Memory, ¿Verdad o mentira?, Hör-Bingo, acht Endgegner und Rennen gegen die Uhr
 * **Sammelheft** mit 250 selbst gezeichneten Pets aus Spanien, je 50 Tiere, Speisen und Getränke, Orte, Kulturobjekte und Pets zu Gesang und Tanz, jedes mit einer Beschreibung auf Deutsch und Spanisch: Jede geschaffte Lektion, jedes Date und jedes gewonnene Minispiel bringt eins, mit einem von fünf Seltenheits-Stempeln (`src/lib/pets.ts`)
-* Beide Maskottchen sind selbst gezeichnet (`src/components/Carlos.tsx`, `Pedro.tsx`)
+* Beide Maskottchen sind selbst gezeichnet (`src/components/Carlos.tsx`, `Pedro.tsx`), ebenso Triana (`Triana.tsx`)
 * **Wiederholungen** genau dann, wenn du sie brauchst (FSRS über [ts-fsrs](https://github.com/open-spaced-repetition/ts-fsrs))
 * **Vorlesen** mit der spanischen Stimme deines Geräts, dazu Hör-, Sprech- und Schreibübungen
 * **Freund-Duell**: zehn Wörter als Code verschicken, ohne Server und Anmeldung
@@ -31,7 +32,7 @@ npm run build     # Daten erzeugen, Typprüfung, Build nach dist/
 npx cap sync android && (cd android && ./gradlew assembleDebug)   # Android-APK (Android SDK nötig)
 ```
 
-* Kursinhalte: `content/a1.txt`, `a1plus.txt`, `a2.txt`, `b1.txt`, `missions.txt` und `stories.txt`, das Format steht oben in `a1.txt` und den beiden letzten Dateien. `scripts/build-data.mjs` baut daraus die Daten und meldet unbekannte Wörter, `node scripts/build-data.mjs --pruefen` listet zusätzlich Wörter, die vor ihrer Einheit vorkommen, und mehrdeutige Formen.
+* Kursinhalte: `content/a1.txt`, `a1plus.txt`, `a2.txt`, `b1.txt`, `missions.txt`, `atraco.txt` und `stories.txt`, das Format steht oben in `a1.txt` und den drei letzten Dateien. `scripts/build-data.mjs` baut daraus die Daten und meldet unbekannte Wörter, `node scripts/build-data.mjs --pruefen` listet zusätzlich Wörter, die vor ihrer Einheit vorkommen, und mehrdeutige Formen.
 * Verbformen berechnet `scripts/conjugate.mjs`.
 * Mehr als 1296 Wörter passen nicht in die Duell-Codes (`src/lib/duel.ts`).
 * Kursbezogene Einstellungen und Texte: `src/course/es.ts`, Farben: `src/course/theme-es.css`
