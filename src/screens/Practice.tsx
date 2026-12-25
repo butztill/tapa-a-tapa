@@ -1,5 +1,6 @@
 import { COURSE } from '@course';
-import { Coin, Tile } from '../components/Tokens';
+import { DoneFigure } from '../components/StationDone';
+import { Tile } from '../components/Tokens';
 import { useMemo, useState } from 'react';
 import { LEVELS, UNITS, WORDS, EXAMPLES, sentenceText } from '../data';
 import { useAppState, useSettings } from '../lib/store';
@@ -193,7 +194,7 @@ export function FlashcardsScreen() {
   if (finished) {
     return (
       <div className="session-done">
-        <Coin c="好" size="l" />
+        <DoneFigure glyph="好" happy />
         <h1>Stapel durch!</h1>
         <p className="muted">
           {count.good} sofort gewusst{count.again > 0 && ` · ${count.again} erst nach Wiederholung`}

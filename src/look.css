@@ -1075,3 +1075,463 @@ input[type='range'] {
     min-height: 420px;
   }
 }
+
+/* ---------- Umschalter „Kurs / Minispiele“ ---------- */
+.learn-tabs {
+  align-self: center;
+  width: min(100%, 320px);
+}
+.learn-tabs button {
+  flex: 1;
+  min-height: 40px;
+  font-size: 0.95rem;
+}
+.stage .learn-tabs {
+  width: min(calc(100% - 32px), 320px);
+  margin-top: 14px;
+  flex-shrink: 0;
+}
+.games-note {
+  margin: 0;
+}
+
+/* ---------- Carlos, das Maskottchen ---------- */
+.carlos {
+  display: block;
+  width: 190px;
+  max-width: 100%;
+  margin: 0 auto;
+}
+.tip-carlos {
+  width: 170px;
+}
+.done-figure {
+  position: relative;
+}
+.done-figure .coin {
+  position: absolute;
+  right: -14px;
+  bottom: 4px;
+}
+.games-hello {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.games-hello p {
+  position: relative;
+  flex: 1;
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.games-hello p::before {
+  content: '';
+  position: absolute;
+  left: -5px;
+  top: calc(50% - 6px);
+  width: 12px;
+  height: 12px;
+  background: inherit;
+  transform: rotate(45deg);
+}
+.carlos-head {
+  width: 84px;
+  flex-shrink: 0;
+}
+.list-row:disabled {
+  opacity: 0.55;
+}
+.boss-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.boss-grid .mj {
+  margin-bottom: 4px;
+}
+
+/* ---------- Minispiele ---------- */
+.hearts {
+  color: var(--bad);
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+.hearts .gone {
+  color: var(--line-strong);
+}
+
+/* Tapas-Regen */
+.screen.rain {
+  height: calc(100dvh - 8px);
+  padding-bottom: 12px;
+}
+.rain-sky {
+  --plate: 118px;
+  container-type: size;
+  position: relative;
+  flex: 1;
+  min-height: 260px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: linear-gradient(color-mix(in srgb, var(--tone4) 16%, var(--bg)), var(--bg) 80%);
+}
+/* der Boden: eine Reihe Kacheln */
+.rain-sky::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 18px;
+  background: repeating-linear-gradient(90deg, #1d4e89 0 18px, #fffdf8 18px 36px);
+}
+.rain-plate {
+  position: absolute;
+  top: 0;
+  width: 33.33%;
+  height: var(--plate);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  touch-action: manipulation;
+  user-select: none;
+  transform: translateY(calc((100cqh - 18px) * var(--y) - var(--plate) * var(--y)));
+}
+.rain-dish {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  font-size: 32px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffdf8 56%, #e9dfcc 58% 60%, #fffdf8 62%);
+  box-shadow: 0 0 0 2px #1d4e89, 0 6px 10px -4px var(--cast);
+}
+.rain-plate .hz {
+  max-width: 100%;
+  padding: 2px 8px;
+  font-size: 0.95rem;
+  font-weight: 650;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+  border-radius: 10px;
+  color: var(--ink);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.rain-plate.right .hz {
+  color: #fff;
+  background: #2b8a3e;
+}
+.rain-plate.wrong .hz {
+  color: #fff;
+  background: #c0390b;
+}
+.rain-plate.dim {
+  opacity: 0.35;
+}
+
+/* Piñata */
+.pinata-stage {
+  position: relative;
+  height: 120px;
+  text-align: center;
+}
+.pinata-stage::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  height: 26px;
+  border-left: 2px solid var(--line-strong);
+}
+.pinata-body {
+  display: inline-block;
+  margin-top: 14px;
+  font-size: 76px;
+  line-height: 1.2;
+  transform-origin: 50% -10px;
+}
+.pinata-body.hit {
+  animation: swing 0.6s;
+}
+.pinata-body.burst {
+  animation: pop 0.4s;
+}
+.pinata-candy {
+  position: absolute;
+  left: 50%;
+  top: 40px;
+  font-size: 26px;
+  animation: candy 1.2s ease-in forwards;
+}
+@keyframes swing {
+  25% {
+    transform: rotate(14deg);
+  }
+  60% {
+    transform: rotate(-9deg);
+  }
+}
+@keyframes candy {
+  30% {
+    transform: translate(calc(-50% + var(--n) * 34px), -34px);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(calc(-50% + var(--n) * 58px), 110px) rotate(180deg);
+    opacity: 0;
+  }
+}
+.pinata-de {
+  text-align: center;
+}
+.pinata-word {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+}
+.pinata-word span {
+  flex: 0 1 34px;
+  height: 44px;
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 42px;
+  text-align: center;
+  border-bottom: 3px solid var(--line-strong);
+}
+.pinata-word .on {
+  border-color: var(--ok);
+}
+.pinata-word .miss {
+  color: var(--bad);
+}
+.pinata-keys {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 8px;
+}
+.pinata-keys > div {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+}
+.pinata-keys button {
+  flex: 0 1 44px;
+  height: 50px;
+  padding: 0;
+  font-size: 1.15rem;
+  font-weight: 650;
+  border-radius: 10px;
+  color: var(--ink);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line), 0 2px 0 var(--line-strong);
+}
+.pinata-keys .yes {
+  color: #fff;
+  background: #2b8a3e;
+}
+.pinata-keys .no {
+  opacity: 0.3;
+}
+
+/* Sopa de letras */
+.sopa {
+  display: grid;
+  gap: 3px;
+  width: min(100%, 460px);
+  align-self: center;
+  padding: 8px;
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.sopa span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  font-size: 1.2rem;
+  font-weight: 650;
+  text-transform: uppercase;
+  border-radius: 9px;
+  cursor: pointer;
+}
+.sopa .found {
+  color: #fff;
+  background: #2b8a3e;
+}
+.sopa .hint {
+  box-shadow: inset 0 0 0 3px var(--gold);
+}
+.sopa .sel {
+  color: #fff;
+  background: #2b64a6;
+}
+.sopa-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sopa-list li {
+  display: flex;
+  flex-direction: column;
+  padding: 6px 12px;
+  line-height: 1.3;
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+.sopa-list strong {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+.sopa-list .found strong {
+  font-weight: 700;
+  color: var(--ok);
+}
+
+/* Memory */
+.memory {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.memory-card {
+  position: relative;
+  height: clamp(96px, 17dvh, 150px);
+  padding: 0;
+  perspective: 600px;
+}
+.memory-card > span {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  border-radius: 14px;
+  backface-visibility: hidden;
+  transition: transform 0.28s;
+}
+.memory-back {
+  background: radial-gradient(circle at 50% 50%, #e8a317 0 9px, transparent 10px), radial-gradient(circle at 0 0, #fffdf8 0 24px, transparent 25px), radial-gradient(circle at 100% 0, #fffdf8 0 24px, transparent 25px),
+    radial-gradient(circle at 0 100%, #fffdf8 0 24px, transparent 25px), radial-gradient(circle at 100% 100%, #fffdf8 0 24px, transparent 25px), linear-gradient(160deg, #3a74b6, #1d4e89);
+  box-shadow: inset 0 0 0 3px #1d4e89, 0 3px 0 #133459;
+}
+.memory-front {
+  transform: rotateY(180deg);
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 2px var(--line-strong);
+}
+.memory-card.es .memory-front {
+  box-shadow: inset 0 0 0 2px #2b64a6;
+}
+.memory-card.open .memory-back {
+  transform: rotateY(180deg);
+}
+.memory-card.open .memory-front {
+  transform: none;
+}
+.memory-card.done .memory-front {
+  background: var(--ok-soft);
+  box-shadow: inset 0 0 0 2px var(--ok);
+}
+
+/* ¿Verdad o mentira? */
+.verdad.yes {
+  background: var(--ok-soft);
+}
+.verdad.no {
+  background: var(--bad-soft);
+}
+.verdad-note {
+  min-height: 1.5em;
+}
+.verdad-answers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.verdad-answers .btn {
+  flex-direction: column;
+  gap: 0;
+  min-height: 92px;
+  font-size: 1.15rem;
+  color: #fff;
+}
+.verdad-answers .verdad-yes {
+  background: #2b8a3e;
+}
+.verdad-answers .verdad-no {
+  background: #b4461f;
+}
+
+/* Hör-Bingo */
+.bingo-call {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+}
+.bingo-call .duel-clock {
+  margin-left: auto;
+}
+.bingo {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+.bingo button {
+  height: clamp(74px, 13dvh, 110px);
+  padding: 4px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  border-radius: 12px;
+  color: var(--ink);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+.bingo .hit {
+  color: #fff;
+  background: #2b64a6;
+}
+.bingo .line {
+  color: #1b2433;
+  background: #e8a317;
+  animation: pop 0.4s;
+}
+.bingo .wrong {
+  background: var(--bad-soft);
+  animation: shake 0.3s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pinata-body,
+  .pinata-candy,
+  .bingo button {
+    animation: none !important;
+  }
+  .memory-card > span {
+    transition: none;
+  }
+}

@@ -1,4 +1,5 @@
 import { COURSE } from '@course';
+import { DoneFigure, useFocusFromTop } from '../components/StationDone';
 import { Coin, Tile } from '../components/Tokens';
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { WORDS, EXAMPLES, CHARS, TEILE, BAUSTEIN_GROUPS, lookup, wordOf, sentenceText, shortGloss, getStory, type Sentence } from '../data';
@@ -414,9 +415,10 @@ function fmtTime(s: number) {
 
 function SessionDone({ spec, done, onExit, onRestart }: { spec: SessionSpec; done: DoneInfo; onExit: () => void; onRestart?: () => void }) {
   const failed = !done.passed;
+  const next = useFocusFromTop();
   return (
     <div className="session-done">
-      <Coin c={failed ? '再' : done.stars === 3 ? '棒' : '好'} size="l" />
+      <DoneFigure glyph={failed ? '再' : done.stars === 3 ? '棒' : '好'} happy={!failed} />
       <h1>{failed ? (spec.kind === 'exam' ? 'Noch nicht bestanden' : 'Fast geschafft!') : spec.kind === 'placement' || spec.kind === 'exam' ? 'Bestanden!' : 'Geschafft!'}</h1>
       <p className="muted">
         {failed
@@ -501,7 +503,7 @@ function SessionDone({ spec, done, onExit, onRestart }: { spec: SessionSpec; don
           <button className="btn btn-block" onClick={onExit}>
             Für heute aufhören
           </button>
-          <button className="btn btn-primary btn-block" onClick={() => navigate('/learn/today', true)} autoFocus>
+          <button ref={next} className="btn btn-primary btn-block" onClick={() => navigate('/learn/today', true)}>
             Weiter
           </button>
         </div>
@@ -512,7 +514,7 @@ function SessionDone({ spec, done, onExit, onRestart }: { spec: SessionSpec; don
             {failed ? 'Nochmal versuchen' : 'Noch eine Runde'}
           </button>
         )}
-        <button className="btn btn-primary btn-block" onClick={onExit} autoFocus>
+        <button ref={next} className="btn btn-primary btn-block" onClick={onExit}>
           {spec.kind === 'exam' && !failed ? 'Zur Urkunde' : 'Weiter'}
         </button>
       </div>
@@ -1496,7 +1498,7 @@ function McEx({ ex, locked, setReady, registerCheck }: ExProps<Extract<Exercise,
 }
 
 // ---------- Paare zuordnen ----------
-function MatchEx({ ex, finish }: ExProps<Extract<Exercise, { kind: 'match' }>>) {
+export function MatchEx({ ex, finish }: ExProps<Extract<Exercise, { kind: 'match' }>>) {
   const settings = useSettings();
   const peek = usePeek(false, ex.words);
   const left = useMemo(() => shuffle(ex.words), [ex.words]);

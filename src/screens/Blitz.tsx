@@ -1,17 +1,16 @@
 import { Tile } from '../components/Tokens';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { WORDS, getUnit, shortGloss } from '../data';
 import { addXp, getState, markLesson, markTried } from '../lib/store';
 import { needsPinyin } from '../lib/srs';
 import { evaluateAchievements, type Achievement } from '../lib/achievements';
 import { navigate } from '../lib/router';
 import { playSound, vibrate } from '../lib/sound';
-import { BLITZ_MS, BOSS_HP, COMBO_FROM, PENALTY_MS, blitzQuestions, blitzStars, bossOf, hitDamage } from '../lib/blitz';
+import { useClock } from '../lib/clock';
+import { BLITZ_MS, BOSS_HP, COMBO_FROM, PENALTY_MS, blitzQuestions, blitzStars, bossOf, hitDamage, type BlitzQuestion } from '../lib/blitz';
 import { Header, Icon, Pinyin, ProgressBar } from '../components/common';
 import { StationDone } from '../components/StationDone';
 import { Later } from './Mission';
-
-const TICK = 100;
 
 export function BlitzScreen({ unitId, flow }: { unitId: string; flow: boolean }) {
   const [round, setRound] = useState(0);
@@ -23,17 +22,42 @@ export function BlitzScreen({ unitId, flow }: { unitId: string; flow: boolean })
         <p className="muted">Diese Blitzrunde gibt es nicht.</p>
       </div>
     );
-  if (round > 0) return <BlitzPlay key={round} unitId={unitId} flow={flow} exit={exit} onRestart={() => setRound((r) => r + 1)} />;
   const boss = bossOf(unitId);
+  const id = `${unitId}-blitz`;
+  if (round > 0)
+    return (
+      <BlitzPlay
+        key={round}
+        boss={boss}
+        questions={() => blitzQuestions(unitId)}
+        onResult={(won, stars) => (won ? markLesson(id, stars) : markTried(id))}
+        flow={flow}
+        exit={exit}
+        onRestart={() => setRound((r) => r + 1)}
+      />
+    );
   return (
     <div className="screen">
       <Header title="Blitzrunde" onBack={() => navigate(flow ? '/' : exit, true)} />
+      <BlitzRules boss={boss} words="Wörtern aus den letzten Einheiten und ein paar älteren" onStart={() => setRound(1)} />
+      <Later id={id} flow={flow} exit={exit} />
+    </div>
+  );
+}
+
+type Boss = ReturnType<typeof bossOf>;
+
+/** Gegner, Regeln und Startknopf */
+export function BlitzRules({ boss, words, onStart, children }: { boss: Boss; /** „mit …“ */ words: string; onStart: () => void; children?: ReactNode }) {
+  return (
+    <>
       <div className="card station-intro">
         <Tile c={boss.icon} size="l" />
         <h1>{boss.name}</h1>
         <p>
-          Besiege ihn in {BLITZ_MS / 1000} Sekunden mit Wörtern aus den letzten Einheiten und ein paar älteren. Ohne Ton.
+          Besiege ihn in {BLITZ_MS / 1000} Sekunden mit {words}. Ohne Ton.
         </p>
+        {children}
       </div>
       <div className="card">
         <ul className="goal-list">
@@ -43,10 +67,26 @@ export function BlitzScreen({ unitId, flow }: { unitId: string; flow: boolean })
           <li>Dein Wiederholplan ändert sich dadurch nicht.</li>
         </ul>
       </div>
-      <button className="btn btn-primary btn-block" onClick={() => setRound(1)}>
+      <button className="btn btn-primary btn-block" onClick={onStart}>
         <Icon name="bolt" size={18} /> Kampf starten
       </button>
-      <Later id={`${unitId}-blitz`} flow={flow} exit={exit} />
+    </>
+  );
+}
+
+/** Verpasste Wörter am Ende einer Runde, zum Nachschlagen */
+export function MissedWords({ ids }: { ids: string[] }) {
+  if (!ids.length) return null;
+  return (
+    <div className="done-words card">
+      <div className="small muted">Schau dir diese noch einmal an</div>
+      <div className="chips">
+        {ids.map((id) => (
+          <button key={id} className="chip" onClick={() => navigate(`/word/${encodeURIComponent(id)}`)}>
+            <span className="hz">{WORDS[id].h}</span> <span className="small muted">{shortGloss(WORDS[id].g)}</span>
+          </button>
+        ))}
+      </div>
     </div>
   );
 }
@@ -59,9 +99,24 @@ interface End {
   achievements: Achievement[];
 }
 
-function BlitzPlay({ unitId, flow, exit, onRestart }: { unitId: string; flow: boolean; exit: string; onRestart: () => void }) {
-  const boss = bossOf(unitId);
-  const qs = useMemo(() => blitzQuestions(unitId), [unitId]);
+export function BlitzPlay({
+  boss,
+  questions,
+  onResult,
+  flow,
+  exit,
+  onRestart,
+}: {
+  boss: Boss;
+  questions: () => BlitzQuestion[];
+  /** Ergebnis festhalten, bevor XP und Erfolge vergeben werden */
+  onResult: (won: boolean, stars: number, secs: number) => void;
+  flow: boolean;
+  exit: string;
+  onRestart: () => void;
+}) {
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const qs = useMemo(questions, []);
   const [i, setI] = useState(0);
   const [sel, setSel] = useState<string | null>(null);
   const [hp, setHp] = useState(BOSS_HP);
@@ -82,26 +137,18 @@ function BlitzPlay({ unitId, flow, exit, onRestart }: { unitId: string; flow: bo
       const secs = Math.round((BLITZ_MS - msLeft) / 1000);
       const stars = won ? blitzStars(msLeft) : 0;
       const xp = right + stars * 5;
-      if (won) markLesson(`${unitId}-blitz`, stars);
-      else markTried(`${unitId}-blitz`);
+      onResult(won, stars, secs);
       addXp(xp, secs, total, right);
       playSound(won ? 'complete' : 'wrong');
       setEnd({ won, stars, xp, secs, achievements: evaluateAchievements() });
     },
-    [unitId],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [],
   );
 
-  // Die Uhr steht, solange die App im Hintergrund ist
-  useEffect(() => {
-    let last = Date.now();
-    const t = setInterval(() => {
-      const now = Date.now();
-      const dt = document.hidden ? 0 : Math.min(now - last, TICK * 5);
-      last = now;
-      if (!over.current) setLeft((l) => Math.max(0, l - dt));
-    }, TICK);
-    return () => clearInterval(t);
-  }, []);
+  useClock((dt) => {
+    if (!over.current) setLeft((l) => Math.max(0, l - dt));
+  });
   useEffect(() => {
     if (hp <= 0) finish(true, left);
     else if (left <= 0) finish(false, 0);
@@ -166,18 +213,7 @@ function BlitzPlay({ unitId, flow, exit, onRestart }: { unitId: string; flow: bo
         exit={exit}
         onRestart={onRestart}
       >
-        {missed.current.length > 0 && (
-          <div className="done-words card">
-            <div className="small muted">Schau dir diese noch einmal an</div>
-            <div className="chips">
-              {missed.current.map((id) => (
-                <button key={id} className="chip" onClick={() => navigate(`/word/${encodeURIComponent(id)}`)}>
-                  <span className="hz">{WORDS[id].h}</span> <span className="small muted">{shortGloss(WORDS[id].g)}</span>
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
+        <MissedWords ids={missed.current} />
       </StationDone>
     );
 

@@ -5,6 +5,8 @@ Eine Lern-App für Deutschsprachige, komplett auf Deutsch erklärt und **offline
 * **Lernpfad** aus Lektionen, Grammatik, Dialog, Rollen-Mission, Blitzrunde und Test, am Ende jeder Stufe eine Abschlussprüfung
 * **20 Lesegeschichten** und **16 Missionen**, in denen du selbst antwortest
 * **el oder la** und **Verbformen** als eigene Übungen: Gegenwart, Perfekt, Indefinido, Imperfekt, Futur, Konditional und beide Subjuntivos, jeweils ab der Einheit, die sie erklärt
+* **Minispiele** als eigener Tab unter „Lernen“: Tapas-Regen, Piñata, Sopa de letras, Memory, ¿Verdad o mentira?, Hör-Bingo, acht Endgegner und Rennen gegen die Uhr
+* **Carlos**, der Stier, begleitet dich durch die App (selbst gezeichnet, `src/components/Carlos.tsx`)
 * **Wiederholungen** genau dann, wenn du sie brauchst (FSRS über [ts-fsrs](https://github.com/open-spaced-repetition/ts-fsrs))
 * **Vorlesen** mit der spanischen Stimme deines Geräts, dazu Hör-, Sprech- und Schreibübungen
 * **Freund-Duell**: zehn Wörter als Code verschicken, ohne Server und Anmeldung
