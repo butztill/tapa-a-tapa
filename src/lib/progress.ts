@@ -1,9 +1,9 @@
 import { COURSE } from '@course';
-import { LEVELS, UNITS, BAUSTEIN_GROUPS, getUnitIndex, missionOf, type Unit } from '../data';
+import { LEVELS, UNITS, BAUSTEIN_GROUPS, dateOf, getUnitIndex, missionOf, type Unit } from '../data';
 import { setState, type AppState } from './store';
 import { markKnown } from './srs';
 
-export type ItemKind = 'basics' | 'bausteine' | 'lesson' | 'grammar' | 'dialogue' | 'mission' | 'test' | 'blitz' | 'exam';
+export type ItemKind = 'basics' | 'bausteine' | 'lesson' | 'grammar' | 'dialogue' | 'mission' | 'test' | 'blitz' | 'date' | 'exam';
 export interface UnitItem {
   id: string;
   kind: ItemKind;
@@ -12,7 +12,7 @@ export interface UnitItem {
 }
 
 /** Stationen, die Abwechslung bringen: ein Angebot, das nichts sperrt und nicht zum Einheiten-Fortschritt zählt */
-const EXTRA_KINDS = new Set<ItemKind>(['mission', 'blitz', 'exam']);
+const EXTRA_KINDS = new Set<ItemKind>(['mission', 'blitz', 'date', 'exam']);
 export const isExtra = (it: UnitItem) => EXTRA_KINDS.has(it.kind);
 
 /** Nach jeder dritten Einheit einer Stufe (Spanisch: jeder zweiten) wartet eine Blitzrunde, nach der letzten die Stufenprüfung */
@@ -40,6 +40,8 @@ export function unitItems(u: Unit): UnitItem[] {
   const mission = missionOf(u.id);
   if (mission) items.push({ id: `${u.id}-mission`, kind: 'mission', label: `Mission: ${mission.title}`, index: items.length });
   items.push({ id: `${u.id}-test`, kind: 'test', label: 'Einheitentest', index: items.length });
+  const date = dateOf(u.id);
+  if (date) items.push({ id: `${u.id}-date`, kind: 'date', label: `Date: ${date.title}`, index: items.length });
   const inLevel = LEVELS.find((l) => l.level === u.level)!.units;
   const nr = inLevel.indexOf(u.id) + 1;
   if (nr === inLevel.length) items.push({ id: `exam-${u.level}`, kind: 'exam', label: COURSE.examLabel(u.level), index: items.length });

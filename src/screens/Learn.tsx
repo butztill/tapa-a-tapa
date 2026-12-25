@@ -1,7 +1,7 @@
 import { COURSE } from '@course';
 import { Tile } from '../components/Tokens';
 import { Fragment, useState } from 'react';
-import { LEVELS, UNITS, WORDS, BAUSTEIN_GROUPS, getUnit, getUnitIndex, levelOf, missionOf, shortGloss, type Unit } from '../data';
+import { LEVELS, UNITS, WORDS, BAUSTEIN_GROUPS, dateOf, getUnit, getUnitIndex, levelOf, missionOf, shortGloss, type Unit } from '../data';
 import { useAppState, dayKey, type AppState } from '../lib/store';
 import { isExtra, unitItems, unitUnlocked, itemUnlocked, isDone, unitProgress, nextItem, unitComplete, type UnitItem } from '../lib/progress';
 import { navigate } from '../lib/router';
@@ -9,7 +9,9 @@ import { Icon, Ring, Header, ProgressBar, AudioButton, Pinyin, Modal } from '../
 import { checkWords } from '../lib/experiment';
 import { dueWords, eveningNow, morningWords } from '../lib/srs';
 import { todayPlan, lessonFits, lessonWordCount, type TodayPlan } from '../lib/today';
-import { Azulejos } from '../components/Azulejos';
+import { STAGES, loveProgress, loveStage, stageTip } from '../lib/romance';
+import { LoveScene } from '../components/LoveScene';
+import { CoupleHeads } from '../components/Pedro';
 import { UpdateBanner } from '../components/UpdateCard';
 import { UNIT_GLYPHS } from '../lib/unitGlyphs';
 
@@ -19,15 +21,16 @@ export function itemRoute(unitId: string, it: UnitItem) {
   return `/learn/${it.kind}/${unitId}`;
 }
 
-const KIND_ICON: Record<string, string> = { basics: 'music', bausteine: 'cards', lesson: 'book', grammar: 'puzzle', dialogue: 'chat', mission: 'mask', test: 'target', blitz: 'bolt', exam: 'cap' };
+const KIND_ICON: Record<string, string> = { basics: 'music', bausteine: 'cards', lesson: 'book', grammar: 'puzzle', dialogue: 'chat', mission: 'mask', test: 'target', blitz: 'bolt', date: 'heart', exam: 'cap' };
 
 const EXTRA_TEXT: Record<string, string> = {
   mission: 'Du spielst selbst mit und wählst deine Antworten',
   blitz: '60 Sekunden gegen einen Endgegner',
+  date: 'Flüster Carlos zu, was er zu Pedro sagen soll',
   exam: 'Bestehe mit 60 % und hol dir deine Urkunde',
 };
 /** Sekunden für die Zeitangabe auf der Startseite */
-const STEP_SECONDS: Record<string, number> = { mission: 120, blitz: 90, exam: 720 };
+const STEP_SECONDS: Record<string, number> = { mission: 120, date: 120, blitz: 90, exam: 720 };
 
 /** Extra-Station im Lernpfad, zwischen den Einheiten */
 function Station({ unit, item, color, state }: { unit: Unit; item: UnitItem; color: string; state: AppState }) {
@@ -97,6 +100,8 @@ export function LearnScreen() {
   // Nur die Stufe, an der du gerade bist, ist aufgeklappt; die anderen auf Tipp
   const currentLevel = nxt?.unit.level ?? LEVELS[LEVELS.length - 1].level;
   const [openLevels, setOpenLevels] = useState<Record<number, boolean>>({});
+  const love = loveProgress(state);
+  const romance = loveStage(love);
   const stage = started ? todayStage(plan!, morning, nxt) : firstStage(nxt);
   return (
     <div className="screen home">
@@ -107,9 +112,12 @@ export function LearnScreen() {
         </header>
         <LearnTabs on="course" />
 
-        <div className="still no-orb">
-          <Azulejos />
-        </div>
+        <button className="still no-orb love-still" aria-label={`Carlos und Pedro: ${STAGES[romance].title}`} onClick={() => navigate('/carlos-pedro')}>
+          <LoveScene love={love} />
+          <span className="love-tag small">
+            {STAGES[romance].title} <Icon name="chev" size={14} />
+          </span>
+        </button>
 
         <div className="stage-text">
           <h1>{stage.title}</h1>
@@ -134,6 +142,16 @@ export function LearnScreen() {
             <span className="small muted">{nxt.item.label}</span>
           </span>
           <Icon name="chev" size={20} />
+        </button>
+      )}
+
+      {romance > 0 && !state.seenTips[stageTip(romance)] && (
+        <button className="banner card banner-alt" onClick={() => navigate('/carlos-pedro')}>
+          <CoupleHeads />
+          <span>
+            <strong>Neues von Carlos und Pedro:</strong> {STAGES[romance].title}
+          </span>
+          <Icon name="chev" />
         </button>
       )}
 
@@ -341,6 +359,8 @@ export function UnitScreen({ id }: { id: string }) {
                         ? unit.dialogues.map((d) => d.title).join(' · ')
                         : it.kind === 'mission'
                         ? missionOf(unit.id)?.intro
+                        : it.kind === 'date'
+                        ? dateOf(unit.id)?.intro
                         : isExtra(it)
                         ? EXTRA_TEXT[it.kind]
                         : 'Bestehe mit 80 %, um die nächste Einheit freizuschalten'}

@@ -1,6 +1,6 @@
 import { COURSE } from '@course';
 import { useCallback, useEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from 'react';
-import { MISSIONS, WORDS, getUnit } from '../data';
+import { DATES, MISSIONS, WORDS, getUnit } from '../data';
 import { evaluateAchievements, type Achievement } from '../lib/achievements';
 import { PENALTY_MS, freeBlitzQuestions } from '../lib/blitz';
 import { useClock } from '../lib/clock';
@@ -26,6 +26,8 @@ import { learnedWords } from '../lib/srs';
 import { addXp, getState, markGame, useAppState, type AppState } from '../lib/store';
 import { UNIT_GLYPHS } from '../lib/unitGlyphs';
 import { CarlosHead } from '../components/Carlos';
+import { CoupleHeads } from '../components/Pedro';
+import { STAGES, currentStage, datesDone } from '../lib/romance';
 import { Header, Icon, ProgressBar } from '../components/common';
 import { StationDone } from '../components/StationDone';
 import { Tile } from '../components/Tokens';
@@ -50,7 +52,7 @@ function Stars({ n }: { n: number }) {
   );
 }
 
-function GameRow({ icon, title, desc, need, stars, to }: { icon: string; title: string; desc: string; /** Bedingung, solange das Spiel gesperrt ist */ need?: string | false; stars?: number; to: string }) {
+export function GameRow({ icon, title, desc, need, stars, to }: { icon: string; title: string; desc: string; /** Bedingung, solange das Spiel gesperrt ist */ need?: string | false; stars?: number; to: string }) {
   return (
     <button className="list-row" disabled={!!need} onClick={() => navigate(to)}>
       <Tile c={icon} size="s" />
@@ -132,6 +134,18 @@ export function GamesScreen() {
           <GameRow key={id} icon={GAMES[id].icon} title={GAMES[id].title} desc={bestText(id, games[id]) || GAMES[id].desc} need={!GAMES[id].ready() && GAMES[id].need} stars={games[id]?.stars} to={`/learn/spiel/${id}`} />
         ))}
       </div>
+
+      <h3 className="section-title">Carlos y Pedro</h3>
+      <button className="banner card banner-alt" onClick={() => navigate('/carlos-pedro')}>
+        <CoupleHeads />
+        <span>
+          <strong>Date-Missionen</strong>
+          <span className="small muted block">
+            {STAGES[currentStage()].title} · {datesDone(state)} von {DATES.length} Dates geschafft
+          </span>
+        </span>
+        <Icon name="chev" size={18} />
+      </button>
 
       <h3 className="section-title">Rollen-Missionen</h3>
       {missions.length > 0 && (

@@ -1,6 +1,8 @@
 import { Coin } from './Tokens';
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Carlos } from './Carlos';
+import { Couple, Pedro } from './Pedro';
+import { COUPLE, MET, currentStage } from '../lib/romance';
 import { navigate } from '../lib/router';
 import { Icon } from './common';
 import type { Achievement } from '../lib/achievements';
@@ -15,11 +17,19 @@ export function useFocusFromTop() {
   return button;
 }
 
-/** Carlos freut sich mit oder tröstet, daneben die Münze zur Übung */
+/** Wer mitjubelt: anfangs nur Carlos, später abwechselnd auch Pedro und am Ende beide zusammen */
+function pickFan() {
+  const stage = currentStage();
+  const fans = [<Carlos pose="cheer" />, ...(stage >= MET ? [<Pedro pose="cheer" />] : []), ...(stage >= COUPLE ? [<Couple />] : [])];
+  return fans[Math.floor(Math.random() * fans.length)];
+}
+
+/** Carlos oder Pedro freut sich mit, Carlos tröstet; daneben die Münze zur Übung */
 export function DoneFigure({ glyph, happy }: { glyph: string; happy: boolean }) {
+  const [fan] = useState(pickFan);
   return (
     <div className="done-figure">
-      <Carlos pose={happy ? 'cheer' : 'sad'} />
+      {happy ? fan : <Carlos pose="sad" />}
       <Coin c={glyph} />
     </div>
   );
@@ -36,6 +46,7 @@ export function StationDone({
   flow,
   exit,
   onRestart,
+  figure,
   children,
 }: {
   /** Zeichen auf der Münze */
@@ -49,12 +60,14 @@ export function StationDone({
   flow: boolean;
   exit: string;
   onRestart: () => void;
+  /** ersetzt die jubelnde Figur */
+  figure?: ReactNode;
   children?: ReactNode;
 }) {
   const next = useFocusFromTop();
   return (
     <div className="session-done">
-      <DoneFigure glyph={glyph} happy={stars > 0} />
+      {figure ?? <DoneFigure glyph={glyph} happy={stars > 0} />}
       <h1>{title}</h1>
       <p className="muted">{text}</p>
       {stars > 0 && (

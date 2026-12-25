@@ -398,3 +398,198 @@ X uf | puh
 X nervios | Nerven; Aufregung
 X inolvidable | unvergesslich
 X prisa | Eile
+
+// Sondermissionen: Carlos und Pedro auf ein Date führen. Aufbau wie oben, „+“ und „-“ sagt Carlos, der Spieler flüstert es ihm zu.
+// Reihenfolge und Einheiten passen zu den Stufen in src/lib/romance.ts.
+
+@date d1 | e1u4 | Der Fremde mit dem Hut | 🎩 | Pedro
+I Carlos kellnert in einer Bar in Sevilla. Da kommt ein Fremder mit Hut herein, und Carlos bringt kein Wort heraus. Flüster ihm zu, was er sagen soll.
+Z Begrüß den Fremden
+Z Find heraus, woher er kommt
+Z Bring ihm etwas zu trinken
+N ¡Buenas_tardes! = Guten Tag!
++ ¡Hola! Soy Carlos. ¿Cómo te_llamas? = Hallo! Ich bin Carlos. Wie heißt du?
+- ¡Hola! Eres Carlos. = Hallo! Du bist Carlos. | Carlos ist er doch selbst. „Ich bin“ heißt „soy“.
+- ¡Adiós! = Tschüss! | Der Fremde ist gerade erst hereingekommen.
+N Me_llamo Pedro. ¡Encantado! = Ich heiße Pedro. Freut mich!
++ Encantado, Pedro. ¿De_dónde eres? = Freut mich, Pedro. Woher kommst du?
+- Encantada, Pedro. ¿De_dónde eres? = Freut mich, Pedro. Woher kommst du? | Carlos ist ein Mann, also sagt er „encantado“.
+- De_nada, Pedro. = Gern geschehen, Pedro. | Das antwortet man auf „gracias“.
+N Soy de Córdoba, pero vivo aquí. = Ich komme aus Córdoba, aber ich wohne hier.
++ ¡Yo también vivo aquí! ¿Qué quieres beber? = Ich wohne auch hier! Was möchtest du trinken?
+- ¡Yo también vives aquí! = (falsch) Ich wohnst auch hier! | „vives“ gehört zu „tú“. Von sich selbst sagt Carlos „vivo“.
+- ¿Cuánto_es? = Wie viel macht das? | Das fragt der Gast, nicht der Kellner.
+N Un vino, por_favor. = Einen Wein, bitte.
++ Un vino y unas aceitunas. = Ein Wein und ein paar Oliven.
+- Un vino y un aceituna. = (falsch) Ein Wein und eine Olive. | „la aceituna“ ist weiblich, also „una aceituna“.
+- No, gracias. = Nein, danke. | Pedro bietet nichts an, er bestellt.
+* Pedro probiert eine Olive und zwinkert Carlos zu.
+N ¡Muy ricas! ¡Hasta_luego, Carlos! = Sehr lecker! Bis bald, Carlos!
+X Carlos | Carlos (Name)
+X Pedro | Pedro (Name)
+X Córdoba | Córdoba (Stadt in Andalusien)
+
+@date d2 | e1u9 | Zufällig wieder da | ☕ | Pedro
+I Pedro kommt jetzt auffällig oft in die Bar. Carlos möchte ihn kennenlernen und traut sich nicht. Hilf ihm!
+Z Find heraus, was Pedro mag
+Z Erzähl, was Carlos mag
+Z Mach ein Treffen aus
+N ¡Hola, Carlos! ¿Qué_tal? = Hallo, Carlos! Wie geht’s?
++ Muy bien. ¿Te gusta la música? = Sehr gut. Magst du Musik?
+- Muy bien. ¿Te gustas la música? = (falsch) Sehr gut. Magst du Musik? | Die Musik gefällt, und sie ist Einzahl: „gusta“.
+- Soy muy bien. = (falsch) Mir geht es sehr gut. | Wie es einem geht, sagt man mit „estar“: „Estoy muy bien“.
+N Sí, mucho. Y me gusta leer. ¿Y a ti? = Ja, sehr. Und ich lese gern. Und du?
++ Me gusta el deporte. = Ich mag Sport.
+- Me gustan el deporte. = (falsch) Ich mag Sport. | „el deporte“ ist Einzahl, also „gusta“.
+- No me gusta nada. = Mir gefällt gar nichts. | So wird das kein schönes Gespräch.
+N ¿Y qué haces el sábado? = Und was machst du am Samstag?
++ No trabajo. ¿Quieres comer en el centro? = Ich arbeite nicht. Möchtest du im Zentrum essen?
+- Siempre trabajo. = Ich arbeite immer. | Pedro wartet doch auf eine Einladung!
+- Hoy no es sábado. = Heute ist nicht Samstag. | Stimmt, beantwortet die Frage aber nicht.
+N ¡Sí, quiero! ¿A qué hora? = Ja, sehr gern! Um wie viel Uhr?
++ A las dos, en la plaza. = Um zwei, auf dem Platz.
+- Son las dos. = Es ist zwei Uhr. | So sagt man, wie spät es gerade ist. Für „um“ braucht Carlos „a las“.
+- Dos horas. = Zwei Stunden. | Das ist eine Dauer, keine Uhrzeit.
+N ¡Hasta el sábado, guapo! = Bis Samstag, Hübscher!
+
+@date d3 | e2u3 | Das erste Date | 🍨 | Pedro
+I Samstag, zwei Uhr. Carlos sitzt zum ersten Mal mit Pedro im Restaurant und ist furchtbar nervös. Hilf ihm, einen guten Eindruck zu machen.
+Z Mach Pedro ein Kompliment
+Z Empfiehl ihm etwas Gutes
+Z Verabrede das nächste Treffen
+N Me gusta mucho este restaurante. = Dieses Restaurant gefällt mir sehr.
++ Y tú estás muy guapo hoy. = Und du siehst heute sehr gut aus.
+- Y tú estás muy guapa hoy. = Und du siehst heute sehr gut aus. | Pedro ist ein Mann, also „guapo“.
+- Y yo estoy muy guapo hoy. = Und ich sehe heute sehr gut aus. | Stimmt zwar, aber das Kompliment war für Pedro gedacht.
+N Gracias. ¿Qué me recomiendas? = Danke. Was empfiehlst du mir?
++ Te recomiendo el arroz con verdura. = Ich empfehle dir den Reis mit Gemüse.
+- Me recomiendas el arroz con verdura. = Du empfiehlst mir den Reis mit Gemüse. | Jetzt empfiehlt Carlos etwas: „te recomiendo“.
+- La cuenta, por_favor. = Die Rechnung, bitte. | So endet das Date, bevor es angefangen hat.
+N ¡Qué rico! Pero todavía tengo hambre. = Wie lecker! Aber ich habe immer noch Hunger.
++ ¿Pedimos un helado para los dos? = Bestellen wir ein Eis für uns beide?
+- Yo también soy hambre. = (falsch) Ich habe auch Hunger. | Hunger „hat“ man auch auf Spanisch: „tengo hambre“.
+- Hay un supermercado cerca. = In der Nähe gibt es einen Supermarkt. | Praktisch, aber nicht sehr romantisch.
+* Das Eis ist längst aufgegessen, und keiner will gehen.
+N Eres muy divertido, Carlos. = Du bist sehr lustig, Carlos.
++ Y tú también. ¿Volvemos el sábado? = Und du auch. Kommen wir am Samstag wieder?
+- No, estoy aburrido. = Nein, mir ist langweilig. | Das glaubt ihm niemand, und Pedro wäre traurig.
+- Yo no te conozco. = Ich kenne dich nicht. | Er sitzt dir seit drei Stunden gegenüber!
+N Contigo, siempre. = Mit dir immer.
+
+@date d4 | e2u9 | Tanz auf der Feria | 💃 | Pedro
+I In Sevilla ist Feria. Gestern hat Pedro vergeblich auf Carlos gewartet. Heute steht Carlos mit einem Geschenk vor ihm.
+Z Erklär, wo Carlos gestern war
+Z Überreich das Geschenk
+Z Bitte Pedro um einen Tanz
+N ¿Dónde estuviste ayer, Carlos? = Wo warst du gestern, Carlos?
++ Trabajé hasta la medianoche. ¡Perdón! = Ich habe bis Mitternacht gearbeitet. Entschuldige!
+- Ayer trabajo hasta la medianoche. = (falsch) Gestern arbeite ich bis Mitternacht. | Gestern ist vorbei, also „trabajé“.
+- Mañana trabajo. = Morgen arbeite ich. | Pedro fragt nach gestern.
+N Bueno. ¿Y eso? ¿Qué es? = Na gut. Und das da? Was ist das?
++ Es un regalo. Te compré un libro. = Ein Geschenk. Ich habe dir ein Buch gekauft.
+- Es un regalo. Le compré un libro. = Ein Geschenk. Ich habe ihm ein Buch gekauft. | „le“ heißt „ihm“ oder „ihr“. Zu Pedro sagt Carlos „te“.
+- Es para_mí. = Das ist für mich. | Und Pedro geht leer aus?
+* Hinter euch beginnt jemand, Gitarre zu spielen.
+N ¡Qué bonito! ¡Muchas gracias! = Wie schön! Vielen Dank!
++ ¿Quieres bailar conmigo? = Möchtest du mit mir tanzen?
+- ¿Quieres bailar con yo? = (falsch) Möchtest du mit ich tanzen? | „Mit mir“ ist ein eigenes Wort: „conmigo“.
+- ¿Quieres volver a casa? = Möchtest du nach Hause gehen? | Jetzt, wo die Musik anfängt?
+N Sí, pero bailo muy mal. = Ja, aber ich tanze sehr schlecht.
++ Yo también. ¡Bailamos juntos! = Ich auch. Wir tanzen zusammen!
+- Sí, bailas muy mal. = Ja, du tanzt sehr schlecht. | Ehrlich, aber nicht charmant.
+- Anoche bailaste muy bien. = Gestern Abend hast du sehr gut getanzt. | Gestern habt ihr euch gar nicht gesehen.
+N Es una noche inolvidable, Carlos. = Es ist ein unvergesslicher Abend, Carlos.
+
+@date d5 | e3u8 | Picknick am Fluss | 🧺 | Pedro
+I Carlos hat ein Picknick am Fluss vorbereitet. Er möchte mehr über Pedro erfahren und endlich seine Hand halten.
+Z Frag nach Pedros Kindheit
+Z Erzähl, wie Carlos als Kind war
+Z Nimm Pedros Hand
+N ¡Qué tranquilo es el campo! = Wie ruhig es auf dem Land ist!
++ Sí. ¿Dónde vivías de_pequeño? = Ja. Wo hast du als Kind gewohnt?
+- Sí. ¿Dónde vives ahora? = Ja. Wo wohnst du jetzt? | Das weiß Carlos seit dem ersten Tag. Frag nach früher: „vivías“.
+- Sí. ¿Dónde vivías mañana? = (falsch) Ja. Wo wohntest du morgen? | Nach früher fragt man mit „de pequeño“.
+N En un pueblo, al_lado_de un río. Corría todos los días. ¿Y tú? = In einem Dorf an einem Fluss. Ich bin jeden Tag gerannt. Und du?
++ Yo era muy tímido y tocaba la guitarra. = Ich war sehr schüchtern und spielte Gitarre.
+- Yo era muy tímido y jugaba la guitarra. = (falsch) Ich war sehr schüchtern und spielte Gitarre. | Instrumente spielt man mit „tocar“.
+- Yo no tenía infancia. = Ich hatte keine Kindheit. | So traurig war es nun auch nicht.
+N ¿Tímido, tú? ¡No lo creo! = Schüchtern, du? Das glaube ich nicht!
++ Contigo todavía estoy nervioso. = Bei dir bin ich immer noch nervös.
+- Con tú todavía estoy nervioso. = (falsch) Bei du bin ich immer noch nervös. | „Mit dir“ ist ein eigenes Wort: „contigo“.
+- Contigo estoy aburrido. = Mit dir ist mir langweilig. | Dabei klopft Carlos das Herz bis zum Hals!
+N Yo también. ¿Paseamos por el bosque? = Ich auch. Gehen wir im Wald spazieren?
++ Sí. Dame la mano. = Ja. Gib mir deine Hand.
+- Sí. Dale la mano. = Ja. Gib ihm die Hand. | „dale“ heißt „gib ihm“. Carlos meint sich selbst: „dame“.
+- No, me duele la pierna. = Nein, mir tut das Bein weh. | Eben ist er noch gehüpft. Trau dich!
+N Tienes la mano muy caliente, Carlos. = Deine Hand ist ganz warm, Carlos.
+
+@date d6 | e3u11 | Zwei kleine Worte | 💋 | Pedro
+I Seit Monaten treffen sich Carlos und Pedro jede Woche. Heute Abend am Meer will Carlos endlich sagen, was er fühlt.
+Z Sag Pedro, was Carlos fühlt
+Z Erzähl, seit wann
+Z Frag, ob er Carlos’ Freund sein will
+N Estás muy serio, Carlos. ¿Qué te pasa? = Du bist so ernst, Carlos. Was ist los?
++ Quiero decirte una cosa: te quiero. = Ich möchte dir etwas sagen: Ich liebe dich.
+- Quiero decirte una cosa: me quiero. = Ich möchte dir etwas sagen: Ich liebe mich. | Schön für Carlos, aber heute geht es um Pedro.
+- No me pasa nada. = Es ist nichts. | Doch! Heute wolltest du es ihm sagen.
+* Pedro wird rot bis über beide Ohren.
+N ¿De verdad? Pensaba que solo éramos amigos. = Wirklich? Ich dachte, wir wären nur Freunde.
++ Me enamoré de ti en el bar. = Ich habe mich in der Bar in dich verliebt.
+- Me enamoré con ti en el bar. = (falsch) Ich habe mich in der Bar mit dir verliebt. | „Sich verlieben in“ heißt „enamorarse de“.
+- Sí, solo somos amigos. = Ja, wir sind nur Freunde. | Willst du das wirklich so stehen lassen?
+N Yo también te quiero, Carlos. = Ich liebe dich auch, Carlos.
++ ¿Quieres ser mi novio? = Willst du mein Freund sein?
+- ¿Quieres estar mi novio? = (falsch) Willst du mein Freund sein? | Was jemand ist, sagt man mit „ser“.
+- ¿Quieres ser mi suegra? = Willst du meine Schwiegermutter sein? | Ganz falsches Familienmitglied!
+N ¡Claro que sí! ¿Puedo darte un beso? = Na klar! Darf ich dir einen Kuss geben?
++ Sí. Bésame, Pedro. = Ja. Küss mich, Pedro.
+- Sí. Lo besé ayer. = Ja. Ich habe ihn gestern geküsst. | Wen denn? Das hier wäre euer erster Kuss.
+- Me voy. ¡Adiós! = Ich gehe. Tschüss! | Jetzt? Auf keinen Fall!
+N No voy a olvidar nunca esta noche. = Diesen Abend werde ich nie vergessen.
+
+@date d7 | e4u2 | Dicke Luft | 🌩️ | Pedro
+I Carlos hat den Jahrestag vergessen, und Pedro ist enttäuscht. Hilf Carlos, das wiedergutzumachen.
+Z Entschuldige dich
+Z Zeig, dass du Pedro verstehst
+Z Versprich ihm etwas
+N Ayer fue nuestro aniversario y lo olvidaste. = Gestern war unser Jahrestag, und du hast ihn vergessen.
++ Tienes razón. Perdóname, por_favor. = Du hast recht. Verzeih mir, bitte.
+- Eres razón. Perdóname, por_favor. = (falsch) Du bist recht. Verzeih mir, bitte. | „Recht haben“ heißt „tener razón“.
+- No es importante. = Das ist nicht wichtig. | Für Pedro schon. Das macht es nur schlimmer.
+N Estaba muy decepcionado. = Ich war sehr enttäuscht.
++ Lo entiendo. No quiero que estés triste. = Das verstehe ich. Ich möchte nicht, dass du traurig bist.
+- Lo entiendo. No quiero que estás triste. = (falsch) Das verstehe ich. Ich möchte nicht, dass du traurig bist. | Nach „quiero que“ steht der Subjuntivo: „estés“.
+- Yo no estaba decepcionado. = Ich war nicht enttäuscht. | Um Carlos geht es gerade nicht.
+N ¿Y qué hacemos ahora? = Und was machen wir jetzt?
++ Quiero que cenemos juntos. Cocino yo. = Ich möchte, dass wir zusammen zu Abend essen. Ich koche.
+- Quiero que cenamos juntos. Cocino yo. = (falsch) Ich möchte, dass wir zusammen zu Abend essen. Ich koche. | Nach „quiero que“ steht der Subjuntivo: „cenemos“.
+- Quiero cenar solo. = Ich möchte allein zu Abend essen. | Damit ist der Abend gelaufen.
+N De_acuerdo, pero prométeme una cosa. = Einverstanden, aber versprich mir etwas.
++ Te prometo que no volveré a olvidarlo. = Ich verspreche dir, dass ich ihn nicht noch einmal vergesse.
+- Te prometo que volveré a olvidarlo. = Ich verspreche dir, dass ich ihn wieder vergesse. | Da fehlt ein kleines, aber wichtiges „no“.
+- Te prometí un perro. = Ich habe dir einen Hund versprochen. | Davon war nie die Rede.
+N Está bien. Ven{venir} aquí y dame un abrazo. = Schon gut. Komm her und umarme mich.
+
+@date d8 | e4u15 | Die große Frage | 💍 | Pedro
+I Carlos und Pedro stehen wieder in der Bar, in der alles begann. In Carlos’ Tasche steckt ein Ring.
+Z Erinnere Pedro an den ersten Tag
+Z Sag, was dir dieser Tag bedeutet
+Z Stell die große Frage
+N ¿Por_qué hemos venido aquí? = Warum sind wir hierhergekommen?
++ Porque nos conocimos aquí. = Weil wir uns hier kennengelernt haben.
+- Porque nos conocíamos aquí. = Weil wir uns hier kannten. | Das Kennenlernen war ein einmaliges Ereignis: „nos conocimos“.
+- Porque tengo sed. = Weil ich Durst habe. | Mag sein, aber dafür ist der Ring nicht da.
+N ¡Y tú estabas muy nervioso! = Und du warst sehr nervös!
++ Si volviera al primer día, haría lo mismo. = Wenn ich zum ersten Tag zurückkehren würde, würde ich dasselbe tun.
+- Si volvería al primer día, haría lo mismo. = (falsch) Wenn ich zum ersten Tag zurückkehren würde, würde ich dasselbe tun. | Nach „si“ steht nie der Konditional: „si volviera“.
+- Si vuelvo tarde, te llamo. = Wenn ich spät zurückkomme, rufe ich dich an. | Das hat mit dem ersten Tag nichts zu tun.
+N Eres la persona más importante de mi vida. = Du bist die wichtigste Person in meinem Leben.
++ Pedro, ¿quieres casarte conmigo? = Pedro, willst du mich heiraten?
+- Pedro, ¿quieres casarme? = (falsch) Pedro, willst du mich heiraten? | „Jemanden heiraten“ heißt „casarse con“: „casarte conmigo“.
+- Pedro, ¿me prestas diez euros? = Pedro, leihst du mir zehn Euro? | Das kann warten. Denk an den Ring!
+* In der ganzen Bar wird es still.
+N ¡Sí! ¡Claro que quiero! = Ja! Natürlich will ich!
++ Ojalá seamos siempre muy felices. = Hoffentlich sind wir immer sehr glücklich.
+- Ojalá somos siempre muy felices. = (falsch) Hoffentlich sind wir immer sehr glücklich. | Nach „ojalá“ steht der Subjuntivo: „seamos“.
+- Ojalá llueva mañana. = Hoffentlich regnet es morgen. | Das wünscht sich gerade wirklich niemand.
+N Te quiero, Carlos. ¡Camarero, un vino para los dos! = Ich liebe dich, Carlos. Kellner, einen Wein für uns beide!

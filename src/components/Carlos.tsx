@@ -1,77 +1,21 @@
 import type { ReactNode } from 'react';
+import { Arm, Paw, SHADE, SHIRT } from './figure';
 
-/** serve = mit Oliventeller, wave = winkt, cheer = lässt die Muskeln spielen, sad = tröstet */
-export type Pose = 'serve' | 'wave' | 'cheer' | 'sad';
+/** serve = mit Oliventeller, wave = winkt, cheer = lässt die Muskeln spielen, sad = tröstet, couple = Teller links, rechts der Arm um Pedro,
+ * beside = Teller links, der andere Arm hängt, hold = der andere Arm reicht zu Pedros Hand */
+export type Pose = 'serve' | 'wave' | 'cheer' | 'sad' | 'couple' | 'beside' | 'hold';
+/** Blickrichtung aus Sicht des Betrachters: -1 links, 1 rechts */
+export type Look = -1 | 0 | 1;
 
 const FUR = '#6b4430';
 const FUR_DARK = '#4a2d20';
 const FUR_LIGHT = '#8d5f43';
 const CREAM = '#efd3b1';
 const HORN = '#f7ead0';
-const SHIRT = '#fffdf8';
-const SHADE = '#e2d8c6';
 const RED = '#c8321f';
 const RED_DARK = '#962213';
 const HOOF = '#2f1e17';
-
-type Point = [number, number];
-type Hand = 'open' | 'back' | 'fist';
-
-/** Kräftiger Arm: aufgekrempelter Ärmel, Bizeps, Unterarm mit Fellkante, Hand. Punkte: Schulter, Ellbogen, Handgelenk. */
-function Arm({ s, e, h, turn, hand = 'back', flex = false }: { s: Point; e: Point; h: Point; turn: number; hand?: Hand; flex?: boolean }) {
-  const deg = (a: Point, b: Point) => (Math.atan2(b[1] - a[1], b[0] - a[0]) * 180) / Math.PI;
-  const len = Math.hypot(e[0] - s[0], e[1] - s[1]);
-  /** Der Bizeps wölbt sich auf der Seite, zu der der Unterarm zeigt */
-  const side = Math.sign((e[0] - s[0]) * (h[1] - e[1]) - (e[1] - s[1]) * (h[0] - e[0])) || 1;
-  const bulge = flex ? 15 : 7;
-  const fore = Math.hypot(h[0] - e[0], h[1] - e[1]);
-  return (
-    <g strokeLinecap="round" strokeLinejoin="round" fill="none">
-      <circle cx={e[0]} cy={e[1]} r="20" fill={FUR} />
-      {/* Unterarm, am Ellbogen dicker als am Handgelenk */}
-      <g transform={`translate(${e}) rotate(${deg(e, h)})`}>
-        <path d={`M-4 -19 C${fore * 0.3} -26 ${fore * 0.6} -19 ${fore} -13 L${fore} 13 C${fore * 0.6} 19 ${fore * 0.3} 26 -4 19Z`} fill={FUR} />
-        <path d={`M${fore * 0.3} ${-side * 9} Q${fore * 0.55} ${-side * 11} ${fore * 0.8} ${-side * 6}`} stroke={FUR_LIGHT} strokeWidth="4" />
-      </g>
-      <g transform={`translate(${h}) rotate(${turn})`}>
-        {hand === 'fist' ? (
-          <>
-            <rect x="-18" y="-22" width="36" height="32" rx="13" fill={FUR} />
-            <path d="M-8 -20 V-9 M1 -21 V-9 M10 -20 V-9" stroke={FUR_DARK} strokeWidth="3" />
-            <path d="M-12 -2 Q2 -7 11 -1" stroke={FUR_LIGHT} strokeWidth="8" />
-          </>
-        ) : (
-          <>
-            <g stroke={FUR} strokeWidth="12">
-              <path d="M-11 -8 L-16 -25" />
-              <path d="M-2 -10 L-3 -31" />
-              <path d="M8 -8 L11 -27" />
-              <path d="M12 2 L25 -8" />
-            </g>
-            <g stroke={HOOF} strokeWidth="8">
-              <path d="M-16.4 -27 L-16.6 -28" />
-              <path d="M-3 -33 L-3 -34" />
-              <path d="M11.4 -29 L11.6 -30" />
-              <path d="M26.5 -9.4 L27 -10" />
-            </g>
-            <circle r="18" fill={FUR} />
-            {hand === 'open' && <ellipse cy="-1" rx="11" ry="10" fill={CREAM} />}
-          </>
-        )}
-      </g>
-      {/* Oberarm mit Bizeps und Trizeps */}
-      <g transform={`translate(${s}) rotate(${deg(s, e)})`}>
-        <g transform={`scale(1 ${side})`}>
-          <path d={`M0 -24 C${len * 0.35} ${-28} ${len * 0.75} -26 ${len + 6} -17 C${len + 20} -8 ${len + 18} 14 ${len} 19 C${len * 0.86} ${22 + bulge} ${len * 0.45} ${24 + bulge} ${len * 0.2} 22 L0 24Z`} fill={FUR} />
-          <path d={`M${len * 0.42} ${12 + bulge * 0.7} Q${len * 0.62} ${18 + bulge * 0.8} ${len * 0.84} ${11 + bulge * 0.5}`} stroke={FUR_LIGHT} strokeWidth="5" />
-          <path d={`M${len * 0.4} -2 Q${len * 0.6} 4 ${len * 0.86} -1`} stroke={FUR_DARK} strokeWidth="3" />
-        </g>
-        {/* Ärmel, fransig aufgekrempelt */}
-        <path d={`M-8 -30 C6 -34 ${len * 0.3} -32 ${len * 0.4} -29 L${len * 0.34} -15 L${len * 0.42} -4 L${len * 0.34} 8 L${len * 0.41} 18 L${len * 0.36} 30 C${len * 0.2} 33 4 33 -8 30Z`} fill={SHIRT} stroke={SHADE} strokeWidth="2" />
-      </g>
-    </g>
-  );
-}
+const COAT = { fur: FUR, dark: FUR_DARK, light: FUR_LIGHT, palm: CREAM, hoof: HOOF };
 
 function Plate() {
   return (
@@ -97,8 +41,16 @@ function Plate() {
   );
 }
 
-function Face({ pose }: { pose: Pose }) {
+interface Mood {
+  pose: Pose;
+  look?: Look;
+  blush?: boolean;
+}
+
+function Face({ pose, look = 0, blush }: Mood) {
   const sad = pose === 'sad';
+  /** Pupille: schielt geradeaus leicht nach innen, sonst zur Seite */
+  const eye = (x: number) => x + (look ? look * 4 : x < 150 ? 2 : -2);
   return (
     <g strokeLinecap="round" strokeLinejoin="round" fill="none">
       {pose === 'cheer' ? (
@@ -110,9 +62,9 @@ function Face({ pose }: { pose: Pose }) {
         [125, 175].map((x) => (
           <g key={x}>
             <ellipse cx={x} cy="94" rx="12" ry="13.5" fill="#fffdf8" />
-            <circle cx={x + (x < 150 ? 2 : -2)} cy={sad ? 97 : 95} r="8.6" fill="#d98a16" />
-            <circle cx={x + (x < 150 ? 2 : -2)} cy={sad ? 97 : 95} r="5.4" fill={HOOF} />
-            <circle cx={x + (x < 150 ? 5 : 1)} cy={sad ? 93 : 91} r="2.7" fill="#fff" />
+            <circle cx={eye(x)} cy={sad ? 97 : 95} r="8.6" fill="#d98a16" />
+            <circle cx={eye(x)} cy={sad ? 97 : 95} r="5.4" fill={HOOF} />
+            <circle cx={eye(x) + 3} cy={sad ? 93 : 91} r="2.7" fill="#fff" />
             <path d={`M${x - 13} 92 Q${x} 76 ${x + 13} 92`} stroke={FUR_DARK} strokeWidth="4.5" />
           </g>
         ))
@@ -121,6 +73,7 @@ function Face({ pose }: { pose: Pose }) {
         <path d={sad ? 'M110 78 Q119 69 134 69' : 'M109 72 Q121 63 135 71'} />
         <path d={sad ? 'M190 78 Q181 69 166 69' : 'M191 72 Q179 63 165 71'} />
       </g>
+      {blush && <path d="M107 114 h9 M184 114 h9" stroke="#e0705f" strokeWidth="11" opacity="0.75" />}
       {/* Schnauze */}
       <path d="M150 104 C176 104 192 117 191 135 C190 154 172 163 150 163 C128 163 110 154 109 135 C108 117 124 104 150 104Z" fill={CREAM} />
       <path d="M150 107 C167 107 177 113 176 121 C175 129 162 131 150 131 C138 131 125 129 124 121 C123 113 133 107 150 107Z" fill="#7b4a44" />
@@ -142,7 +95,7 @@ function Face({ pose }: { pose: Pose }) {
 }
 
 /** Kopf mit Hörnern, Ohren und Mähne */
-function Head({ pose }: { pose: Pose }) {
+function Head({ pose, look, blush }: Mood) {
   const droop = pose === 'sad' ? 22 : 0;
   return (
     <g>
@@ -164,7 +117,7 @@ function Head({ pose }: { pose: Pose }) {
         fill={FUR}
       />
       <path d="M150 74 C160 74 163 90 165 108 L135 108 C137 90 140 74 150 74Z" fill={FUR_LIGHT} />
-      <Face pose={pose} />
+      <Face pose={pose} look={look} blush={blush} />
       {/* Mähne */}
       <path d="M106 60 C108 36 128 22 152 24 C176 22 194 38 195 60 L184 55 L183 69 L172 59 L166 77 L156 62 L147 81 L139 63 L129 73 L126 58 L115 67 L115 56Z" fill={FUR_DARK} />
       <path d="M132 34 Q144 28 156 31 M124 46 Q132 38 142 38" stroke={FUR_LIGHT} strokeWidth="3.5" strokeLinecap="round" fill="none" />
@@ -172,12 +125,20 @@ function Head({ pose }: { pose: Pose }) {
   );
 }
 
-const HIP_ARM = <Arm s={[91, 212]} e={[40, 254]} h={[86, 290]} turn={104} />;
+const HIP_ARM = <Arm coat={COAT} s={[91, 212]} e={[40, 254]} h={[86, 290]} turn={104} />;
+const PLATE_ARM = (
+  <>
+    <Arm coat={COAT} s={[91, 212]} e={[38, 238]} h={[24, 176]} turn={-4} hand="open" />
+    <g transform="translate(28 144) scale(-1 1)">
+      <Plate />
+    </g>
+  </>
+);
 const ARMS: Record<Pose, ReactNode> = {
   serve: (
     <>
       {HIP_ARM}
-      <Arm s={[229, 212]} e={[282, 238]} h={[296, 176]} turn={4} hand="open" />
+      <Arm coat={COAT} s={[229, 212]} e={[282, 238]} h={[296, 176]} turn={4} hand="open" />
       <g transform="translate(292 144)">
         <Plate />
       </g>
@@ -186,25 +147,43 @@ const ARMS: Record<Pose, ReactNode> = {
   wave: (
     <>
       {HIP_ARM}
-      <Arm s={[229, 212]} e={[284, 226]} h={[302, 164]} turn={14} hand="open" />
+      <Arm coat={COAT} s={[229, 212]} e={[284, 226]} h={[302, 164]} turn={14} hand="open" />
     </>
   ),
   cheer: (
     <>
-      <Arm s={[91, 208]} e={[30, 204]} h={[44, 138]} turn={14} hand="fist" flex />
-      <Arm s={[229, 208]} e={[290, 204]} h={[276, 138]} turn={-14} hand="fist" flex />
+      <Arm coat={COAT} s={[91, 208]} e={[30, 204]} h={[44, 138]} turn={14} hand="fist" flex />
+      <Arm coat={COAT} s={[229, 208]} e={[290, 204]} h={[276, 138]} turn={-14} hand="fist" flex />
+    </>
+  ),
+  couple: (
+    <>
+      {PLATE_ARM}
+      <Arm coat={COAT} s={[229, 214]} e={[284, 256]} h={[330, 272]} turn={90} />
+    </>
+  ),
+  beside: (
+    <>
+      {PLATE_ARM}
+      <Arm coat={COAT} s={[229, 214]} e={[258, 264]} h={[250, 316]} turn={186} />
+    </>
+  ),
+  hold: (
+    <>
+      {PLATE_ARM}
+      <Arm coat={COAT} s={[229, 214]} e={[262, 262]} h={[264, 312]} turn={170} />
     </>
   ),
   sad: (
     <>
-      <Arm s={[91, 214]} e={[62, 264]} h={[70, 316]} turn={174} />
-      <Arm s={[229, 214]} e={[258, 264]} h={[250, 316]} turn={186} />
+      <Arm coat={COAT} s={[91, 214]} e={[62, 264]} h={[70, 316]} turn={174} />
+      <Arm coat={COAT} s={[229, 214]} e={[258, 264]} h={[250, 316]} turn={186} />
     </>
   ),
 };
 
 /** Carlos, der Stier: Maskottchen der App. Selbst gezeichnet, in der weiß-roten Kleidung von San Fermín. */
-export function Figure({ pose }: { pose: Pose }) {
+export function CarlosFigure({ pose, look, blush }: Mood) {
   return (
     <g>
       <ellipse cx="160" cy="433" rx="100" ry="10" fill="var(--az-shadow)" />
@@ -237,17 +216,15 @@ export function Figure({ pose }: { pose: Pose }) {
       <path d="M122 320 L113 372 L124 366 L131 374 L138 323Z" fill={RED} stroke={RED_DARK} strokeWidth="1.5" strokeLinejoin="round" />
       {/* die Hand in der Hüfte liegt vor der Schärpe */}
       {(pose === 'serve' || pose === 'wave') && (
-        <g transform="translate(86 290) rotate(104)" strokeLinecap="round" fill="none">
-          <path d="M-11 -8 L-16 -25 M-2 -10 L-3 -31 M8 -8 L11 -27" stroke={FUR} strokeWidth="12" />
-          <path d="M-16.4 -27 L-16.6 -28 M-3 -33 L-3 -34 M11.4 -29 L11.6 -30" stroke={HOOF} strokeWidth="8" />
-          <circle r="18" fill={FUR} />
+        <g transform="translate(86 290) rotate(104)">
+          <Paw coat={COAT} />
         </g>
       )}
       {/* Halstuch */}
       <path d="M108 162 Q160 194 212 162 L217 180 Q190 198 176 202 L162 230 L146 202 Q130 198 103 180Z" fill={RED} />
       <path d="M103 178 Q160 206 217 178" stroke={RED_DARK} strokeWidth="2.5" fill="none" strokeLinecap="round" />
       <g transform="translate(17.5 14) scale(0.95)">
-        <Head pose={pose} />
+        <Head pose={pose} look={look} blush={blush} />
       </g>
     </g>
   );
@@ -257,7 +234,7 @@ export function Figure({ pose }: { pose: Pose }) {
 export function Carlos({ pose, className = '' }: { pose: Pose; className?: string }) {
   return (
     <svg className={`carlos ${className}`} viewBox="-10 14 360 432" aria-hidden>
-      <Figure pose={pose} />
+      <CarlosFigure pose={pose} />
     </svg>
   );
 }

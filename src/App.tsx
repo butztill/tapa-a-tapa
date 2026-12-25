@@ -5,6 +5,7 @@ import { useRoute, navigate } from './lib/router';
 import { MissionScreen } from './screens/Mission';
 import { BlitzScreen } from './screens/Blitz';
 import { GameScreen, GamesScreen } from './screens/Games';
+import { RomanceScreen } from './screens/Romance';
 import { LevelExamScreen } from './screens/LevelExam';
 import { useSettings, checkStreak } from './lib/store';
 import { Icon, WordPopover } from './components/common';
@@ -45,7 +46,7 @@ import { UNITS, WORD_LIST, WORDS, getLessonInfo } from './data';
 import { getState } from './lib/store';
 
 const TABS = [
-  { path: '/', match: ['', 'unit', 'sky', 'exam', 'spiele'], icon: 'home', label: 'Lernen' },
+  { path: '/', match: ['', 'unit', 'sky', 'exam', 'spiele', 'carlos-pedro'], icon: 'home', label: 'Lernen' },
   { path: '/practice', match: ['practice', 'flashcards', 'strokes', 'bausteine', 'duel'], icon: 'dumbbell', label: 'Üben' },
   { path: '/read', match: ['read', 'grammar', 'story', 'lens'], icon: 'book', label: 'Lesen' },
   { path: '/dict', match: ['dict', 'word', 'char'], icon: 'search', label: 'Wörter' },
@@ -188,7 +189,7 @@ export default function App() {
 
   const [p0, p1, p2] = COURSE.hanzi || !HANZI_ONLY.has(parts[0]) ? parts : [];
   if (p0 === 'learn' && p1 === 'today') return <TodayHost />;
-  if (p0 === 'learn' && p1 === 'mission') return (<><MissionScreen key={p2} unitId={p2} flow={parts[3] === 'heute'} free={parts[3] === 'spiele'} /><WordPopover /></>);
+  if (p0 === 'learn' && (p1 === 'mission' || p1 === 'date')) return (<><MissionScreen key={`${p1}/${p2}`} kind={p1} unitId={p2} flow={parts[3] === 'heute'} free={parts[3] === 'spiele'} /><WordPopover /></>);
   if (p0 === 'learn' && p1 === 'blitz') return <BlitzScreen key={p2} unitId={p2} flow={parts[3] === 'heute'} />;
   if (p0 === 'learn' && p1 === 'spiel') return <GameScreen key={parts.join('/')} id={p2} />;
   if (p0 === 'learn') return (<><SessionHost parts={parts} /><WordPopover /></>);
@@ -204,6 +205,9 @@ export default function App() {
       break;
     case 'spiele':
       screen = <GamesScreen />;
+      break;
+    case 'carlos-pedro':
+      screen = <RomanceScreen />;
       break;
     case 'practice':
       screen = <PracticeScreen />;
