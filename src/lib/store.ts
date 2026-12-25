@@ -82,6 +82,18 @@ export interface LessonRecord {
   last: number;
 }
 
+/** Bestwerte eines Minispiels */
+export interface GameRecord {
+  /** 0..3 Sterne, 0 = noch nicht geschafft */
+  stars: number;
+  count: number;
+  last: number;
+  /** schnellste Runde (Spiele auf Zeit) */
+  secs?: number;
+  /** meiste richtige Antworten (Spiele auf Treffer) */
+  points?: number;
+}
+
 export interface AppState {
   version: number;
   createdAt: number;
@@ -118,6 +130,8 @@ export interface AppState {
   lensTexts?: Record<string, { text: string; at: number }>;
   /** Freund-Duelle, nach Wortsatz */
   duels?: Record<string, import('./duel').DuelRecord>;
+  /** Bestwerte der Minispiele; die Stationen im Lernpfad stehen in `lessons` */
+  games?: Record<string, GameRecord>;
   /** Bewertungsverlauf: [Zeit, Wort, Note 0–3, Antwortzeit ms (−1 = unbekannt), Übungsart] */
   revlog?: RevEntry[];
   /** letzte Antwortzeiten richtiger Antworten je Übungsart (ms), für die stille Bewertung */
@@ -377,6 +391,27 @@ export function markLesson(id: string, stars: number) {
 /** Station gespielt, aber nicht geschafft: zählt als Versuch, nicht als erledigt */
 export function markTried(id: string) {
   setState((s) => (s.lessons[id] ? s : { ...s, lessons: { ...s.lessons, [id]: { done: false, best: 0, count: 1, last: Date.now() } } }));
+}
+
+/** Zwei Stände eines Spiels zusammenlegen: Von jedem Wert zählt der beste */
+export function bestGame(x: GameRecord, y: GameRecord): GameRecord {
+  const secs = Math.min(x.secs ?? Infinity, y.secs ?? Infinity);
+  const points = Math.max(x.points ?? -1, y.points ?? -1);
+  return {
+    stars: Math.max(x.stars, y.stars),
+    count: Math.max(x.count, y.count),
+    last: Math.max(x.last, y.last),
+    ...(secs < Infinity ? { secs } : {}),
+    ...(points >= 0 ? { points } : {}),
+  };
+}
+
+export function markGame(id: string, result: Pick<GameRecord, 'stars' | 'secs' | 'points'>) {
+  setState((s) => {
+    const prev = s.games?.[id];
+    const now: GameRecord = { ...result, count: (prev?.count || 0) + 1, last: Date.now() };
+    return { ...s, games: { ...s.games, [id]: prev ? bestGame(prev, now) : now } };
+  });
 }
 
 // ---------- Merkliste ----------

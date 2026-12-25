@@ -45,6 +45,20 @@ function Station({ unit, item, color, state }: { unit: Unit; item: UnitItem; col
   );
 }
 
+/** Umschalter oben auf „Lernen“: der Kurs oder die Minispiele */
+export function LearnTabs({ on }: { on: 'course' | 'games' }) {
+  return (
+    <nav className="seg learn-tabs" aria-label="Lernen">
+      <button className={on === 'course' ? 'on' : ''} aria-current={on === 'course' ? 'page' : undefined} onClick={() => navigate('/')}>
+        Kurs
+      </button>
+      <button className={on === 'games' ? 'on' : ''} aria-current={on === 'games' ? 'page' : undefined} onClick={() => navigate('/spiele')}>
+        Minispiele
+      </button>
+    </nav>
+  );
+}
+
 export function TopStats() {
   const streak = useAppState((s) => s.streak);
   const dailySec = useAppState((s) => s.dailySec);
@@ -91,6 +105,7 @@ export function LearnScreen() {
           <span className="brand-mark" role="img" aria-label={COURSE.name}>{COURSE.mark}</span>
           <TopStats />
         </header>
+        <LearnTabs on="course" />
 
         <div className="still no-orb">
           <Azulejos />

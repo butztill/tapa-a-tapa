@@ -1,8 +1,29 @@
 import { Coin } from './Tokens';
-import type { ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
+import { Carlos } from './Carlos';
 import { navigate } from '../lib/router';
 import { Icon } from './common';
 import type { Achievement } from '../lib/achievements';
+
+/** Ergebnisseite oben anfangen: Der Knopf bekommt den Fokus, ohne dass die Seite zu ihm hinunterspringt */
+export function useFocusFromTop() {
+  const button = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    button.current?.focus({ preventScroll: true });
+  }, []);
+  return button;
+}
+
+/** Carlos freut sich mit oder tröstet, daneben die Münze zur Übung */
+export function DoneFigure({ glyph, happy }: { glyph: string; happy: boolean }) {
+  return (
+    <div className="done-figure">
+      <Carlos pose={happy ? 'cheer' : 'sad'} />
+      <Coin c={glyph} />
+    </div>
+  );
+}
 
 /** Abschluss einer Extra-Station (Mission, Blitzrunde) */
 export function StationDone({
@@ -30,9 +51,10 @@ export function StationDone({
   onRestart: () => void;
   children?: ReactNode;
 }) {
+  const next = useFocusFromTop();
   return (
     <div className="session-done">
-      <Coin c={glyph} size="l" />
+      <DoneFigure glyph={glyph} happy={stars > 0} />
       <h1>{title}</h1>
       <p className="muted">{text}</p>
       {stars > 0 && (
@@ -70,7 +92,7 @@ export function StationDone({
         <button className="btn btn-block" onClick={onRestart}>
           Nochmal spielen
         </button>
-        <button className="btn btn-primary btn-block" onClick={() => navigate(flow ? '/learn/today' : exit, true)} autoFocus>
+        <button ref={next} className="btn btn-primary btn-block" onClick={() => navigate(flow ? '/learn/today' : exit, true)}>
           Weiter
         </button>
       </div>

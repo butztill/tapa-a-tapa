@@ -9,7 +9,7 @@ import { COURSE } from '@course';
  * So gehen weder Fortschritte verloren, die offline auf zwei Geräten entstanden sind,
  * noch tauchen gelöschte Einträge (z. B. erledigte Fehler) wieder auf.
  */
-import { getState, setState, subscribe, type AppState } from './store';
+import { bestGame, getState, setState, subscribe, type AppState } from './store';
 
 const CFG_KEY = `${COURSE.store}-sync`;
 const BASE_KEY = `${COURSE.store}-sync-base`;
@@ -257,6 +257,7 @@ export function mergeData(base: SyncData | null, a: SyncData, b: SyncData): Sync
     written: mergeMap(undefined, a.written, b.written, maxNum),
     lensTexts: mergeMap(bs?.lensTexts, a.lensTexts, b.lensTexts, newerAt),
     duels: mergeMap(bs?.duels, a.duels, b.duels, (x, y) => ({ ...x, ...y, me: x.me || y.me, them: newerAt(x, y).them || x.them || y.them, at: Math.max(x.at, y.at) })),
+    games: mergeMap(bs?.games, a.games, b.games, bestGame),
     revlog: mergeLog(a.revlog, b.revlog),
     confusions: mergeMap(undefined, a.confusions, b.confusions, (x, y) => mergeMap(undefined, x, y, maxNum)),
     notes: mergeMap(bs?.notes, a.notes, b.notes, (x, y) => (y.length > x.length ? y : x)),

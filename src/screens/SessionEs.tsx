@@ -2,6 +2,7 @@ import { COURSE } from '@course';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { WORDS, shortGloss } from '../data';
 import type { Exercise, TipId } from '../lib/exercises';
+import { Carlos } from '../components/Carlos';
 import { AudioButton } from '../components/common';
 import { PERSONS, PERSONS_DE } from '../components/WordForms';
 import { tenseInfo } from '../lib/tenses';
@@ -87,11 +88,20 @@ export function ArticleEx({ ex, locked, setReady, registerCheck }: ExProps<Extra
   );
 }
 
+/** Gesuchte Form, Zeitform und die Person, wie sie davor steht */
+export function conjParts(ex: Extract<Exercise, { kind: 'conj' }>) {
+  const w = WORDS[ex.word];
+  const tense = tenseInfo(ex.tense);
+  return {
+    answer: (ex.tense ? w.tenses![ex.tense] : w.forms!)[ex.person],
+    tense,
+    person: `${tense.before ? `${tense.before} ` : ''}${PERSONS[ex.person]}`,
+  };
+}
+
 export function ConjEx({ ex, locked, setReady, registerCheck }: ExProps<Extract<Exercise, { kind: 'conj' }>>) {
   const w = WORDS[ex.word];
-  const answer = (ex.tense ? w.tenses![ex.tense] : w.forms!)[ex.person];
-  const tense = tenseInfo(ex.tense);
-  const person = `${tense.before ? `${tense.before} ` : ''}${PERSONS[ex.person]}`;
+  const { answer, tense, person } = conjParts(ex);
   const [sel, setSel] = useState<string | null>(null);
   useEffect(() => {
     setReady(sel !== null);
@@ -226,7 +236,8 @@ export const TIPS_ES: Partial<Record<TipId, Tip>> = {
     title: '¡Bienvenido! Willkommen!',
     body: () => (
       <>
-        <p>Du lernst Spanisch, wie man es in Spanien spricht, in kleinen Häppchen. Drei Dinge vorab:</p>
+        <Carlos pose="wave" className="tip-carlos" />
+        <p><strong>Ich bin Carlos.</strong> Mit mir lernst du Spanisch, wie man es in Spanien spricht, in kleinen Häppchen. Drei Dinge vorab:</p>
         <ul className="plain">
           <li><strong>Fast wie geschrieben:</strong> Wer ein paar Regeln kennt, kann jedes Wort richtig vorlesen.</li>
           <li><strong>Zwei Artikel:</strong> Nomen sind männlich (el) oder weiblich (la). Ein „das“ gibt es nicht.</li>

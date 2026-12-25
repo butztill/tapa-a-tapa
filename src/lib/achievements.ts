@@ -45,7 +45,7 @@ export const ACHIEVEMENTS: Achievement[] = COURSE.achievements([
   { id: 'exam4', icon: '冠', title: 'HSK 4 Simulation', desc: 'Bestehe die HSK-4-Prüfungssimulation.', check: (s) => !!s.exams?.['4']?.passed },
   { id: 'mission1', icon: '戏', title: 'Bühnenreif', desc: 'Schließe deine erste Rollen-Mission ab.', check: (s) => MISSIONS.some((m) => s.lessons[`${m.unit}-mission`]?.done) },
   { id: 'missions', icon: '角', title: 'Hauptrolle', desc: 'Schließe alle Rollen-Missionen ab.', check: (s) => MISSIONS.every((m) => s.lessons[`${m.unit}-mission`]?.done) },
-  { id: 'blitz1', icon: '电', title: 'Blitzsieg', desc: 'Besiege einen Endgegner in der Blitzrunde.', check: (s) => Object.entries(s.lessons).some(([id, l]) => id.endsWith('-blitz') && l.done) },
+  { id: 'blitz1', icon: '电', title: 'Blitzsieg', desc: 'Besiege einen Endgegner in der Blitzrunde.', check: (s) => Object.entries(s.lessons).some(([id, l]) => id.endsWith('-blitz') && l.done) || Object.entries(s.games || {}).some(([id, g]) => id.startsWith('gegner-') && g.stars > 0) },
   { id: 'fav10', icon: '星', title: 'Sammler', desc: 'Setze 10 Wörter auf deine Merkliste.', check: (s) => Object.keys(s.favorites || {}).length >= 10 },
   { id: 'answers1000', icon: '答', title: '1000 Antworten', desc: 'Beantworte 1000 Aufgaben.', check: (s) => s.stats.answers >= 1000 },
 ]);

@@ -13,7 +13,8 @@ import { StationDone } from '../components/StationDone';
 
 export const missionStars = (mistakes: number) => (mistakes === 0 ? 3 : mistakes <= 2 ? 2 : 1);
 
-export function MissionScreen({ unitId, flow }: { unitId: string; flow: boolean }) {
+export function MissionScreen({ unitId, flow, free = false }: { unitId: string; flow: boolean; /** aus den Minispielen gestartet, dorthin geht es auch zurück */ free?: boolean }) {
+  const exit = free ? '/spiele' : `/unit/${unitId}`;
   const mission = missionOf(unitId);
   const [round, setRound] = useState(0);
   if (!mission)
@@ -24,14 +25,13 @@ export function MissionScreen({ unitId, flow }: { unitId: string; flow: boolean 
       </div>
     );
   return round === 0 ? (
-    <MissionIntro mission={mission} flow={flow} onStart={() => setRound(1)} />
+    <MissionIntro mission={mission} flow={flow} exit={flow ? '/' : exit} free={free} onStart={() => setRound(1)} />
   ) : (
-    <MissionPlay key={round} mission={mission} flow={flow} onRestart={() => setRound((r) => r + 1)} />
+    <MissionPlay key={round} mission={mission} flow={flow} exit={exit} onRestart={() => setRound((r) => r + 1)} />
   );
 }
 
-function MissionIntro({ mission, flow, onStart }: { mission: Mission; flow: boolean; onStart: () => void }) {
-  const exit = flow ? '/' : `/unit/${mission.unit}`;
+function MissionIntro({ mission, flow, exit, free, onStart }: { mission: Mission; flow: boolean; exit: string; free: boolean; onStart: () => void }) {
   return (
     <div className="screen">
       <Header title="Rollen-Mission" onBack={() => navigate(exit, true)} />
@@ -51,7 +51,7 @@ function MissionIntro({ mission, flow, onStart }: { mission: Mission; flow: bool
       <button className="btn btn-primary btn-block" onClick={onStart}>
         Los geht’s
       </button>
-      <Later id={`${mission.unit}-mission`} flow={flow} exit={exit} />
+      {!free && <Later id={`${mission.unit}-mission`} flow={flow} exit={exit} />}
     </div>
   );
 }
@@ -71,7 +71,7 @@ export function Later({ id, flow, exit }: { id: string; flow: boolean; exit: str
   );
 }
 
-function MissionPlay({ mission, flow, onRestart }: { mission: Mission; flow: boolean; onRestart: () => void }) {
+function MissionPlay({ mission, flow, exit, onRestart }: { mission: Mission; flow: boolean; exit: string; onRestart: () => void }) {
   const [step, setStep] = useState(0);
   const [wrong, setWrong] = useState<number[]>([]);
   const [answered, setAnswered] = useState(false);
@@ -139,14 +139,14 @@ function MissionPlay({ mission, flow, onRestart }: { mission: Mission; flow: boo
         ]}
         achievements={done.achievements}
         flow={flow}
-        exit={`/unit/${mission.unit}`}
+        exit={exit}
         onRestart={onRestart}
       />
     );
 
   return (
     <div className="screen mission">
-      <Header title={mission.title} onBack={() => navigate(flow ? '/' : `/unit/${mission.unit}`, true)} />
+      <Header title={mission.title} onBack={() => navigate(flow ? '/' : exit, true)} />
       <ProgressBar value={step / (mission.turns.length - 1)} />
       <details className="mission-brief small">
         <summary>Deine Rolle und Ziele</summary>
